@@ -87,6 +87,24 @@ dataset**, not just the lots table — that is what makes layer C2 possible.
 | `inventory_daily` | 30 240 | 84 days | Demand forecasting + promo elasticity (C2, C3) |
 | `products` | 60 | — | `shelf_life_days`, `base_demand`, cost/price |
 | `stores` | 6 | — | `traffic_index` |
+| `customers` | 1 200 | — | not used by this challenge |
+| `purchase_orders` | 3 011 | — | extension route: attack over-ordering upstream |
+| `tickets` | 29 061 | 84 days | not used by this challenge |
+| `ticket_lines` | 101 349 | — | not used by this challenge |
+| `shelf_audits` | 1 440 | 12 days | not used (that is the `inspection` challenge) |
+
+All nine are committed under `data/` so the pipeline is reproducible offline, and
+the full catalogue is listed in the app's **Données** view.
+
+### The official I/O contract
+
+`starter.py` (shipped by the organisers, kept at `reference/starter.py`) defines it:
+input keyed on **`sample_id`** — not `lot_id` — with required columns
+`sample_id, expiry_date, quantity, daily_sales`; output `sample_id,prediction`;
+empty or duplicate ids rejected. `hns-fresh-predictions.csv` from the Data Lab is
+the **blank template**, 3 287 empty rows to fill. Our importer honours all of
+this: it keys on `sample_id` when present, falls back to `lot_id`, rejects
+duplicates, and refuses the blank template as a data source.
 
 `fresh_lots` columns: `snapshot_date, store_id, sku, lot_id, quantity,
 expiry_date, daily_sales, price_mad, cost_mad`.
@@ -323,7 +341,41 @@ below the 15 normal-vision floor.
 
 ---
 
-## 11. Extending it
+## 11. Importing your own data
+
+**Importer** in the sidebar runs the whole pipeline **in the browser** — nothing
+is uploaded anywhere. Drag in CSV or JSON exports from the Data Lab:
+
+- `fresh_lots` **or** the evaluation inputs → required; runs C1 + C4
+- `+ inventory_daily`, `products`, `stores` → unlocks C2 and C3
+
+Tables are detected from their headers, not their filenames, so the Data Lab's
+`hns-fresh-*.csv` names work untouched. The result replaces the worklist, and
+`predictions.csv` is exported in the exact submission format.
+
+Critically, the import path imports the **same `core/*.mjs` modules** the Node
+pipeline uses — `precompute.mjs` copies them to `public/core/` at build time. The
+browser and the server cannot drift.
+
+Verified against the real downloads: with all four tables the browser reproduces
+the reference run exactly (78 959 MAD, 82 lots without expiry, C1+C2+C3+C4).
+
+## 12. The training page
+
+**Entraînement** shows how C2 is learned and what it is worth:
+
+- **Protocol** — 30 240 observations, 24 120 train / 6 120 test, cut at
+  2026-11-05. The split is **temporal, not random**: a random split would leak
+  the future into training and inflate the score.
+- **Learning curve** — test MAE against training-set size, with the naive
+  run-rate as a dashed reference. The train/test gap is the overfitting measure.
+- **Learned coefficients** — all 11 weights, signed, directly readable.
+- **Residual histogram** on held-out days — centred means no systematic bias.
+- **C3 elasticity derivation** — 24 912 non-promo days at 5.53 u/day vs 5 328
+  promo days at 8.46, giving the ×1.53 lift, plus the stated assumption that the
+  lift corresponds to a 20 % reference discount.
+
+## 13. Extending it
 
 - **Better forecaster.** Ridge is a floor, not a ceiling. Gradient boosting on
   the same features would likely beat MAE 2.35. The honest metric to report is

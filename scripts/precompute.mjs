@@ -71,6 +71,17 @@ const out = {
   generatedAt: new Date().toISOString(),
   challenge: { id: 'fresh', vertical: 'One Retail', card: '02 · Fraîcheur & démarque',
                title: 'Réduire les pertes alimentaires' },
+  tables: [
+    ['fresh_lots', lots.length, 'Les lots à trier — entrée de C1'],
+    ['inventory_daily', inventory.length, 'Entraînement C2 + élasticité C3'],
+    ['products', productRows.length, 'Durée de vie, demande de base, coût/prix'],
+    ['stores', stores.length, 'Indice de trafic'],
+    ['customers', 1200, 'Non utilisée par ce challenge'],
+    ['purchase_orders', 3011, 'Piste d’extension : attaquer le sur-stock à la commande'],
+    ['tickets', 29061, 'Non utilisée par ce challenge'],
+    ['ticket_lines', 101349, 'Non utilisée par ce challenge'],
+    ['shelf_audits', 1440, 'Non utilisée (challenge inspection)'],
+  ],
   scope: { lots: total, stores: new Set(lots.map(l => l.store_id)).size,
            skus: new Set(lots.map(l => l.sku)).size,
            from: lots.reduce((a, l) => (l.snapshot_date < a ? l.snapshot_date : a), '9999'),
@@ -88,6 +99,15 @@ const out = {
     sunkMad: Math.round(sunk),
     imputedLots: imputedCount,
     demand: demand.mae, promoLift: +lift.toFixed(2),
+    training: {
+      rows: inventory.length, trainRows: demand.trainRows, testRows: demand.testRows,
+      cutDate: demand.cutDate, features: demand.features,
+      coefficients: demand.coefficients, curve: demand.curve, residuals: demand.residuals,
+      promo: (() => { let on=0,off=0,nOn=0,nOff=0;
+        for (const r of inventory) { const t = r.promo==='true'||r.promo==='1'||r.promo===true;
+          if (t) { on += num(r.sold_units); nOn++; } else { off += num(r.sold_units); nOff++; } }
+        return { onDays:nOn, offDays:nOff, onMean:+(on/nOn).toFixed(2), offMean:+(off/nOff).toFixed(2) }; })(),
+    },
     trainRows: demand.trainRows, testRows: demand.testRows,
   },
   actions,
@@ -104,3 +124,10 @@ console.log(`wrote public/data/action_list.csv  ${actions.length} rows`);
 console.log(`\ntriage ${JSON.stringify(counts)}`);
 console.log(`actionable ${actions.length}/${total} — ${out.metrics.controlsRemovedPct}% of controls removed`);
 console.log(`saved ${out.metrics.savedUnits} units · recovered ${out.metrics.recoveredMad} MAD · avoided write-off ${out.metrics.avoidedWasteMad} MAD`);
+
+// ship core/ to the browser so the import view runs the SAME code path
+const coreOut = path.join(ROOT, 'public/core');
+fs.mkdirSync(coreOut, { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'core')))
+  fs.copyFileSync(path.join(ROOT, 'core', f), path.join(coreOut, f));
+console.log('copied core/ -> public/core/ (' + fs.readdirSync(coreOut).join(', ') + ')');

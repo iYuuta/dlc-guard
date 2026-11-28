@@ -61,6 +61,17 @@ applies exactly, so the score is exact by construction. The only genuinely
 produces the dirhams. All data is synthetic and supplied by the H&S Data Lab — no
 real-world business performance is demonstrated here.
 
+## Importing your own data
+
+The **Importer** view runs the full pipeline client-side — no upload, no server.
+Drop in Data Lab CSV/JSON exports; tables are detected from headers. `fresh_lots`
+or the evaluation inputs are required; adding `inventory_daily` + `products` +
+`stores` unlocks C2 and C3. Exports `predictions.csv` in the official submission
+format (keyed on `sample_id`, per `reference/starter.py`).
+
+The browser imports the same `core/*.mjs` modules as the Node pipeline, so the
+two cannot drift.
+
 ## Running it
 
 ```sh

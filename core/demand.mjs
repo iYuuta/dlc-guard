@@ -63,7 +63,32 @@ export function fitDemand(inventory, products, stores) {
     if (!p || !s) return null;
     return dot(feats(dow, promo, price, num(p.base_demand), num(s.traffic_index)));
   };
+  // learning curve: retrain on growing prefixes of the (time-ordered) train set
+  const curve = [];
+  for (const frac of [0.05, 0.1, 0.25, 0.5, 0.75, 1]) {
+    const n = Math.max(20, Math.floor(tr.length * frac));
+    const sub = tr.slice(0, n);
+    const wi = ridge(sub.map(r => r.f), sub.map(r => r.y));
+    const fi = f => Math.max(0, [...f, 1].reduce((s, v, k) => s + v * wi[k], 0));
+    curve.push({ frac, n,
+      trainMae: +mean(sub.map(r => Math.abs(fi(r.f) - r.y))).toFixed(3),
+      testMae:  +mean(te.map(r => Math.abs(fi(r.f) - r.y))).toFixed(3) });
+  }
+  // residuals on the held-out set, bucketed
+  const resid = te.map(r => dot(r.f) - r.y);
+  const edges = [-8, -5, -3, -1, 1, 3, 5, 8];
+  const hist = edges.map((e, i) => ({
+    lo: i === 0 ? -Infinity : edges[i - 1], hi: e,
+    n: resid.filter(v => v < e && (i === 0 || v >= edges[i - 1])).length }));
+  hist.push({ lo: 8, hi: Infinity, n: resid.filter(v => v >= 8).length });
+
+  const FEATURES = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim',
+                    'promo', 'prix/100', 'demande_base', 'trafic_magasin'];
   return { predict, weights: w, trainRows: tr.length, testRows: te.length,
+           cutDate: cut, features: FEATURES,
+           coefficients: FEATURES.map((name, i) => ({ name, w: +w[i].toFixed(4) }))
+                          .concat([{ name: 'intercept', w: +w[w.length - 1].toFixed(4) }]),
+           curve, residuals: hist,
            mae: { naive: +naive.toFixed(3), model: +model.toFixed(3),
                   gainPct: +((1 - model / naive) * 100).toFixed(1) } };
 }

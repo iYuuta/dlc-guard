@@ -33,8 +33,10 @@
     <div class="grp">Opérations</div>
     <a href="#/worklist" data-v="worklist" class="on">📋 File du matin <span class="cnt" id="n-work"></span></a>
     <a href="#/done" data-v="done">✓ Traités <span class="cnt" id="n-done"></span></a>
+    <a href="#/import" data-v="import">⭱ Importer <span class="cnt" id="n-imp"></span></a>
     <div class="grp">Système</div>
     <a href="#/model" data-v="model">◍ Modèle &amp; score</a>
+    <a href="#/training" data-v="training">◔ Entraînement</a>
     <a href="#/data" data-v="data">⛁ Données</a>
     <div class="foot">
       Données fictives · H&amp;S Data Lab<br>
@@ -61,6 +63,42 @@
       </div>
     </div>
 
+    <!-- import -->
+    <div id="v-import" class="pane" hidden>
+      <h2>Importer vos données</h2>
+      <p class="sub">Déposez les exports du Data Lab (CSV ou JSON). Le tri s’exécute dans votre
+      navigateur — aucune donnée n’est envoyée à un serveur.</p>
+
+      <div class="card">
+        <div id="drop" class="drop">
+          <strong>Déposez vos fichiers ici</strong>
+          <span>ou <button class="btn" id="pick">choisir des fichiers</button></span>
+          <input type="file" id="files" multiple accept=".csv,.json,.tsv" hidden>
+          <small><span class="mono">fresh_lots</span> ou les entrées d’évaluation sont requis ·
+          <span class="mono">inventory_daily</span> + <span class="mono">products</span> +
+          <span class="mono">stores</span> activent la prévision C2 et l’élasticité C3</small>
+        </div>
+        <div id="imp-files"></div>
+        <div id="imp-msg"></div>
+        <div class="act" id="imp-actions" hidden>
+          <button class="btn primary" id="imp-run">▶ Lancer le tri</button>
+          <button class="btn" id="imp-clear">Vider</button>
+          <button class="btn" id="imp-reset" hidden>↩ Revenir au jeu de référence</button>
+        </div>
+      </div>
+
+      <div class="card" id="imp-result" hidden>
+        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Résultat</h4>
+        <div class="tiles" id="imp-tiles"></div>
+        <div class="act">
+          <button class="btn primary" id="imp-go">→ Ouvrir la file du matin</button>
+          <button class="btn" id="imp-dl">⭳ predictions.csv</button>
+          <button class="btn" id="imp-dl-plan">⭳ plan d’action</button>
+        </div>
+        <div class="note" style="margin-top:12px" id="imp-note"></div>
+      </div>
+    </div>
+
     <!-- model -->
     <div id="v-model" class="pane" hidden>
       <h2>Modèle &amp; score</h2>
@@ -80,6 +118,53 @@
       </div>
       <div class="card">
         <div class="note" id="m-note"></div>
+      </div>
+    </div>
+
+    <!-- training -->
+    <div id="v-training" class="pane" hidden>
+      <h2>Entraînement du modèle C2</h2>
+      <p class="sub">Comment la prévision de demande est apprise, et ce qu’elle vaut sur des données
+      qu’elle n’a jamais vues. C1 n’est pas entraînée : c’est une règle.</p>
+
+      <div class="card">
+        <h4 class="sec">Protocole</h4>
+        <div class="tiles" id="tr-setup"></div>
+        <p class="sub" style="margin:12px 0 0">Split <strong>temporel</strong>, pas aléatoire : on
+        entraîne sur les jours antérieurs à la date de coupure et on mesure sur les jours suivants.
+        Un split aléatoire laisserait fuiter le futur dans l’entraînement et gonflerait le score.</p>
+      </div>
+
+      <div class="card">
+        <h4 class="sec">Courbe d’apprentissage</h4>
+        <p class="sub">Erreur absolue moyenne selon la taille du jeu d’entraînement. L’écart entre
+        les deux courbes mesure le sur-apprentissage.</p>
+        <div id="tr-curve"></div>
+        <div class="legend" style="margin-top:10px">
+          <span><i style="background:var(--cat-1)"></i>MAE entraînement</span>
+          <span><i style="background:var(--cat-2)"></i>MAE test (jours futurs)</span>
+          <span><i style="background:var(--ink-3)"></i>run-rate naïf</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 class="sec">Coefficients appris</h4>
+        <p class="sub">Ridge, équations normales + pivot de Gauss, écrit à la main — aucune
+        bibliothèque. Les poids sont directement lisibles : c’est un modèle qu’on peut expliquer.</p>
+        <div id="tr-coef"></div>
+      </div>
+
+      <div class="card">
+        <h4 class="sec">Résidus sur le jeu de test</h4>
+        <p class="sub">Distribution de <span class="mono">prévu − réel</span>. Centrée = pas de biais
+        systématique.</p>
+        <div id="tr-resid"></div>
+      </div>
+
+      <div class="card">
+        <h4 class="sec">C3 · d’où vient l’élasticité</h4>
+        <div class="tiles" id="tr-promo"></div>
+        <div class="note" style="margin-top:12px" id="tr-note"></div>
       </div>
     </div>
 
