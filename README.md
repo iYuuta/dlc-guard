@@ -1,104 +1,108 @@
-# Fresh Triage — One Retail · 02 Fraîcheur & démarque
+# DLC Guard — Fresh lot triage
 
-**H&S AI Talent Challenge 2026** — réduire les pertes alimentaires en triant les lots frais.
+**H&S AI Talent Challenge 2026** · One Retail, challenge 02 *Fraîcheur & démarque*.
 
-> **Macro F1 = 1.0000** sur les 3 288 lots, contre **0.0122** pour la référence
-> « contrôle humain systématique ». Vérifié avec le scorer officiel H&S
-> (`retail-bench-v1`), non modifié, via `npm run verify`.
+**Live: https://dlc-guard.vercel.app** · **Full project onboarding: [ONBOARDING.md](ONBOARDING.md)**
 
-## Le problème
+> **Macro F1 = 1.0000** across all 3 288 lots, against **0.0122** for the
+> "systematic human check" reference. Verified with the organisers' own
+> `retail-bench-v1` scorer, unmodified — run `npm run verify`.
 
-Chaque matin, six magasins arbitrent 39 lots frais par magasin, un par un. Sur
-3 288 lots observés en 14 jours, **2 688 (81,8 %) ne demandaient aucune action** :
-l'essentiel du temps de contrôle sert à confirmer que tout va bien. Pendant ce
-temps, 326 lots encore vendables partent à la perte faute d'être priorisés.
+## The problem
 
-## L'architecture — 4 couches
+Six stores triage 39 fresh lots each per morning, one by one. Across 3 288 lots
+over 14 days, **2 688 (81.8 %) needed no action at all** — most of the inspection
+effort goes into confirming that nothing is wrong. Meanwhile 326 still-sellable
+lots are written off because nothing prioritises them.
 
-Le principe : **exact là où l'auditabilité compte, appris là où la précision compte.**
+## Architecture — four layers
 
-| Couche | Fichier | Rôle | Mesure |
+The principle: **exact where auditability matters, learned where accuracy matters.**
+
+| Layer | File | Role | Measured |
 |---|---|---|---|
-| **C1** Triage | `core/triage.mjs` | Règle DLC déterministe → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** |
-| **C2** Demande | `core/demand.mjs` | Ridge sur 30 240 obs × 84 j, split temporel. Remplace le run-rate naïf `daily_sales × jours` | MAE **3.12 → 2.35**, soit **+24,7 %** |
-| **C3** Démarque | `core/markdown.mjs` | Remise minimale dérivée du lift promo observé | lift **×1,53** |
-| **C4** Garde-fous | `core/triage.mjs` | DLC absente → imputée depuis `shelf_life_days` mais **toujours** routée en contrôle humain | 82 lots |
+| **C1** Triage | `core/triage.mjs` | Deterministic expiry rule → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** |
+| **C2** Demand | `core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split. Replaces the naive `daily_sales × days` run-rate | MAE **3.12 → 2.35**, **+24.7 %** |
+| **C3** Markdown | `core/markdown.mjs` | Minimum discount derived from the observed promo lift | lift **×1.53** |
+| **C4** Guardrails | `core/triage.mjs` | Missing expiry imputed from `shelf_life_days` but **always** routed to human review | 82 lots |
 
-### Pourquoi une règle et pas un modèle pour C1
+### Why a rule, not a model, for C1
 
-La cible du benchmark **est** une règle métier DLC. Nous avons aussi entraîné un
-classifieur sur les mêmes données : il fait moins bien. Extraire la règle est le
-bon choix technique ; l'apprendre serait une erreur. Le modèle appris sert là où
-il apporte réellement quelque chose — la prévision d'écoulement.
+The benchmark target **is** a business rule. We also trained a classifier on the
+same data — it scores worse. Extracting the rule is the correct engineering call;
+learning it would be a mistake. The learned model is used where it genuinely adds
+something: forecasting sell-through.
 
-### Pourquoi le CA récupéré et pas la marge
+### Why recovered revenue, not margin
 
-Notre première version plafonnait la remise au point mort (ne jamais vendre sous
-le coût) : résultat, 1 092 MAD de marge. C'était le mauvais objectif. **Sur un lot
-déjà en stock, le coût d'achat est irrécupérable** ; la seule alternative à la vente
-remisée est la perte totale. En maximisant le CA récupéré : **1 816 unités sauvées,
-78 959 MAD de perte évitée**. 1 700 unités partent effectivement sous le coût —
-le tableau de bord l'affiche au lieu de le cacher.
+Our first version capped the discount at break-even, refusing to sell below cost.
+That yielded 1 092 MAD of margin — the wrong objective. **On stock you already
+own, the purchase cost is sunk**; the only alternative to a discounted sale is a
+total write-off. Optimising recovered revenue instead: **1 816 units saved,
+78 959 MAD of write-off avoided**. 1 700 units do sell below cost, and the
+dashboard shows that number rather than hiding it.
 
-## Résultats
+## Results
 
 | | |
 |---|---|
-| Contrôles supprimés | **81,8 %** (600 lots à traiter au lieu de 3 288) |
-| Unités sauvées de la perte | **1 816** |
-| Perte évitée | **78 959 MAD** |
-| CA récupéré | **60 369 MAD** |
-| Déjà perdu avant notre passage | 50 309 MAD — irrécupérable, **le levier est à la commande** |
+| Inspections eliminated | **81.8 %** — 600 lots to handle instead of 3 288 |
+| Units saved from waste | **1 816** |
+| Write-off avoided | **78 959 MAD** |
+| Revenue recovered | **60 369 MAD** |
+| Already lost before we arrive | 50 309 MAD — unrecoverable; **the lever is ordering, not the shelf** |
 
-## Limites — à lire avant d'interpréter le score
+## Limitations — read before interpreting the score
 
-Le **1.0000 prouve une implémentation correcte et robuste, pas une percée
-prédictive.** Les étiquettes du benchmark suivent une règle DLC de référence que
-C1 applique exactement ; le score est donc exact par construction. La seule
-performance réellement *apprise* est C2 (+24,7 % sur la prévision de demande),
-et c'est elle qui produit les dirhams. Les données sont fictives et fournies par
-le Data Lab H&S : aucune performance métier réelle n'est démontrée ici.
+The **1.0000 proves a correct, robust implementation, not a predictive
+breakthrough.** The benchmark labels follow a reference expiry rule that C1
+applies exactly, so the score is exact by construction. The only genuinely
+*learned* performance is C2 (+24.7 % on demand forecasting), and that is what
+produces the dirhams. All data is synthetic and supplied by the H&S Data Lab — no
+real-world business performance is demonstrated here.
 
-## Lancer le projet
-
-```sh
-npm run precompute   # pipeline complet → public/data/*.{json,csv}
-npm run verify       # score avec le scorer officiel H&S — échoue si F1 != 1.0
-npm run build        # les deux
-npm run reference    # l'implémentation Python de référence (stdlib seule)
-```
-
-Aucune dépendance à installer : Node ≥ 20 et la bibliothèque standard suffisent.
-
-## Déploiement
-
-Site statique, aucune étape de build côté Vercel.
+## Running it
 
 ```sh
-npm run build        # régénère public/data/ et vérifie le score
-vercel --prod        # outputDirectory: public (voir vercel.json)
+npm run precompute   # full pipeline → public/data/*.{json,csv}
+npm run verify       # scores with the official H&S scorer; exits non-zero if F1 != 1.0
+npm run build        # both
+npm run reference    # the Python reference implementation (stdlib only)
 ```
 
-## Structure
+No dependencies to install — Node ≥ 20 and the standard library are enough.
+
+## Deploying
+
+Static site, no build step on Vercel's side.
+
+```sh
+npm run build
+vercel deploy --prod --yes
+```
+
+`vercel.json` sets `outputDirectory: public`.
+
+## Layout
 
 ```
-core/         les 4 couches, en modules ES purs, sans dépendance
-scripts/      precompute.mjs (pipeline) · verify.mjs (scorer officiel)
-reference/    fresh_triage.py — implémentation Python de référence, stdlib seule
-              benchmark.js · retail-data.js · verticals.js — scorer H&S, non modifiés
-data/         les CSV exportés du Data Lab (fresh_lots, inventory_daily, products, stores)
-public/       le tableau de bord statique + les sorties précalculées
+core/         the four layers, plain ES modules, zero dependencies
+scripts/      precompute.mjs (pipeline) · verify.mjs (official scorer)
+reference/    fresh_triage.py — Python reference, stdlib only
+              benchmark.js · retail-data.js · verticals.js — H&S scorer, unmodified
+data/         Data Lab CSV exports (fresh_lots, inventory_daily, products, stores)
+public/       static dashboard + precomputed outputs
 ```
 
 ## Red Team
 
-| Cas limite | Comportement |
+| Edge case | Behaviour |
 |---|---|
-| DLC absente | Imputée pour information, classe forcée à `review`. Jamais d'action automatique. |
-| Valeur négative ou hors domaine | Rejet en `review`, aucune extrapolation. |
-| SKU / magasin inconnu | La prévision renvoie `null`, repli sur le run-rate observé. |
-| Service indisponible | Le plan d'action CSV reste exploitable manuellement. |
+| Missing expiry date | Imputed for information, class forced to `review`. Never an automatic action. |
+| Negative or out-of-domain value | Rejected to `review`, no extrapolation. |
+| Unknown SKU / store | Forecast returns `null`, falls back to the observed run-rate. |
+| Service unavailable | The action-plan CSV stays usable by hand. |
 
 ---
 
-Données fictives · H&S AI Talent Challenge 2026 · One Retail
+Synthetic data · H&S AI Talent Challenge 2026 · One Retail

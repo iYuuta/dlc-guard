@@ -29,9 +29,9 @@ $('#perclass').innerHTML = CLASSES.map(c =>
 
 // ---------- KPI row ----------
 $('#kpis').innerHTML = [
-  kpi('Contrôles supprimés', m.controlsRemovedPct + '&nbsp;%', `${fmt(m.actionable)} lots à traiter au lieu de ${fmt(total)}`),
-  kpi('Unités sauvées de la perte', fmt(m.savedUnits), 'surplus écoulé grâce à la démarque'),
-  kpi('Perte évitée', fmt(m.avoidedWasteMad) + '&nbsp;MAD', 'coût qui aurait été passé en perte'),
+  kpi('Contrôles supprimés', m.controlsRemovedPct + '&nbsp;%', `${fmt(m.actionable)} lots au lieu de ${fmt(total)}`),
+  kpi('Unités sauvées', fmt(m.savedUnits), 'surplus écoulé par la démarque'),
+  kpi('Perte évitée', fmt(m.avoidedWasteMad) + '&nbsp;MAD', 'coût non passé en perte'),
   kpi('CA récupéré', fmt(m.recoveredMad) + '&nbsp;MAD', 'vente remisée plutôt que poubelle'),
 ].join('');
 
@@ -47,14 +47,14 @@ $('#bar-legend').innerHTML = CLASSES.map(c =>
 // ---------- C2 / C3 ----------
 $('#hist-rows').textContent = fmt(res.scope.historyRows);
 $('#demand-kpis').innerHTML = [
-  kpi('MAE run-rate naïf', m.demand.naive.toFixed(2), 'unités/jour — ce que fait la règle seule'),
-  kpi('MAE modèle', m.demand.model.toFixed(2), `unités/jour — <strong>${m.demand.gainPct} % de mieux</strong>`),
+  kpi('MAE run-rate naïf', m.demand.naive.toFixed(2), 'unités/jour · la règle seule'),
+  kpi('MAE modèle', m.demand.model.toFixed(2), `unités/jour · <strong>${m.demand.gainPct} % de mieux</strong>`),
 ].join('');
 $('#markdown-kpis').innerHTML = [
-  kpi('Lift promotionnel observé', '×' + m.promoLift.toFixed(2), 'demande en promo vs hors promo'),
-  kpi('Vendues sous le coût', fmt(m.belowCostUnits), 'coût déjà engagé — la vente reste préférable à la perte'),
+  kpi('Lift promo observé', '×' + m.promoLift.toFixed(2), 'demande promo vs hors promo'),
+  kpi('Vendues sous le coût', fmt(m.belowCostUnits), 'coût déjà engagé · vendre > jeter'),
 ].join('');
-$('#gain-inline').textContent = m.demand.gainPct + ' %';
+$('#gain-inline').textContent = '+' + m.demand.gainPct + ' % vs run-rate naïf';
 $('#sunk-inline').textContent = fmt(m.sunkMad) + ' MAD';
 $('#imputed').textContent = fmt(m.imputedLots);
 $('#generated').textContent = new Date(res.generatedAt).toLocaleString('fr-MA', { timeZone: 'Africa/Casablanca' });
@@ -62,7 +62,7 @@ $('#generated').textContent = new Date(res.generatedAt).toLocaleString('fr-MA', 
 // ---------- action table ----------
 const actions = res.actions;
 $('#table-count').textContent =
-  `${fmt(Math.min(actions.length, res.actionsTotal))} lignes affichées sur ${fmt(res.actionsTotal)} — export complet ci-dessous.`;
+  `${fmt(Math.min(actions.length, res.actionsTotal))} sur ${fmt(res.actionsTotal)} · export complet ci-dessous.`;
 for (const c of CLASSES.filter(c => c.id !== 'monitor'))
   $('#f-action').insertAdjacentHTML('beforeend', `<option value="${c.id}">${c.label}</option>`);
 for (const s of [...new Set(actions.map(a => a.store_id))].sort())
