@@ -1,0 +1,146 @@
+{
+ "split": {
+  "train_before": "2026-11-05",
+  "test_from": "2026-11-05",
+  "test_to": "2026-11-21",
+  "note": "frozen origin: every test day forecast from the last training day"
+ },
+ "baselines": {
+  "last_value_frozen": {
+   "mae_demand": 2.9318,
+   "mae_demand_fresh": 2.6229,
+   "mae_sales": 3.1216,
+   "mae_sales_fresh": 2.7931
+  },
+  "mean_7d_frozen": {
+   "mae_demand": 2.3711,
+   "mae_demand_fresh": 2.4511,
+   "mae_sales": 2.5837,
+   "mae_sales_fresh": 2.6504
+  },
+  "mean_28d_frozen": {
+   "mae_demand": 2.2337,
+   "mae_demand_fresh": 2.2274,
+   "mae_sales": 2.4566,
+   "mae_sales_fresh": 2.435
+  },
+  "ridge_v0": {
+   "mae_demand": 2.1018,
+   "mae_demand_fresh": 2.0523,
+   "mae_sales": 2.3498,
+   "mae_sales_fresh": 2.2894
+  },
+  "mean_x_weekday_x_promo": {
+   "mae_demand": 1.9762,
+   "mae_demand_fresh": 2.0082,
+   "mae_sales": 2.2234,
+   "mae_sales_fresh": 2.253
+  },
+  "oracle_true_formula": {
+   "mae_demand": 1.928,
+   "mae_demand_fresh": 1.9551,
+   "mae_sales": 2.2438,
+   "mae_sales_fresh": 2.2727
+  },
+  "_rows": {
+   "all": 6120,
+   "demand_days": 5487
+  }
+ },
+ "lightgbm": {
+  "lag_features": false,
+  "best_iteration": 174,
+  "mae_demand": 1.9483,
+  "mae_demand_fresh": 1.9644,
+  "mae_sales": 2.2443,
+  "mae_sales_fresh": 2.264,
+  "mae_demand_by_horizon": {
+   "1": 1.7078,
+   "2": 2.4029,
+   "3": 2.3196,
+   "4": 1.6836,
+   "5": 1.6833,
+   "6": 1.6388,
+   "7": 1.6924,
+   "8": 1.6231,
+   "9": 2.2125,
+   "10": 2.3641,
+   "11": 1.9232,
+   "12": 1.7504,
+   "13": 1.7727,
+   "14": 1.7086,
+   "15": 1.7365,
+   "16": 2.4866,
+   "17": 2.4358
+  },
+  "mae_demand_fresh_by_store": {
+   "S1": 2.0799,
+   "S2": 1.6209,
+   "S3": 1.8672,
+   "S4": 1.5175,
+   "S5": 2.2954,
+   "S6": 2.5022
+  }
+ },
+ "lightgbm_other_lag_setting": {
+  "lag_features": true,
+  "best_iteration": 139,
+  "mae_demand": 1.9791,
+  "mae_demand_fresh": 1.9721,
+  "mae_sales": 2.2702,
+  "mae_sales_fresh": 2.2773,
+  "mae_demand_by_horizon": {
+   "1": 1.7422,
+   "2": 2.4284,
+   "3": 2.3536,
+   "4": 1.7112,
+   "5": 1.7135,
+   "6": 1.647,
+   "7": 1.7503,
+   "8": 1.6505,
+   "9": 2.255,
+   "10": 2.4077,
+   "11": 1.9354,
+   "12": 1.7928,
+   "13": 1.7909,
+   "14": 1.7666,
+   "15": 1.7744,
+   "16": 2.5332,
+   "17": 2.412
+  },
+  "mae_demand_fresh_by_store": {
+   "S1": 2.0876,
+   "S2": 1.634,
+   "S3": 1.8848,
+   "S4": 1.5244,
+   "S5": 2.2859,
+   "S6": 2.5123
+  }
+ },
+ "rolling_origin": [
+  {
+   "origin": "2026-10-17",
+   "lightgbm_mae_demand": 1.9436,
+   "baseline_mae_demand": 1.9484,
+   "oracle_mae_demand": 1.915
+  },
+  {
+   "origin": "2026-10-24",
+   "lightgbm_mae_demand": 1.9178,
+   "baseline_mae_demand": 1.933,
+   "oracle_mae_demand": 1.8904
+  },
+  {
+   "origin": "2026-10-31",
+   "lightgbm_mae_demand": 1.8688,
+   "baseline_mae_demand": 1.8995,
+   "oracle_mae_demand": 1.8441
+  },
+  {
+   "origin": "2026-11-07",
+   "lightgbm_mae_demand": 1.904,
+   "baseline_mae_demand": 1.9233,
+   "oracle_mae_demand": 1.8907
+  }
+ ]
+}

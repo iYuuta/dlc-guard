@@ -1,0 +1,16 @@
+Standalone pipeline imported from origin/model at 15edbad.
+
+The existing root JavaScript app, pricing policy, generated public data, package
+scripts and Vercel configuration are unchanged. This Python pipeline is not
+connected to the deployed app or run during its build.
+
+The branch's app/ relocation and root deployment changes were intentionally
+excluded. app_data_dir now points to model/out/publish, so even an explicit
+--publish writes an isolated preview instead of touching the current app.
+
+Run from model/ with Python 3.12 and uv:
+  uv run --frozen --group dev pytest -p no:cacheprovider
+  uv run --frozen dlcguard --help
+
+Results supplied under results/ are the contributor's synthetic experiments.
+They have not replaced the current app's results or deployment.
