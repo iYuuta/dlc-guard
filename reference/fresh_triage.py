@@ -146,17 +146,17 @@ def triage(lot, products):
             exp, imputed = d(lot["snapshot_date"]) + timedelta(days=shelf), True
         # classe officielle : DLC absente => controle humain, jamais d'action auto
         return "review", (exp - d(lot["snapshot_date"])).days if exp else None, imputed, \
-               "DLC absente - controle humain obligatoire" + (" (DLC estimee a titre indicatif)" if imputed else "")
+               "No expiry date - human check required" + (" (estimated from shelf life, indicative)" if imputed else "")
 
     qty, sales = f(lot["quantity"]), f(lot["daily_sales"])
     if qty < 0 or sales < 0:
-        return "review", None, False, "Valeur negative hors domaine - controle"
+        return "review", None, False, "Negative or out-of-domain value - sent to check"
     days = (exp - d(lot["snapshot_date"])).days
     if days < 0:
-        return "withdraw", days, False, f"Perime depuis {-days} j - retrait immediat"
+        return "withdraw", days, False, f"Expired {-days} day(s) ago - withdraw now"
     if days <= 2 and qty > max(0.0, sales) * max(0, days):
-        return "priority", days, False, f"DLC a J+{days}, stock {qty:g} > ecoulement {max(0.0, sales) * max(0, days):g}"
-    return "monitor", days, False, f"DLC a J+{days}, ecoulement suffisant"
+        return "priority", days, False, f"Expires J+{days} - stock {qty:g} exceeds expected sell-off {max(0.0, sales) * max(0, days):g}"
+    return "monitor", days, False, f"Expires J+{days} - sell-off covers the stock"
 
 # ---------------------------------------------------------------------- main
 def main(data_dir, out_dir):
@@ -196,7 +196,7 @@ def main(data_dir, out_dir):
         if cls in ("withdraw", "priority", "review"):
             actions.append({
                 "lot_id": lot["lot_id"], "store_id": lot["store_id"], "sku": lot["sku"],
-                "action": {"withdraw": "RETIRER", "priority": "DEMARQUER", "review": "CONTROLER"}[cls],
+                "action": {"withdraw": "WITHDRAW", "priority": "DISCOUNT", "review": "CHECK"}[cls],
                 "days_left": "" if days is None else days,
                 "quantity": f"{qty:g}",
                 "excess_units": f"{excess:.1f}",

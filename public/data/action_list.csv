@@ -1,601 +1,601 @@
 lot_id,store_id,sku,name,action,cls,days_left,quantity,excess_units,naive_selloff,forecast_selloff,markdown_pct,unit_price,price_after,unit_cost,value_at_stake_mad,dlc_imputed,reason
-L1779,S3,SKU022,Lait frais,RETIRER,withdraw,-1,12,0,,,0,90.9,90.9,61.97,743.64,false,Périmé depuis 1 j — retrait immédiat
-L1780,S3,SKU022,Lait frais,CONTRÔLER,review,14,11,0,,,0,90.9,90.9,61.97,681.67,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L1315,S2,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Périmé depuis 1 j — retrait immédiat
-L1862,S5,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Périmé depuis 1 j — retrait immédiat
-L1885,S6,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Périmé depuis 1 j — retrait immédiat
-L2711,S3,SKU027,Crème,RETIRER,withdraw,-1,12,0,,,0,83.9,83.9,55,660,false,Périmé depuis 1 j — retrait immédiat
-L2798,S5,SKU027,Crème,RETIRER,withdraw,-1,12,0,,,0,83.9,83.9,55,660,false,Périmé depuis 1 j — retrait immédiat
-L2926,S2,SKU027,Crème,CONTRÔLER,review,19,12,0,,,0,83.9,83.9,55,660,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L3191,S3,SKU027,Crème,CONTRÔLER,review,19,12,0,,,0,83.9,83.9,55,660,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L2665,S2,SKU022,Lait frais,DÉMARQUER,priority,0,12,10.6,0,1.4,50,72.72,36.36,61.97,654.05,false,"DLC à J+0, stock 12 > écoulement 0"
-L1170,S3,SKU030,Œufs,CONTRÔLER,review,8,12,0,,,0,61.52,61.52,52.43,629.16,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+8, indicative)"
-L1852,S4,SKU030,Œufs,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,52.43,629.16,false,Périmé depuis 1 j — retrait immédiat
-L3123,S1,SKU030,Œufs,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,52.43,629.16,false,Périmé depuis 1 j — retrait immédiat
-L321,S2,SKU022,Lait frais,CONTRÔLER,review,14,10,0,,,0,90.9,90.9,61.97,619.7,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L2810,S6,SKU022,Lait frais,RETIRER,withdraw,-1,10,0,,,0,72.72,72.72,61.97,619.7,false,Périmé depuis 1 j — retrait immédiat
-L2320,S5,SKU022,Lait frais,DÉMARQUER,priority,0,12,9.9,0,2.1,50,90.9,45.45,61.97,611.79,false,"DLC à J+0, stock 12 > écoulement 0"
-L2950,S3,SKU021,Yaourt,RETIRER,withdraw,-1,11,0,,,0,73.52,73.52,55.1,606.1,false,Périmé depuis 1 j — retrait immédiat
-L1020,S6,SKU027,Crème,RETIRER,withdraw,-1,11,0,,,0,83.9,83.9,55,605,false,Périmé depuis 1 j — retrait immédiat
-L2755,S4,SKU027,Crème,CONTRÔLER,review,19,11,0,,,0,83.9,83.9,55,605,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1744,S2,SKU023,Fromage,CONTRÔLER,review,15,12,0,,,0,78.9,78.9,49.69,596.28,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L2424,S2,SKU022,Lait frais,DÉMARQUER,priority,0,11,9.5,0,1.5,50,72.72,36.36,61.97,591.09,false,"DLC à J+0, stock 11 > écoulement 0"
-L2696,S3,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.6,0,1.4,50,73.52,36.76,55.1,586.25,false,"DLC à J+0, stock 12 > écoulement 0"
-L356,S2,SKU030,Œufs,DÉMARQUER,priority,0,12,11.2,0,0.8,50,76.9,38.45,52.43,584.75,false,"DLC à J+0, stock 12 > écoulement 0"
-L2316,S5,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.5,0,1.5,50,91.9,45.95,55.1,577.69,false,"DLC à J+0, stock 12 > écoulement 0"
-L731,S5,SKU030,Œufs,RETIRER,withdraw,-1,11,0,,,0,61.52,61.52,52.43,576.73,false,Périmé depuis 1 j — retrait immédiat
-L1392,S3,SKU030,Œufs,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,52.43,576.73,false,Périmé depuis 1 j — retrait immédiat
-L177,S4,SKU030,Œufs,DÉMARQUER,priority,0,12,11,0,1,50,76.9,38.45,52.43,575.42,false,"DLC à J+0, stock 12 > écoulement 0"
-L2,S1,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.3,0,1.7,50,91.9,45.95,55.1,569.07,false,"DLC à J+0, stock 12 > écoulement 0"
-L1697,S1,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.3,0,1.7,50,91.9,45.95,55.1,569.07,false,"DLC à J+0, stock 12 > écoulement 0"
-L1581,S3,SKU024,Dessert,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,47.02,564.24,false,Périmé depuis 1 j — retrait immédiat
-L951,S5,SKU022,Lait frais,RETIRER,withdraw,-1,9,0,,,0,90.9,90.9,61.97,557.73,false,Périmé depuis 1 j — retrait immédiat
-L1362,S3,SKU022,Lait frais,CONTRÔLER,review,14,9,0,,,0,90.9,90.9,61.97,557.73,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L2267,S4,SKU022,Lait frais,RETIRER,withdraw,-1,9,0,,,0,90.9,90.9,61.97,557.73,false,Périmé depuis 1 j — retrait immédiat
-L2092,S5,SKU021,Yaourt,RETIRER,withdraw,-1,10,0,,,0,91.9,91.9,55.1,551,false,Périmé depuis 1 j — retrait immédiat
-L42,S1,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Périmé depuis 1 j — retrait immédiat
-L2146,S6,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L2351,S5,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Périmé depuis 1 j — retrait immédiat
-L2614,S6,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L2710,S3,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Périmé depuis 1 j — retrait immédiat
-L2971,S3,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L3258,S6,SKU023,Fromage,RETIRER,withdraw,-1,11,0,,,0,78.9,78.9,49.69,546.59,false,Périmé depuis 1 j — retrait immédiat
-L2697,S3,SKU021,Yaourt,DÉMARQUER,priority,0,11,9.6,0,1.4,50,73.52,36.76,55.1,531.15,false,"DLC à J+0, stock 11 > écoulement 0"
-L499,S6,SKU030,Œufs,DÉMARQUER,priority,0,12,10.1,0,1.9,50,76.9,38.45,52.43,529.52,false,"DLC à J+0, stock 12 > écoulement 0"
-L545,S1,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,61.52,61.52,52.43,524.3,false,Périmé depuis 1 j — retrait immédiat
-L1642,S4,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,76.9,76.9,52.43,524.3,false,Périmé depuis 1 j — retrait immédiat
-L2654,S1,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,76.9,76.9,52.43,524.3,false,Périmé depuis 1 j — retrait immédiat
-L2537,S4,SKU030,Œufs,DÉMARQUER,priority,0,11,9.9,0,1.1,50,76.9,38.45,52.43,520.97,false,"DLC à J+0, stock 11 > écoulement 0"
-L1863,S5,SKU021,Yaourt,DÉMARQUER,priority,0,11,9.4,0,1.6,50,91.9,45.95,55.1,519.77,false,"DLC à J+0, stock 11 > écoulement 0"
-L667,S4,SKU024,Dessert,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,47.02,517.22,false,Périmé depuis 1 j — retrait immédiat
-L744,S6,SKU024,Dessert,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,47.02,517.22,false,Périmé depuis 1 j — retrait immédiat
-L1666,S6,SKU021,Yaourt,DÉMARQUER,priority,0,12,9.2,0,2.8,50,91.9,45.95,55.1,508.93,false,"DLC à J+0, stock 12 > écoulement 0"
-L1743,S2,SKU023,Fromage,RETIRER,withdraw,-1,10,0,,,0,78.9,78.9,49.69,496.9,false,Périmé depuis 1 j — retrait immédiat
-L2703,S3,SKU023,Fromage,RETIRER,withdraw,-1,10,0,,,0,63.12,63.12,49.69,496.9,false,Périmé depuis 1 j — retrait immédiat
-L2780,S5,SKU023,Fromage,CONTRÔLER,review,15,10,0,,,0,63.12,63.12,49.69,496.9,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L703,S5,SKU022,Lait frais,RETIRER,withdraw,-1,8,0,,,0,90.9,90.9,61.97,495.76,false,Périmé depuis 1 j — retrait immédiat
-L163,S4,SKU027,Crème,CONTRÔLER,review,19,9,0,,,0,83.9,83.9,55,495,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L2999,S4,SKU027,Crème,CONTRÔLER,review,19,9,0,,,0,83.9,83.9,55,495,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L2896,S1,SKU030,Œufs,DÉMARQUER,priority,0,12,9.4,0,2.6,50,76.9,38.45,52.43,493.98,false,"DLC à J+0, stock 12 > écoulement 0"
-L216,S5,SKU028,Beurre,DÉMARQUER,priority,1,11,10,1,1,50,76.9,38.45,47.9,478.52,false,"DLC à J+1, stock 11 > écoulement 1"
-L313,S1,SKU030,Œufs,CONTRÔLER,review,8,9,0,,,0,76.9,76.9,52.43,471.87,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+8, indicative)"
-L2456,S2,SKU030,Œufs,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,52.43,471.87,false,Périmé depuis 1 j — retrait immédiat
-L2721,S3,SKU030,Œufs,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,52.43,471.87,false,Périmé depuis 1 j — retrait immédiat
-L560,S2,SKU024,Dessert,CONTRÔLER,review,16,10,0,,,0,76.9,76.9,47.02,470.2,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L2008,S3,SKU024,Dessert,RETIRER,withdraw,-1,10,0,,,0,61.52,61.52,47.02,470.2,false,Périmé depuis 1 j — retrait immédiat
-L2422,S2,SKU022,Lait frais,DÉMARQUER,priority,0,9,7.5,0,1.5,50,72.72,36.36,61.97,467.15,false,"DLC à J+0, stock 9 > écoulement 0"
-L1081,S2,SKU022,Lait frais,DÉMARQUER,priority,0,9,7.5,0,1.5,50,90.9,45.45,61.97,467.02,false,"DLC à J+0, stock 9 > écoulement 0"
-L774,S1,SKU021,Yaourt,DÉMARQUER,priority,0,10,8.3,0,1.7,50,91.9,45.95,55.1,456.75,false,"DLC à J+0, stock 10 > écoulement 0"
-L777,S1,SKU021,Yaourt,DÉMARQUER,priority,0,10,8.3,0,1.7,50,91.9,45.95,55.1,456.75,false,"DLC à J+0, stock 10 > écoulement 0"
-L2660,S2,SKU021,Yaourt,DÉMARQUER,priority,0,9,8.2,0,0.8,50,73.52,36.76,55.1,449.97,false,"DLC à J+0, stock 9 > écoulement 0"
-L2661,S2,SKU021,Yaourt,DÉMARQUER,priority,0,9,8.2,0,0.8,50,73.52,36.76,55.1,449.97,false,"DLC à J+0, stock 9 > écoulement 0"
-L2908,S2,SKU023,Fromage,DÉMARQUER,priority,0,12,9,0,3,50,78.9,39.45,49.69,449.02,false,"DLC à J+0, stock 12 > écoulement 0"
-L102,S2,SKU030,Œufs,DÉMARQUER,priority,1,11,8.5,4,2.5,50,76.9,38.45,52.43,446.92,false,"DLC à J+1, stock 11 > écoulement 4"
-L1173,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+13, indicative)"
-L1603,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+13, indicative)"
-L2264,S4,SKU021,Yaourt,RETIRER,withdraw,-1,8,0,,,0,91.9,91.9,55.1,440.8,false,Périmé depuis 1 j — retrait immédiat
-L2494,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+13, indicative)"
-L1209,S4,SKU027,Crème,CONTRÔLER,review,19,8,0,,,0,83.9,83.9,55,440,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1232,S5,SKU027,Crème,RETIRER,withdraw,-1,8,0,,,0,83.9,83.9,55,440,false,Périmé depuis 1 j — retrait immédiat
-L2973,S3,SKU027,Crème,RETIRER,withdraw,-1,8,0,,,0,83.9,83.9,55,440,false,Périmé depuis 1 j — retrait immédiat
-L649,S4,SKU021,Yaourt,DÉMARQUER,priority,1,11,7.9,3,3.1,50,91.9,45.95,55.1,437.69,false,"DLC à J+1, stock 11 > écoulement 3"
-L809,S1,SKU030,Œufs,DÉMARQUER,priority,0,10,8.3,0,1.7,50,61.52,30.76,52.43,436.21,false,"DLC à J+0, stock 10 > écoulement 0"
-L952,S5,SKU022,Lait frais,RETIRER,withdraw,-1,7,0,,,0,90.9,90.9,61.97,433.79,false,Périmé depuis 1 j — retrait immédiat
-L1826,S4,SKU022,Lait frais,CONTRÔLER,review,14,7,0,,,0,90.9,90.9,61.97,433.79,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L898,S4,SKU021,Yaourt,DÉMARQUER,priority,1,11,7.8,3,3.2,50,91.9,45.95,55.1,428.7,false,"DLC à J+1, stock 11 > écoulement 3"
-L1530,S2,SKU021,Yaourt,DÉMARQUER,priority,1,12,7.8,4,4.2,50,91.9,45.95,55.1,427.06,false,"DLC à J+1, stock 12 > écoulement 4"
-L125,S3,SKU024,Dessert,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,47.02,423.18,false,Périmé depuis 1 j — retrait immédiat
-L2109,S5,SKU024,Dessert,CONTRÔLER,review,16,9,0,,,0,61.52,61.52,47.02,423.18,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L3205,S4,SKU024,Dessert,CONTRÔLER,review,16,9,0,,,0,76.9,76.9,47.02,423.18,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L2233,S3,SKU023,Fromage,DÉMARQUER,priority,0,11,8.5,0,2.5,50,63.12,31.56,49.69,422.25,false,"DLC à J+0, stock 11 > écoulement 0"
-L465,S5,SKU030,Œufs,RETIRER,withdraw,-1,8,0,,,0,76.9,76.9,52.43,419.44,false,Périmé depuis 1 j — retrait immédiat
-L547,S1,SKU030,Œufs,RETIRER,withdraw,-1,8,0,,,0,61.52,61.52,52.43,419.44,false,Périmé depuis 1 j — retrait immédiat
-L2039,S3,SKU030,Œufs,DÉMARQUER,priority,1,12,8,3,4,50,76.9,38.45,52.43,417.47,false,"DLC à J+1, stock 12 > écoulement 3"
-L2089,S4,SKU030,Œufs,DÉMARQUER,priority,0,9,7.9,0,1.1,50,76.9,38.45,52.43,416.41,false,"DLC à J+0, stock 9 > écoulement 0"
-L1853,S4,SKU030,Œufs,DÉMARQUER,priority,1,11,7.9,2,3.1,50,76.9,38.45,52.43,413.78,false,"DLC à J+1, stock 11 > écoulement 2"
-L2543,S5,SKU021,Yaourt,DÉMARQUER,priority,0,9,7.4,0,1.6,50,91.9,45.95,55.1,407.45,false,"DLC à J+0, stock 9 > écoulement 0"
-L2421,S2,SKU022,Lait frais,DÉMARQUER,priority,0,8,6.5,0,1.5,50,72.72,36.36,61.97,405.18,false,"DLC à J+0, stock 8 > écoulement 0"
-L2589,S6,SKU022,Lait frais,DÉMARQUER,priority,0,9,6.5,0,2.5,50,72.72,36.36,61.97,401.87,false,"DLC à J+0, stock 9 > écoulement 0"
-L2130,S5,SKU028,Beurre,DÉMARQUER,priority,2,10,8.4,2,1.6,50,76.9,38.45,47.9,400.89,false,"DLC à J+2, stock 10 > écoulement 2"
-L870,S3,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,78.9,78.9,49.69,397.52,false,Périmé depuis 1 j — retrait immédiat
-L1541,S2,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,78.9,78.9,49.69,397.52,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L1546,S2,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,78.9,78.9,49.69,397.52,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L2197,S2,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Périmé depuis 1 j — retrait immédiat
-L2272,S4,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Périmé depuis 1 j — retrait immédiat
-L2669,S2,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Périmé depuis 1 j — retrait immédiat
-L2781,S5,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,63.12,63.12,49.69,397.52,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L3037,S5,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,394.64,false,"DLC à J+0, stock 10 > écoulement 0"
-L3038,S5,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,394.64,false,"DLC à J+0, stock 10 > écoulement 0"
-L1078,S2,SKU021,Yaourt,DÉMARQUER,priority,0,8,7.1,0,0.9,50,91.9,45.95,55.1,393.86,false,"DLC à J+0, stock 8 > écoulement 0"
-L3122,S1,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,391.24,false,"DLC à J+0, stock 10 > écoulement 0"
-L472,S6,SKU023,Fromage,DÉMARQUER,priority,0,11,7.9,0,3.1,50,78.9,39.45,49.69,391.14,false,"DLC à J+0, stock 11 > écoulement 0"
-L728,S5,SKU028,Beurre,DÉMARQUER,priority,1,9,8.1,1,0.9,50,76.9,38.45,47.9,387.34,false,"DLC à J+1, stock 9 > écoulement 1"
-L637,S3,SKU027,Crème,DÉMARQUER,priority,0,12,7,0,5,50,83.9,41.95,55,386.38,false,"DLC à J+0, stock 12 > écoulement 0"
-L1032,S1,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Périmé depuis 1 j — retrait immédiat
-L1354,S3,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Périmé depuis 1 j — retrait immédiat
-L2548,S5,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Périmé depuis 1 j — retrait immédiat
-L173,S4,SKU027,Crème,CONTRÔLER,review,19,7,0,,,0,83.9,83.9,55,385,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1208,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Périmé depuis 1 j — retrait immédiat
-L2067,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Périmé depuis 1 j — retrait immédiat
-L2752,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Périmé depuis 1 j — retrait immédiat
-L1808,S3,SKU027,Crème,DÉMARQUER,priority,0,12,7,0,5,50,67.12,33.56,55,384.49,false,"DLC à J+0, stock 12 > écoulement 0"
-L917,S4,SKU024,Dessert,DÉMARQUER,priority,0,11,8.1,0,2.9,50,76.9,38.45,47.02,380.74,false,"DLC à J+0, stock 11 > écoulement 0"
-L515,S1,SKU024,Dessert,RETIRER,withdraw,-1,8,0,,,0,76.9,76.9,47.02,376.16,false,Périmé depuis 1 j — retrait immédiat
-L2238,S3,SKU024,Dessert,CONTRÔLER,review,16,8,0,,,0,61.52,61.52,47.02,376.16,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L1825,S4,SKU022,Lait frais,DÉMARQUER,priority,1,11,6,2,5,50,90.9,45.45,61.97,372.52,false,"DLC à J+1, stock 11 > écoulement 2"
-L1217,S5,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,90.9,90.9,61.97,371.82,false,Périmé depuis 1 j — retrait immédiat
-L1995,S3,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,90.9,90.9,61.97,371.82,false,Périmé depuis 1 j — retrait immédiat
-L2727,S4,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,72.72,72.72,61.97,371.82,false,Périmé depuis 1 j — retrait immédiat
-L464,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Périmé depuis 1 j — retrait immédiat
-L2491,S3,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Périmé depuis 1 j — retrait immédiat
-L3007,S4,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Périmé depuis 1 j — retrait immédiat
-L3036,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Périmé depuis 1 j — retrait immédiat
-L3252,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Périmé depuis 1 j — retrait immédiat
-L1442,S5,SKU022,Lait frais,DÉMARQUER,priority,0,9,5.9,0,3.1,50,90.9,45.45,61.97,365.63,false,"DLC à J+0, stock 9 > écoulement 0"
-L950,S5,SKU022,Lait frais,DÉMARQUER,priority,0,8,5.8,0,2.2,50,90.9,45.45,61.97,358.36,false,"DLC à J+0, stock 8 > écoulement 0"
-L1900,S6,SKU027,Crème,DÉMARQUER,priority,0,12,6.5,0,5.5,45,67.12,36.92,55,355.52,false,"DLC à J+0, stock 12 > écoulement 0"
-L319,S2,SKU022,Lait frais,DÉMARQUER,priority,1,10,5.7,3,4.3,50,90.9,45.45,61.97,350.85,false,"DLC à J+1, stock 10 > écoulement 3"
-L3257,S6,SKU023,Fromage,DÉMARQUER,priority,0,11,7,0,4,50,78.9,39.45,49.69,349,false,"DLC à J+0, stock 11 > écoulement 0"
-L120,S3,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Périmé depuis 1 j — retrait immédiat
-L1186,S4,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Périmé depuis 1 j — retrait immédiat
-L1525,S1,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Périmé depuis 1 j — retrait immédiat
-L1539,S2,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Périmé depuis 1 j — retrait immédiat
-L2664,S2,SKU022,Lait frais,DÉMARQUER,priority,0,7,5.6,0,1.4,50,72.72,36.36,61.97,344.2,false,"DLC à J+0, stock 7 > écoulement 0"
-L1004,S6,SKU024,Dessert,DÉMARQUER,priority,0,11,7.3,0,3.7,50,76.9,38.45,47.02,341.12,false,"DLC à J+0, stock 11 > écoulement 0"
-L1399,S4,SKU021,Yaourt,DÉMARQUER,priority,1,12,6.2,2,5.8,40,91.9,55.14,55.1,339.24,false,"DLC à J+1, stock 12 > écoulement 2"
-L1254,S6,SKU021,Yaourt,DÉMARQUER,priority,0,8,6.1,0,1.9,50,91.9,45.95,55.1,335.82,false,"DLC à J+0, stock 8 > écoulement 0"
-L243,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Périmé depuis 1 j — retrait immédiat
-L1715,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,29.52,29.52,27.83,333.96,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L2125,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,29.52,29.52,27.83,333.96,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L2286,S4,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,36.9,36.9,27.83,333.96,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L2343,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Périmé depuis 1 j — retrait immédiat
-L2387,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Périmé depuis 1 j — retrait immédiat
-L919,S4,SKU024,Dessert,DÉMARQUER,priority,0,10,7.1,0,2.9,50,76.9,38.45,47.02,333.72,false,"DLC à J+0, stock 10 > écoulement 0"
-L2656,S1,SKU030,Œufs,DÉMARQUER,priority,0,8,6.3,0,1.7,50,76.9,38.45,52.43,331.38,false,"DLC à J+0, stock 8 > écoulement 0"
-L1859,S5,SKU021,Yaourt,RETIRER,withdraw,-1,6,0,,,0,91.9,91.9,55.1,330.6,false,Périmé depuis 1 j — retrait immédiat
-L2308,S4,SKU029,Jus frais,CONTRÔLER,review,7,12,0,,,0,38.9,38.9,27.54,330.48,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+7, indicative)"
-L1502,S6,SKU027,Crème,RETIRER,withdraw,-1,6,0,,,0,67.12,67.12,55,330,false,Périmé depuis 1 j — retrait immédiat
-L358,S2,SKU030,Œufs,DÉMARQUER,priority,0,7,6.2,0,0.8,50,76.9,38.45,52.43,322.6,false,"DLC à J+0, stock 7 > écoulement 0"
-L1069,S1,SKU030,Œufs,DÉMARQUER,priority,1,12,6.1,6,5.9,40,61.52,36.91,52.43,320.27,false,"DLC à J+1, stock 12 > écoulement 6"
-L2043,S4,SKU021,Yaourt,DÉMARQUER,priority,2,11,5.8,6,5.2,45,91.9,50.55,55.1,319.47,false,"DLC à J+2, stock 11 > écoulement 6"
-L495,S6,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Périmé depuis 1 j — retrait immédiat
-L1394,S3,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Périmé depuis 1 j — retrait immédiat
-L2492,S3,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Périmé depuis 1 j — retrait immédiat
-L2038,S3,SKU030,Œufs,DÉMARQUER,priority,1,10,6,3,4,50,76.9,38.45,52.43,312.61,false,"DLC à J+1, stock 10 > écoulement 3"
-L1360,S3,SKU022,Lait frais,RETIRER,withdraw,-1,5,0,,,0,90.9,90.9,61.97,309.85,false,Périmé depuis 1 j — retrait immédiat
-L2514,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,11,0,,,0,36.9,36.9,27.83,306.13,false,Périmé depuis 1 j — retrait immédiat
-L176,S4,SKU029,Jus frais,RETIRER,withdraw,-1,11,0,,,0,38.9,38.9,27.54,302.94,false,Périmé depuis 1 j — retrait immédiat
-L699,S5,SKU022,Lait frais,DÉMARQUER,priority,0,7,4.9,0,2.1,50,90.9,45.45,61.97,301.94,false,"DLC à J+0, stock 7 > écoulement 0"
-L1396,S3,SKU030,Œufs,DÉMARQUER,priority,0,8,5.7,0,2.3,50,76.9,38.45,52.43,300.83,false,"DLC à J+0, stock 8 > écoulement 0"
-L1000,S6,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Périmé depuis 1 j — retrait immédiat
-L1545,S2,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Périmé depuis 1 j — retrait immédiat
-L1832,S4,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Périmé depuis 1 j — retrait immédiat
-L2234,S3,SKU023,Fromage,CONTRÔLER,review,15,6,0,,,0,63.12,63.12,49.69,298.14,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L2621,S6,SKU027,Crème,DÉMARQUER,priority,0,11,5.4,0,5.6,40,83.9,50.34,55,297.48,false,"DLC à J+0, stock 11 > écoulement 0"
-L2692,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,5.6,1,3.4,50,76.9,38.45,52.43,293.12,false,"DLC à J+1, stock 9 > écoulement 1"
-L2694,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,5.6,1,3.4,50,76.9,38.45,52.43,293.12,false,"DLC à J+1, stock 9 > écoulement 1"
-L8,S1,SKU022,Lait frais,DÉMARQUER,priority,0,7,4.7,0,2.3,50,90.9,45.45,61.97,292.25,false,"DLC à J+0, stock 7 > écoulement 0"
-L2528,S4,SKU027,Crème,DÉMARQUER,priority,0,10,5.3,0,4.7,45,83.9,46.15,55,288.83,false,"DLC à J+0, stock 10 > écoulement 0"
-L1773,S2,SKU029,Jus frais,DÉMARQUER,priority,1,11,10.5,2,0.5,50,38.9,19.45,27.54,288.53,false,"DLC à J+1, stock 11 > écoulement 2"
-L1076,S2,SKU021,Yaourt,DÉMARQUER,priority,0,6,5.1,0,0.9,50,91.9,45.95,55.1,283.66,false,"DLC à J+0, stock 6 > écoulement 0"
-L2816,S6,SKU024,Dessert,CONTRÔLER,review,16,6,0,,,0,76.9,76.9,47.02,282.12,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L3173,S3,SKU024,Dessert,DÉMARQUER,priority,0,10,5.9,0,4.1,50,76.9,38.45,47.02,279.26,false,"DLC à J+0, stock 10 > écoulement 0"
-L2885,S1,SKU026,Jambon de dinde,RETIRER,withdraw,-1,10,0,,,0,36.9,36.9,27.83,278.3,false,Périmé depuis 1 j — retrait immédiat
-L639,S3,SKU027,Crème,DÉMARQUER,priority,0,10,5,0,5,40,83.9,50.34,55,276.38,false,"DLC à J+0, stock 10 > écoulement 0"
-L605,S2,SKU030,Œufs,DÉMARQUER,priority,0,6,5.3,0,0.7,50,61.52,30.76,52.43,275.36,false,"DLC à J+0, stock 6 > écoulement 0"
-L252,S6,SKU027,Crème,CONTRÔLER,review,19,5,0,,,0,83.9,83.9,55,275,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L760,S6,SKU027,Crème,RETIRER,withdraw,-1,5,0,,,0,83.9,83.9,55,275,false,Périmé depuis 1 j — retrait immédiat
-L2357,S5,SKU027,Crème,RETIRER,withdraw,-1,5,0,,,0,83.9,83.9,55,275,false,Périmé depuis 1 j — retrait immédiat
-L1126,S3,SKU021,Yaourt,DÉMARQUER,priority,1,10,5,3,5,40,91.9,55.14,55.1,273.61,false,"DLC à J+1, stock 10 > écoulement 3"
-L2714,S3,SKU027,Crème,DÉMARQUER,priority,0,10,5,0,5,40,83.9,50.34,55,272.33,false,"DLC à J+0, stock 10 > écoulement 0"
-L2181,S2,SKU021,Yaourt,DÉMARQUER,priority,2,9,4.9,4,4.1,45,91.9,50.55,55.1,267.56,false,"DLC à J+2, stock 9 > écoulement 4"
-L56,S1,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Périmé depuis 1 j — retrait immédiat
-L993,S5,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,61.52,61.52,52.43,262.15,false,Périmé depuis 1 j — retrait immédiat
-L1311,S1,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Périmé depuis 1 j — retrait immédiat
-L2540,S4,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Périmé depuis 1 j — retrait immédiat
-L1514,S6,SKU028,Beurre,DÉMARQUER,priority,0,7,5.5,0,1.5,50,61.52,30.76,47.9,261.17,false,"DLC à J+0, stock 7 > écoulement 0"
-L2090,S4,SKU030,Œufs,DÉMARQUER,priority,0,6,4.9,0,1.1,50,76.9,38.45,52.43,259.12,false,"DLC à J+0, stock 6 > écoulement 0"
-L3011,S5,SKU021,Yaourt,DÉMARQUER,priority,1,12,4.6,11,7.4,25,73.52,55.14,55.1,255.21,false,"DLC à J+1, stock 12 > écoulement 11"
-L3131,S2,SKU023,Fromage,DÉMARQUER,priority,0,8,5.1,0,2.9,50,78.9,39.45,49.69,252.27,false,"DLC à J+0, stock 8 > écoulement 0"
-L3159,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,4.8,2,4.2,45,76.9,42.3,52.43,251.43,false,"DLC à J+1, stock 9 > écoulement 2"
-L1014,S6,SKU026,Jambon de dinde,CONTRÔLER,review,18,9,0,,,0,36.9,36.9,27.83,250.47,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L1878,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,9,0,,,0,29.52,29.52,27.83,250.47,false,Périmé depuis 1 j — retrait immédiat
-L1917,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,9,0,,,0,29.52,29.52,27.83,250.47,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L3215,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,9,0,,,0,36.9,36.9,27.83,250.47,false,Périmé depuis 1 j — retrait immédiat
-L911,S4,SKU023,Fromage,CONTRÔLER,review,15,5,0,,,0,78.9,78.9,49.69,248.45,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L1084,S2,SKU023,Fromage,CONTRÔLER,review,15,5,0,,,0,78.9,78.9,49.69,248.45,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L1538,S2,SKU023,Fromage,RETIRER,withdraw,-1,5,0,,,0,78.9,78.9,49.69,248.45,false,Périmé depuis 1 j — retrait immédiat
-L1915,S1,SKU023,Fromage,RETIRER,withdraw,-1,5,0,,,0,78.9,78.9,49.69,248.45,false,Périmé depuis 1 j — retrait immédiat
-L657,S4,SKU022,Lait frais,CONTRÔLER,review,14,4,0,,,0,90.9,90.9,61.97,247.88,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L1699,S1,SKU022,Lait frais,CONTRÔLER,review,14,4,0,,,0,90.9,90.9,61.97,247.88,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L2470,S3,SKU022,Lait frais,RETIRER,withdraw,-1,4,0,,,0,72.72,72.72,61.97,247.88,false,Périmé depuis 1 j — retrait immédiat
-L3074,S6,SKU029,Jus frais,RETIRER,withdraw,-1,9,0,,,0,38.9,38.9,27.54,247.86,false,Périmé depuis 1 j — retrait immédiat
-L1262,S6,SKU024,Dessert,DÉMARQUER,priority,0,9,5.3,0,3.7,50,76.9,38.45,47.02,247.83,false,"DLC à J+0, stock 9 > écoulement 0"
-L2261,S3,SKU030,Œufs,DÉMARQUER,priority,0,6,4.7,0,1.3,50,76.9,38.45,52.43,246.95,false,"DLC à J+0, stock 6 > écoulement 0"
-L1253,S6,SKU021,Yaourt,DÉMARQUER,priority,1,11,4.4,5,6.6,30,91.9,64.33,55.1,241.65,false,"DLC à J+1, stock 11 > écoulement 5"
-L3250,S5,SKU030,Œufs,DÉMARQUER,priority,1,11,4.6,5,6.4,30,76.9,53.83,52.43,240.31,false,"DLC à J+1, stock 11 > écoulement 5"
-L1906,S1,SKU021,Yaourt,DÉMARQUER,priority,0,6,4.3,0,1.7,50,91.9,45.95,55.1,236.67,false,"DLC à J+0, stock 6 > écoulement 0"
-L425,S4,SKU029,Jus frais,DÉMARQUER,priority,0,9,8.6,0,0.4,50,38.9,19.45,27.54,236.66,false,"DLC à J+0, stock 9 > écoulement 0"
-L712,S5,SKU024,Dessert,CONTRÔLER,review,16,5,0,,,0,76.9,76.9,47.02,235.1,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+16, indicative)"
-L3138,S2,SKU024,Dessert,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,47.02,235.1,false,Périmé depuis 1 j — retrait immédiat
-L608,S3,SKU021,Yaourt,DÉMARQUER,priority,2,11,4.2,10,6.8,25,91.9,68.93,55.1,232.66,false,"DLC à J+2, stock 11 > écoulement 10"
-L244,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,8,0,,,0,36.9,36.9,27.83,222.64,false,Périmé depuis 1 j — retrait immédiat
-L457,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,8,0,,,0,36.9,36.9,27.83,222.64,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L2024,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,8,0,,,0,29.52,29.52,27.83,222.64,false,Périmé depuis 1 j — retrait immédiat
-L2791,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,8,0,,,0,36.9,36.9,27.83,222.64,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L5,S1,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,91.9,91.9,55.1,220.4,false,Périmé depuis 1 j — retrait immédiat
-L1858,S5,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,91.9,91.9,55.1,220.4,false,Périmé depuis 1 j — retrait immédiat
-L2951,S3,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,73.52,73.52,55.1,220.4,false,Périmé depuis 1 j — retrait immédiat
-L3162,S3,SKU021,Yaourt,CONTRÔLER,review,13,4,0,,,0,73.52,73.52,55.1,220.4,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+13, indicative)"
-L1243,S5,SKU029,Jus frais,RETIRER,withdraw,-1,8,0,,,0,31.12,31.12,27.54,220.32,false,Périmé depuis 1 j — retrait immédiat
-L1935,S1,SKU029,Jus frais,RETIRER,withdraw,-1,8,0,,,0,38.9,38.9,27.54,220.32,false,Périmé depuis 1 j — retrait immédiat
-L767,S6,SKU030,Œufs,DÉMARQUER,priority,0,6,4.2,0,1.8,50,61.52,30.76,52.43,220.14,false,"DLC à J+0, stock 6 > écoulement 0"
-L771,S6,SKU030,Œufs,DÉMARQUER,priority,0,6,4.2,0,1.8,50,61.52,30.76,52.43,220.14,false,"DLC à J+0, stock 6 > écoulement 0"
-L135,S3,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L161,S4,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L170,S4,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L388,S3,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L488,S6,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L855,S2,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L1239,S5,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1241,S5,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1922,S1,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1930,S1,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L3069,S6,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Périmé depuis 1 j — retrait immédiat
-L713,S5,SKU024,Dessert,DÉMARQUER,priority,0,8,4.7,0,3.3,50,76.9,38.45,47.02,219.13,false,"DLC à J+0, stock 8 > écoulement 0"
-L130,S3,SKU027,Crème,DÉMARQUER,priority,0,9,4,0,5,30,83.9,58.73,55,218.57,false,"DLC à J+0, stock 9 > écoulement 0"
-L3156,S2,SKU030,Œufs,DÉMARQUER,priority,2,10,4.1,4,5.9,30,76.9,53.83,52.43,216.74,false,"DLC à J+2, stock 10 > écoulement 4"
-L2183,S2,SKU021,Yaourt,DÉMARQUER,priority,2,8,3.9,4,4.1,40,91.9,55.14,55.1,212.46,false,"DLC à J+2, stock 8 > écoulement 4"
-L2350,S5,SKU027,Crème,DÉMARQUER,priority,0,9,3.8,0,5.2,30,83.9,58.73,55,209.79,false,"DLC à J+0, stock 9 > écoulement 0"
-L770,S6,SKU030,Œufs,RETIRER,withdraw,-1,4,0,,,0,61.52,61.52,52.43,209.72,false,Périmé depuis 1 j — retrait immédiat
-L1167,S3,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,61.52,61.52,52.43,209.72,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+8, indicative)"
-L1854,S4,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,76.9,76.9,52.43,209.72,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+8, indicative)"
-L2979,S3,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,76.9,76.9,52.43,209.72,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+8, indicative)"
-L2499,S4,SKU023,Fromage,DÉMARQUER,priority,1,11,4.2,10,6.8,25,63.12,47.34,49.69,208.13,false,"DLC à J+1, stock 11 > écoulement 10"
-L2800,S5,SKU027,Crème,DÉMARQUER,priority,0,9,3.7,0,5.3,30,83.9,58.73,55,205.74,false,"DLC à J+0, stock 9 > écoulement 0"
-L2806,S5,SKU029,Jus frais,DÉMARQUER,priority,1,11,7.3,2,3.7,50,38.9,19.45,27.54,201.9,false,"DLC à J+1, stock 11 > écoulement 2"
-L1039,S1,SKU023,Fromage,RETIRER,withdraw,-1,4,0,,,0,78.9,78.9,49.69,198.76,false,Périmé depuis 1 j — retrait immédiat
-L2778,S5,SKU023,Fromage,CONTRÔLER,review,15,4,0,,,0,63.12,63.12,49.69,198.76,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L3256,S6,SKU023,Fromage,RETIRER,withdraw,-1,4,0,,,0,78.9,78.9,49.69,198.76,false,Périmé depuis 1 j — retrait immédiat
-L2685,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,7.1,0,3.9,50,36.9,18.45,27.83,198.65,false,"DLC à J+0, stock 11 > écoulement 0"
-L1979,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,7.1,0,3.9,50,29.52,14.76,27.83,198.57,false,"DLC à J+0, stock 11 > écoulement 0"
-L323,S2,SKU023,Fromage,DÉMARQUER,priority,0,6,3.9,0,2.1,50,78.9,39.45,49.69,195.03,false,"DLC à J+0, stock 6 > écoulement 0"
-L926,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,7,0,,,0,36.9,36.9,27.83,194.81,false,Périmé depuis 1 j — retrait immédiat
-L1440,S5,SKU021,Yaourt,DÉMARQUER,priority,0,6,3.5,0,2.5,50,91.9,45.95,55.1,193.51,false,"DLC à J+0, stock 6 > écoulement 0"
-L1389,S3,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,31.12,31.12,27.54,192.78,false,Périmé depuis 1 j — retrait immédiat
-L1813,S3,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,38.9,38.9,27.54,192.78,false,Périmé depuis 1 j — retrait immédiat
-L3035,S5,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,38.9,38.9,27.54,192.78,false,Périmé depuis 1 j — retrait immédiat
-L423,S4,SKU028,Beurre,DÉMARQUER,priority,0,4,4,0,0,50,76.9,38.45,47.9,191.6,false,"DLC à J+0, stock 4 > écoulement 0"
-L1771,S2,SKU028,Beurre,CONTRÔLER,review,20,4,0,,,0,76.9,76.9,47.9,191.6,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+20, indicative)"
-L48,S1,SKU029,Jus frais,DÉMARQUER,priority,1,10,6.9,2,3.1,50,38.9,19.45,27.54,191.37,false,"DLC à J+1, stock 10 > écoulement 2"
-L1109,S2,SKU027,Crème,DÉMARQUER,priority,0,8,3.5,0,4.5,30,83.9,58.73,55,191.3,false,"DLC à J+0, stock 8 > écoulement 0"
-L660,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,3.8,0,2.2,50,78.9,39.45,49.69,188.72,false,"DLC à J+0, stock 6 > écoulement 0"
-L664,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,3.8,0,2.2,50,78.9,39.45,49.69,188.72,false,"DLC à J+0, stock 6 > écoulement 0"
-L915,S4,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Périmé depuis 1 j — retrait immédiat
-L1492,S6,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Périmé depuis 1 j — retrait immédiat
-L3135,S2,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Périmé depuis 1 j — retrait immédiat
-L2327,S5,SKU023,Fromage,DÉMARQUER,priority,1,12,3.8,9,8.2,20,63.12,50.5,49.69,187.42,false,"DLC à J+1, stock 12 > écoulement 9"
-L1663,S5,SKU030,Œufs,DÉMARQUER,priority,0,6,3.6,0,2.4,50,76.9,38.45,52.43,187.05,false,"DLC à J+0, stock 6 > écoulement 0"
-L3249,S5,SKU030,Œufs,DÉMARQUER,priority,0,6,3.6,0,2.4,50,76.9,38.45,52.43,187.05,false,"DLC à J+0, stock 6 > écoulement 0"
-L1949,S2,SKU022,Lait frais,RETIRER,withdraw,-1,3,0,,,0,90.9,90.9,61.97,185.91,false,Périmé depuis 1 j — retrait immédiat
-L2191,S2,SKU022,Lait frais,CONTRÔLER,review,14,3,0,,,0,90.9,90.9,61.97,185.91,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L2627,S6,SKU029,Jus frais,DÉMARQUER,priority,0,8,6.7,0,1.3,50,38.9,19.45,27.54,185.75,false,"DLC à J+0, stock 8 > écoulement 0"
-L2318,S5,SKU021,Yaourt,DÉMARQUER,priority,1,8,3.4,4,4.6,30,91.9,64.33,55.1,185.33,false,"DLC à J+1, stock 8 > écoulement 4"
-L2852,S6,SKU030,Œufs,DÉMARQUER,priority,1,10,3.4,4,6.6,20,76.9,61.52,52.43,179.86,false,"DLC à J+1, stock 10 > écoulement 4"
-L2166,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,6.4,0,4.6,50,36.9,18.45,27.83,177.25,false,"DLC à J+0, stock 11 > écoulement 0"
-L1285,S6,SKU029,Jus frais,DÉMARQUER,priority,1,11,6.4,2,4.6,50,31.12,15.56,27.54,176.44,false,"DLC à J+1, stock 11 > écoulement 2"
-L3141,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,6.3,0,4.7,50,36.9,18.45,27.83,174.77,false,"DLC à J+0, stock 11 > écoulement 0"
-L467,S5,SKU030,Œufs,DÉMARQUER,priority,1,8,3.3,2,4.7,30,76.9,53.83,52.43,174.61,false,"DLC à J+1, stock 8 > écoulement 2"
-L2096,S5,SKU021,Yaourt,DÉMARQUER,priority,2,11,3.2,4,7.8,20,91.9,73.52,55.1,174.37,false,"DLC à J+2, stock 11 > écoulement 4"
-L181,S5,SKU021,Yaourt,DÉMARQUER,priority,2,11,3.2,6,7.8,20,91.9,73.52,55.1,173.68,false,"DLC à J+2, stock 11 > écoulement 6"
-L2663,S2,SKU022,Lait frais,DÉMARQUER,priority,1,8,2.8,4,5.2,20,72.72,58.18,61.97,171.3,false,"DLC à J+1, stock 8 > écoulement 4"
-L1668,S6,SKU022,Lait frais,DÉMARQUER,priority,1,12,2.8,4,9.2,15,90.9,77.27,61.97,170.69,false,"DLC à J+1, stock 12 > écoulement 4"
-L2632,S1,SKU021,Yaourt,DÉMARQUER,priority,1,9,3.1,4,5.9,20,73.52,58.82,55.1,169.3,false,"DLC à J+1, stock 9 > écoulement 4"
-L942,S4,SKU029,Jus frais,DÉMARQUER,priority,2,9,6.1,8,2.9,50,31.12,15.56,27.54,168.68,false,"DLC à J+2, stock 9 > écoulement 8"
-L443,S5,SKU024,Dessert,DÉMARQUER,priority,0,7,3.6,0,3.4,40,76.9,46.14,47.02,168.17,false,"DLC à J+0, stock 7 > écoulement 0"
-L2634,S1,SKU022,Lait frais,DÉMARQUER,priority,0,5,2.7,0,2.3,45,72.72,40,61.97,168.04,false,"DLC à J+0, stock 5 > écoulement 0"
-L634,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Périmé depuis 1 j — retrait immédiat
-L725,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Périmé depuis 1 j — retrait immédiat
-L792,S1,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Périmé depuis 1 j — retrait immédiat
-L1059,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,6,0,,,0,36.9,36.9,27.83,166.98,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L945,S5,SKU021,Yaourt,RETIRER,withdraw,-1,3,0,,,0,91.9,91.9,55.1,165.3,false,Périmé depuis 1 j — retrait immédiat
-L1823,S4,SKU021,Yaourt,RETIRER,withdraw,-1,3,0,,,0,91.9,91.9,55.1,165.3,false,Périmé depuis 1 j — retrait immédiat
-L1214,S4,SKU029,Jus frais,RETIRER,withdraw,-1,6,0,,,0,31.12,31.12,27.54,165.24,false,Périmé depuis 1 j — retrait immédiat
-L300,S1,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Périmé depuis 1 j — retrait immédiat
-L1770,S2,SKU027,Crème,CONTRÔLER,review,19,3,0,,,0,67.12,67.12,55,165,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L1848,S4,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,67.12,67.12,55,165,false,Périmé depuis 1 j — retrait immédiat
-L2486,S3,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Périmé depuis 1 j — retrait immédiat
-L2613,S6,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Périmé depuis 1 j — retrait immédiat
-L2888,S1,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Périmé depuis 1 j — retrait immédiat
-L2517,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,10,5.9,0,4.1,50,36.9,18.45,27.83,164.51,false,"DLC à J+0, stock 10 > écoulement 0"
-L1320,S2,SKU022,Lait frais,DÉMARQUER,priority,0,5,2.6,0,2.4,45,90.9,50,61.97,163.44,false,"DLC à J+0, stock 5 > écoulement 0"
-L1347,S2,SKU029,Jus frais,DÉMARQUER,priority,0,7,5.9,0,1.1,50,31.12,15.56,27.54,163.12,false,"DLC à J+0, stock 7 > écoulement 0"
-L1349,S2,SKU029,Jus frais,DÉMARQUER,priority,1,9,5.8,4,3.2,50,31.12,15.56,27.54,160,false,"DLC à J+1, stock 9 > écoulement 4"
-L1831,S4,SKU023,Fromage,DÉMARQUER,priority,1,10,3.2,6,6.8,20,78.9,63.12,49.69,159.41,false,"DLC à J+1, stock 10 > écoulement 6"
-L221,S5,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Périmé depuis 1 j — retrait immédiat
-L944,S4,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,61.52,61.52,52.43,157.29,false,Périmé depuis 1 j — retrait immédiat
-L994,S5,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,61.52,61.52,52.43,157.29,false,Périmé depuis 1 j — retrait immédiat
-L1817,S3,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Périmé depuis 1 j — retrait immédiat
-L1856,S4,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Périmé depuis 1 j — retrait immédiat
-L2321,S5,SKU022,Lait frais,DÉMARQUER,priority,1,9,2.5,5,6.5,15,90.9,77.27,61.97,156.63,false,"DLC à J+1, stock 9 > écoulement 5"
-L2143,S6,SKU024,Dessert,DÉMARQUER,priority,0,7,3.3,0,3.7,35,61.52,39.99,47.02,154.03,false,"DLC à J+0, stock 7 > écoulement 0"
-L145,S4,SKU021,Yaourt,DÉMARQUER,priority,2,8,2.8,6,5.2,25,91.9,68.93,55.1,153.48,false,"DLC à J+2, stock 8 > écoulement 6"
-L2569,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,10,5.4,0,4.6,45,36.9,20.3,27.83,149.86,false,"DLC à J+0, stock 10 > écoulement 0"
-L2577,S5,SKU027,Crème,DÉMARQUER,priority,0,8,2.7,0,5.3,20,83.9,67.12,55,149.86,false,"DLC à J+0, stock 8 > écoulement 0"
-L555,S2,SKU023,Fromage,DÉMARQUER,priority,0,5,3,0,2,50,78.9,39.45,49.69,149.5,false,"DLC à J+0, stock 5 > écoulement 0"
-L230,S6,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Périmé depuis 1 j — retrait immédiat
-L268,S1,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Périmé depuis 1 j — retrait immédiat
-L554,S2,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Périmé depuis 1 j — retrait immédiat
-L1181,S4,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Périmé depuis 1 j — retrait immédiat
-L2671,S2,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,63.12,63.12,49.69,149.07,false,Périmé depuis 1 j — retrait immédiat
-L539,S1,SKU027,Crème,DÉMARQUER,priority,0,8,2.7,0,5.3,20,83.9,67.12,55,149,false,"DLC à J+0, stock 8 > écoulement 0"
-L2257,S3,SKU028,Beurre,CONTRÔLER,review,20,3,0,,,0,76.9,76.9,47.9,143.7,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+20, indicative)"
-L3153,S2,SKU028,Beurre,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,47.9,143.7,false,Périmé depuis 1 j — retrait immédiat
-L2432,S2,SKU024,Dessert,DÉMARQUER,priority,1,11,3,4,8,15,61.52,52.29,47.02,140.42,false,"DLC à J+1, stock 11 > écoulement 4"
-L1402,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,2.8,0,3.2,35,78.9,51.29,49.69,140.41,false,"DLC à J+0, stock 6 > écoulement 0"
-L242,S6,SKU026,Jambon de dinde,CONTRÔLER,review,18,5,0,,,0,36.9,36.9,27.83,139.15,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L453,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,5,0,,,0,36.9,36.9,27.83,139.15,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L484,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Périmé depuis 1 j — retrait immédiat
-L1017,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Périmé depuis 1 j — retrait immédiat
-L2020,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,29.52,29.52,27.83,139.15,false,Périmé depuis 1 j — retrait immédiat
-L2967,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Périmé depuis 1 j — retrait immédiat
-L3142,S2,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Périmé depuis 1 j — retrait immédiat
-L310,S1,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Périmé depuis 1 j — retrait immédiat
-L894,S3,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,31.12,31.12,27.54,137.7,false,Périmé depuis 1 j — retrait immédiat
-L2719,S3,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Périmé depuis 1 j — retrait immédiat
-L2977,S3,SKU029,Jus frais,CONTRÔLER,review,7,5,0,,,0,38.9,38.9,27.54,137.7,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+7, indicative)"
-L3073,S6,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Périmé depuis 1 j — retrait immédiat
-L103,S2,SKU030,Œufs,DÉMARQUER,priority,1,5,2.5,4,2.5,40,76.9,46.14,52.43,132.34,false,"DLC à J+1, stock 5 > écoulement 4"
-L2626,S6,SKU029,Jus frais,DÉMARQUER,priority,0,6,4.7,0,1.3,50,38.9,19.45,27.54,130.67,false,"DLC à J+0, stock 6 > écoulement 0"
-L1287,S6,SKU030,Œufs,DÉMARQUER,priority,1,9,2.5,8,6.5,15,61.52,52.29,52.43,129.85,false,"DLC à J+1, stock 9 > écoulement 8"
-L1248,S5,SKU030,Œufs,DÉMARQUER,priority,0,4,2.4,0,1.6,50,61.52,30.76,52.43,127.99,false,"DLC à J+0, stock 4 > écoulement 0"
-L773,S1,SKU021,Yaourt,DÉMARQUER,priority,0,4,2.3,0,1.7,50,91.9,45.95,55.1,126.15,false,"DLC à J+0, stock 4 > écoulement 0"
-L940,S4,SKU027,Crème,DÉMARQUER,priority,0,7,2.3,0,4.7,20,83.9,67.12,55,123.83,false,"DLC à J+0, stock 7 > écoulement 0"
-L1228,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,9,4.4,0,4.6,40,36.9,22.14,27.83,122.47,false,"DLC à J+0, stock 9 > écoulement 0"
-L2107,S5,SKU024,Dessert,DÉMARQUER,priority,0,6,2.6,0,3.4,30,61.52,43.06,47.02,121.87,false,"DLC à J+0, stock 6 > écoulement 0"
-L463,S5,SKU030,Œufs,DÉMARQUER,priority,2,10,2.2,4,7.8,15,76.9,65.37,52.43,117.41,false,"DLC à J+2, stock 10 > écoulement 4"
-L2630,S1,SKU021,Yaourt,DÉMARQUER,priority,1,8,2.1,4,5.9,15,73.52,62.49,55.1,114.2,false,"DLC à J+1, stock 8 > écoulement 4"
-L3216,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,9,4.1,0,4.9,35,36.9,23.98,27.83,113.25,false,"DLC à J+0, stock 9 > écoulement 0"
-L2454,S2,SKU030,Œufs,DÉMARQUER,priority,0,3,2.1,0,0.9,50,76.9,38.45,52.43,112.57,false,"DLC à J+0, stock 3 > écoulement 0"
-L128,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,4,0,,,0,36.9,36.9,27.83,111.32,false,Périmé depuis 1 j — retrait immédiat
-L1305,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,4,0,,,0,36.9,36.9,27.83,111.32,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L1460,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,4,0,,,0,36.9,36.9,27.83,111.32,false,Périmé depuis 1 j — retrait immédiat
-L2128,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,4,0,,,0,29.52,29.52,27.83,111.32,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L1738,S2,SKU021,Yaourt,CONTRÔLER,review,13,2,0,,,0,91.9,91.9,55.1,110.2,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+13, indicative)"
-L3232,S5,SKU021,Yaourt,RETIRER,withdraw,-1,2,0,,,0,73.52,73.52,55.1,110.2,false,Périmé depuis 1 j — retrait immédiat
-L49,S1,SKU029,Jus frais,CONTRÔLER,review,7,4,0,,,0,38.9,38.9,27.54,110.16,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+7, indicative)"
-L424,S4,SKU029,Jus frais,RETIRER,withdraw,-1,4,0,,,0,38.9,38.9,27.54,110.16,false,Périmé depuis 1 j — retrait immédiat
-L2037,S3,SKU029,Jus frais,RETIRER,withdraw,-1,4,0,,,0,38.9,38.9,27.54,110.16,false,Périmé depuis 1 j — retrait immédiat
-L2450,S2,SKU027,Crème,CONTRÔLER,review,19,2,0,,,0,83.9,83.9,55,110,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+19, indicative)"
-L307,S1,SKU029,Jus frais,DÉMARQUER,priority,0,5,4,0,1,50,38.9,19.45,27.54,109.09,false,"DLC à J+0, stock 5 > écoulement 0"
-L1937,S1,SKU029,Jus frais,DÉMARQUER,priority,0,5,4,0,1,50,38.9,19.45,27.54,109.09,false,"DLC à J+0, stock 5 > écoulement 0"
-L882,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,8,3.6,0,4.4,35,36.9,23.98,27.83,100.06,false,"DLC à J+0, stock 8 > écoulement 0"
-L2237,S3,SKU023,Fromage,RETIRER,withdraw,-1,2,0,,,0,63.12,63.12,49.69,99.38,false,Périmé depuis 1 j — retrait immédiat
-L1904,S6,SKU028,Beurre,CONTRÔLER,review,20,2,0,,,0,76.9,76.9,47.9,95.8,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+20, indicative)"
-L1140,S3,SKU024,Dessert,RETIRER,withdraw,-1,2,0,,,0,76.9,76.9,47.02,94.04,false,Périmé depuis 1 j — retrait immédiat
-L1882,S5,SKU029,Jus frais,DÉMARQUER,priority,1,6,3.3,2,2.7,50,38.9,19.45,27.54,89.91,false,"DLC à J+1, stock 6 > écoulement 2"
-L2407,S1,SKU027,Crème,DÉMARQUER,priority,0,7,1.6,0,5.4,15,83.9,71.31,55,89.07,false,"DLC à J+0, stock 7 > écoulement 0"
-L90,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.2,0,3.8,35,36.9,23.98,27.83,87.96,false,"DLC à J+0, stock 7 > écoulement 0"
-L1102,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.1,0,3.9,35,36.9,23.98,27.83,87.33,false,"DLC à J+0, stock 7 > écoulement 0"
-L350,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.1,0,3.9,35,36.9,23.98,27.83,87.05,false,"DLC à J+0, stock 7 > écoulement 0"
-L1133,S3,SKU024,Dessert,DÉMARQUER,priority,0,5,1.8,0,3.2,25,76.9,57.68,47.02,84.52,false,"DLC à J+0, stock 5 > écoulement 0"
-L95,S2,SKU026,Jambon de dinde,CONTRÔLER,review,18,3,0,,,0,36.9,36.9,27.83,83.49,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L2607,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,3,0,,,0,36.9,36.9,27.83,83.49,false,Périmé depuis 1 j — retrait immédiat
-L3109,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,3,0,,,0,36.9,36.9,27.83,83.49,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+18, indicative)"
-L1572,S3,SKU022,Lait frais,DÉMARQUER,priority,1,9,1.3,6,7.7,10,90.9,81.81,61.97,82.7,false,"DLC à J+1, stock 9 > écoulement 6"
-L645,S3,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,38.9,38.9,27.54,82.62,false,Périmé depuis 1 j — retrait immédiat
-L1245,S5,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,31.12,31.12,27.54,82.62,false,Périmé depuis 1 j — retrait immédiat
-L2309,S4,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,38.9,38.9,27.54,82.62,false,Périmé depuis 1 j — retrait immédiat
-L99,S2,SKU027,Crème,DÉMARQUER,priority,0,6,1.5,0,4.5,15,83.9,71.31,55,82.54,false,"DLC à J+0, stock 6 > écoulement 0"
-L543,S1,SKU029,Jus frais,DÉMARQUER,priority,2,8,3,2,5,25,38.9,29.17,27.54,81.84,false,"DLC à J+2, stock 8 > écoulement 2"
-L1564,S2,SKU029,Jus frais,DÉMARQUER,priority,0,4,3,0,1,50,38.9,19.45,27.54,81.4,false,"DLC à J+0, stock 4 > écoulement 0"
-L493,S6,SKU029,Jus frais,DÉMARQUER,priority,2,9,2.9,6,6.1,20,38.9,31.12,27.54,80.25,false,"DLC à J+2, stock 9 > écoulement 6"
-L1022,S6,SKU029,Jus frais,DÉMARQUER,priority,2,10,2.9,6,7.1,20,31.12,24.9,27.54,80.18,false,"DLC à J+2, stock 10 > écoulement 6"
-L1515,S6,SKU029,Jus frais,DÉMARQUER,priority,0,5,2.9,0,2.1,50,31.12,15.56,27.54,79.03,false,"DLC à J+0, stock 5 > écoulement 0"
-L1291,S1,SKU021,Yaourt,DÉMARQUER,priority,0,4,1.4,0,2.6,25,91.9,68.93,55.1,77.51,false,"DLC à J+0, stock 4 > écoulement 0"
-L992,S5,SKU030,Œufs,DÉMARQUER,priority,0,3,1.4,0,1.6,35,61.52,39.99,52.43,74.72,false,"DLC à J+0, stock 3 > écoulement 0"
-L3125,S2,SKU021,Yaourt,DÉMARQUER,priority,0,3,1.3,0,1.7,30,73.52,51.46,55.1,72.09,false,"DLC à J+0, stock 3 > écoulement 0"
-L335,S2,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Périmé depuis 1 j — retrait immédiat
-L341,S2,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Périmé depuis 1 j — retrait immédiat
-L3057,S6,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Périmé depuis 1 j — retrait immédiat
-L3101,S1,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Périmé depuis 1 j — retrait immédiat
-L2689,S2,SKU029,Jus frais,DÉMARQUER,priority,1,4,2.5,2,1.5,50,38.9,19.45,27.54,70.05,false,"DLC à J+1, stock 4 > écoulement 2"
-L2004,S3,SKU023,Fromage,DÉMARQUER,priority,0,4,1.4,0,2.6,25,78.9,59.18,49.69,69.48,false,"DLC à J+0, stock 4 > écoulement 0"
-L2981,S4,SKU021,Yaourt,DÉMARQUER,priority,1,7,1.2,4,5.8,10,73.52,66.17,55.1,66.77,false,"DLC à J+1, stock 7 > écoulement 4"
-L752,S6,SKU025,Salade,RETIRER,withdraw,-1,11,0,,,0,7.9,7.9,5.98,65.78,false,Périmé depuis 1 j — retrait immédiat
-L2829,S6,SKU025,Salade,RETIRER,withdraw,-1,11,0,,,0,7.9,7.9,5.98,65.78,false,Périmé depuis 1 j — retrait immédiat
-L2402,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,2.3,0,4.7,20,36.9,29.52,27.83,63.43,false,"DLC à J+0, stock 7 > écoulement 0"
-L746,S6,SKU024,Dessert,DÉMARQUER,priority,0,5,1.3,0,3.7,15,76.9,65.37,47.02,63.21,false,"DLC à J+0, stock 5 > écoulement 0"
-L768,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,1.2,0,1.8,30,61.52,43.06,52.43,62.85,false,"DLC à J+0, stock 3 > écoulement 0"
-L2673,S2,SKU024,Dessert,DÉMARQUER,priority,0,4,1.3,0,2.7,20,76.9,61.52,47.02,62.26,false,"DLC à J+0, stock 4 > écoulement 0"
-L2270,S4,SKU022,Lait frais,RETIRER,withdraw,-1,1,0,,,0,90.9,90.9,61.97,61.97,false,Périmé depuis 1 j — retrait immédiat
-L2906,S2,SKU022,Lait frais,CONTRÔLER,review,14,1,0,,,0,72.72,72.72,61.97,61.97,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+14, indicative)"
-L3245,S5,SKU029,Jus frais,DÉMARQUER,priority,0,4,2.2,0,1.8,50,38.9,19.45,27.54,61.1,false,"DLC à J+0, stock 4 > écoulement 0"
-L1008,S6,SKU025,Salade,RETIRER,withdraw,-1,10,0,,,0,7.9,7.9,5.98,59.8,false,Périmé depuis 1 j — retrait immédiat
-L1838,S4,SKU025,Salade,CONTRÔLER,review,17,10,0,,,0,6.32,6.32,5.98,59.8,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L1596,S3,SKU029,Jus frais,DÉMARQUER,priority,1,6,2.2,4,3.8,25,38.9,29.17,27.54,59.71,false,"DLC à J+1, stock 6 > écoulement 4"
-L3120,S1,SKU029,Jus frais,DÉMARQUER,priority,0,4,2.1,0,1.9,45,38.9,21.39,27.54,58.2,false,"DLC à J+0, stock 4 > écoulement 0"
-L1028,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,1.1,0,1.9,25,61.52,46.14,52.43,58.15,false,"DLC à J+0, stock 3 > écoulement 0"
-L510,S1,SKU023,Fromage,DÉMARQUER,priority,0,4,1.2,0,2.8,20,78.9,63.12,49.69,57.94,false,"DLC à J+0, stock 4 > écoulement 0"
-L3129,S2,SKU022,Lait frais,DÉMARQUER,priority,1,7,0.9,4,6.1,10,90.9,81.81,61.97,56.68,false,"DLC à J+1, stock 7 > écoulement 4"
-L2657,S1,SKU030,Œufs,DÉMARQUER,priority,1,7,1.1,2,5.9,10,76.9,69.21,52.43,55.71,false,"DLC à J+1, stock 7 > écoulement 2"
-L212,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,2,0,,,0,36.9,36.9,27.83,55.66,false,Périmé depuis 1 j — retrait immédiat
-L3009,S4,SKU030,Œufs,DÉMARQUER,priority,0,3,1.1,0,1.9,25,76.9,57.68,52.43,55.25,false,"DLC à J+0, stock 3 > écoulement 0"
-L1944,S2,SKU021,Yaourt,RETIRER,withdraw,-1,1,0,,,0,91.9,91.9,55.1,55.1,false,Périmé depuis 1 j — retrait immédiat
-L426,S4,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Périmé depuis 1 j — retrait immédiat
-L2179,S1,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Périmé depuis 1 j — retrait immédiat
-L2653,S1,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Périmé depuis 1 j — retrait immédiat
-L695,S4,SKU030,Œufs,DÉMARQUER,priority,0,2,1,0,1,45,61.52,33.84,52.43,54.6,false,"DLC à J+0, stock 2 > écoulement 0"
-L2178,S1,SKU029,Jus frais,DÉMARQUER,priority,2,7,2,6,5,15,38.9,33.06,27.54,54.3,false,"DLC à J+2, stock 7 > écoulement 6"
-L1936,S1,SKU029,Jus frais,DÉMARQUER,priority,1,5,2,3,3,25,38.9,29.17,27.54,54.17,false,"DLC à J+1, stock 5 > écoulement 3"
-L200,S5,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Périmé depuis 1 j — retrait immédiat
-L717,S5,SKU025,Salade,CONTRÔLER,review,17,9,0,,,0,7.9,7.9,5.98,53.82,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L1053,S1,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Périmé depuis 1 j — retrait immédiat
-L2869,S1,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Périmé depuis 1 j — retrait immédiat
-L2315,S4,SKU030,Œufs,DÉMARQUER,priority,0,2,1,0,1,40,76.9,46.14,52.43,53.79,false,"DLC à J+0, stock 2 > écoulement 0"
-L257,S1,SKU021,Yaourt,DÉMARQUER,priority,1,6,1,4,5,10,91.9,82.71,55.1,53.42,false,"DLC à J+1, stock 6 > écoulement 4"
-L2515,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,6,1.9,0,4.1,20,36.9,29.52,27.83,53.19,false,"DLC à J+0, stock 6 > écoulement 0"
-L764,S6,SKU029,Jus frais,DÉMARQUER,priority,2,8,1.9,4,6.1,15,38.9,33.06,27.54,52.83,false,"DLC à J+2, stock 8 > écoulement 4"
-L85,S2,SKU025,Salade,DÉMARQUER,priority,0,12,8.8,0,3.2,50,7.9,3.95,5.98,52.64,false,"DLC à J+0, stock 12 > écoulement 0"
-L1973,S2,SKU025,Salade,DÉMARQUER,priority,0,12,8.8,0,3.2,50,6.32,3.16,5.98,52.45,false,"DLC à J+0, stock 12 > écoulement 0"
-L3124,S1,SKU030,Œufs,RETIRER,withdraw,-1,1,0,,,0,76.9,76.9,52.43,52.43,false,Périmé depuis 1 j — retrait immédiat
-L1192,S4,SKU024,Dessert,DÉMARQUER,priority,0,4,1.1,0,2.9,15,76.9,65.37,47.02,52.36,false,"DLC à J+0, stock 4 > écoulement 0"
-L653,S4,SKU021,Yaourt,DÉMARQUER,priority,1,4,0.9,3,3.1,15,91.9,78.12,55.1,51.99,false,"DLC à J+1, stock 4 > écoulement 3"
-L407,S4,SKU025,Salade,DÉMARQUER,priority,0,12,8.6,0,3.4,50,7.9,3.95,5.98,51.18,false,"DLC à J+0, stock 12 > écoulement 0"
-L902,S4,SKU021,Yaourt,DÉMARQUER,priority,0,2,0.9,0,1.1,35,91.9,59.74,55.1,50.77,false,"DLC à J+0, stock 2 > écoulement 0"
-L101,S2,SKU029,Jus frais,DÉMARQUER,priority,0,2,1.8,0,0.2,50,38.9,19.45,27.54,50.58,false,"DLC à J+0, stock 2 > écoulement 0"
-L2274,S4,SKU023,Fromage,CONTRÔLER,review,15,1,0,,,0,63.12,63.12,49.69,49.69,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+15, indicative)"
-L1286,S6,SKU029,Jus frais,DÉMARQUER,priority,0,3,1.8,0,1.2,50,31.12,15.56,27.54,48.7,false,"DLC à J+0, stock 3 > écoulement 0"
-L2506,S4,SKU025,Salade,RETIRER,withdraw,-1,8,0,,,0,7.9,7.9,5.98,47.84,false,Périmé depuis 1 j — retrait immédiat
-L3181,S3,SKU025,Salade,RETIRER,withdraw,-1,8,0,,,0,7.9,7.9,5.98,47.84,false,Périmé depuis 1 j — retrait immédiat
-L1757,S2,SKU024,Dessert,DÉMARQUER,priority,1,9,1,6,8,5,76.9,73.06,47.02,47.36,false,"DLC à J+1, stock 9 > écoulement 6"
-L1582,S3,SKU024,Dessert,DÉMARQUER,priority,0,5,0.9,0,4.1,10,76.9,69.21,47.02,44.16,false,"DLC à J+0, stock 5 > écoulement 0"
-L2688,S2,SKU029,Jus frais,DÉMARQUER,priority,1,3,1.5,2,1.5,45,38.9,21.39,27.54,42.51,false,"DLC à J+1, stock 3 > écoulement 2"
-L278,S1,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Périmé depuis 1 j — retrait immédiat
-L2337,S5,SKU025,Salade,CONTRÔLER,review,17,7,0,,,0,6.32,6.32,5.98,41.86,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L2787,S5,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Périmé depuis 1 j — retrait immédiat
-L3105,S1,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Périmé depuis 1 j — retrait immédiat
-L3268,S6,SKU025,Salade,CONTRÔLER,review,17,7,0,,,0,7.9,7.9,5.98,41.86,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L719,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,6,1.5,0,4.5,15,36.9,31.36,27.83,41.03,false,"DLC à J+0, stock 6 > écoulement 0"
-L217,S5,SKU029,Jus frais,DÉMARQUER,priority,2,6,1.5,4,4.5,15,38.9,33.06,27.54,40.8,false,"DLC à J+2, stock 6 > écoulement 4"
-L837,S2,SKU025,Salade,DÉMARQUER,priority,0,10,6.8,0,3.2,50,7.9,3.95,5.98,40.45,false,"DLC à J+0, stock 10 > écoulement 0"
-L1304,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,1.4,0,5.6,10,36.9,33.21,27.83,38.87,false,"DLC à J+0, stock 7 > écoulement 0"
-L194,S5,SKU024,Dessert,DÉMARQUER,priority,1,11,0.8,7,10.2,5,76.9,73.06,47.02,37.39,false,"DLC à J+1, stock 11 > écoulement 7"
-L1455,S5,SKU025,Salade,DÉMARQUER,priority,0,11,6.1,0,4.9,50,7.9,3.95,5.98,36.74,false,"DLC à J+0, stock 11 > écoulement 0"
-L201,S5,SKU025,Salade,DÉMARQUER,priority,0,10,6.1,0,3.9,50,7.9,3.95,5.98,36.27,false,"DLC à J+0, stock 10 > écoulement 0"
-L202,S5,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Périmé depuis 1 j — retrait immédiat
-L1143,S3,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Périmé depuis 1 j — retrait immédiat
-L1631,S4,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Périmé depuis 1 j — retrait immédiat
-L2564,S5,SKU025,Salade,CONTRÔLER,review,17,6,0,,,0,7.9,7.9,5.98,35.88,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L2600,S6,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Périmé depuis 1 j — retrait immédiat
-L1163,S3,SKU028,Beurre,DÉMARQUER,priority,2,4,0.7,2,3.3,10,61.52,55.37,47.9,35.12,false,"DLC à J+2, stock 4 > écoulement 2"
-L2374,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.8,0,4.2,50,6.32,3.16,5.98,34.69,false,"DLC à J+0, stock 10 > écoulement 0"
-L1094,S2,SKU025,Salade,DÉMARQUER,priority,0,9,5.8,0,3.2,50,7.9,3.95,5.98,34.56,false,"DLC à J+0, stock 9 > écoulement 0"
-L1007,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.7,0,4.3,50,7.9,3.95,5.98,34.15,false,"DLC à J+0, stock 10 > écoulement 0"
-L2599,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.7,0,4.3,50,7.9,3.95,5.98,34.15,false,"DLC à J+0, stock 10 > écoulement 0"
-L2219,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,5,1.2,0,3.8,15,36.9,31.36,27.83,33.72,false,"DLC à J+0, stock 5 > écoulement 0"
-L436,S5,SKU023,Fromage,DÉMARQUER,priority,1,9,0.6,5,8.4,5,78.9,74.95,49.69,32.12,false,"DLC à J+1, stock 9 > écoulement 5"
-L1144,S3,SKU025,Salade,DÉMARQUER,priority,0,9,5.3,0,3.7,50,7.9,3.95,5.98,31.41,false,"DLC à J+0, stock 9 > écoulement 0"
-L1218,S5,SKU022,Lait frais,DÉMARQUER,priority,1,8,0.5,4,7.5,5,90.9,86.36,61.97,30.84,false,"DLC à J+1, stock 8 > écoulement 4"
-L1587,S3,SKU025,Salade,CONTRÔLER,review,17,5,0,,,0,7.9,7.9,5.98,29.9,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L2371,S6,SKU025,Salade,RETIRER,withdraw,-1,5,0,,,0,6.32,6.32,5.98,29.9,false,Périmé depuis 1 j — retrait immédiat
-L462,S5,SKU029,Jus frais,DÉMARQUER,priority,0,2,1.1,0,0.9,45,38.9,21.39,27.54,29.37,false,"DLC à J+0, stock 2 > écoulement 0"
-L858,S2,SKU029,Jus frais,RETIRER,withdraw,-1,1,0,,,0,31.12,31.12,27.54,27.54,false,Périmé depuis 1 j — retrait immédiat
-L2258,S3,SKU029,Jus frais,CONTRÔLER,review,7,1,0,,,0,38.9,38.9,27.54,27.54,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+7, indicative)"
-L3246,S5,SKU029,Jus frais,RETIRER,withdraw,-1,1,0,,,0,38.9,38.9,27.54,27.54,false,Périmé depuis 1 j — retrait immédiat
-L1401,S4,SKU022,Lait frais,DÉMARQUER,priority,0,3,0.4,0,2.6,10,90.9,81.81,61.97,26.45,false,"DLC à J+0, stock 3 > écoulement 0"
-L627,S3,SKU025,Salade,DÉMARQUER,priority,0,8,4.3,0,3.7,45,7.9,4.35,5.98,25.87,false,"DLC à J+0, stock 8 > écoulement 0"
-L1048,S1,SKU024,Dessert,DÉMARQUER,priority,1,12,0.5,6,11.5,5,76.9,73.06,47.02,25.65,false,"DLC à J+1, stock 12 > écoulement 6"
-L2416,S1,SKU029,Jus frais,DÉMARQUER,priority,2,7,0.9,6,6.1,10,38.9,35.01,27.54,25.5,false,"DLC à J+2, stock 7 > écoulement 6"
-L567,S2,SKU025,Salade,CONTRÔLER,review,17,4,0,,,0,7.9,7.9,5.98,23.92,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L618,S3,SKU025,Salade,CONTRÔLER,review,17,4,0,,,0,7.9,7.9,5.98,23.92,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L2602,S6,SKU025,Salade,RETIRER,withdraw,-1,4,0,,,0,7.9,7.9,5.98,23.92,false,Périmé depuis 1 j — retrait immédiat
-L2826,S6,SKU025,Salade,RETIRER,withdraw,-1,4,0,,,0,7.9,7.9,5.98,23.92,false,Périmé depuis 1 j — retrait immédiat
-L280,S1,SKU025,Salade,DÉMARQUER,priority,0,8,3.9,0,4.1,40,7.9,4.74,5.98,23.48,false,"DLC à J+0, stock 8 > écoulement 0"
-L628,S3,SKU025,Salade,DÉMARQUER,priority,0,7,3.3,0,3.7,35,7.9,5.14,5.98,19.89,false,"DLC à J+0, stock 7 > écoulement 0"
-L868,S3,SKU023,Fromage,DÉMARQUER,priority,0,3,0.4,0,2.6,10,78.9,71.01,49.69,19.5,false,"DLC à J+0, stock 3 > écoulement 0"
-L2118,S5,SKU025,Salade,RETIRER,withdraw,-1,3,0,,,0,6.32,6.32,5.98,17.94,false,Périmé depuis 1 j — retrait immédiat
-L2963,S3,SKU025,Salade,RETIRER,withdraw,-1,3,0,,,0,7.9,7.9,5.98,17.94,false,Périmé depuis 1 j — retrait immédiat
-L380,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,5,0.6,0,4.4,10,36.9,33.21,27.83,16.73,false,"DLC à J+0, stock 5 > écoulement 0"
-L342,S2,SKU025,Salade,DÉMARQUER,priority,0,6,2.8,0,3.2,35,7.9,5.14,5.98,16.56,false,"DLC à J+0, stock 6 > écoulement 0"
-L74,S2,SKU024,Dessert,DÉMARQUER,priority,0,3,0.3,0,2.7,5,76.9,73.06,47.02,16.3,false,"DLC à J+0, stock 3 > écoulement 0"
-L2435,S2,SKU024,Dessert,DÉMARQUER,priority,0,3,0.3,0,2.7,5,61.52,58.44,47.02,15.21,false,"DLC à J+0, stock 3 > écoulement 0"
-L339,S2,SKU025,Salade,DÉMARQUER,priority,1,12,2.4,3,9.6,10,7.9,7.11,5.98,14.31,false,"DLC à J+1, stock 12 > écoulement 3"
-L3288,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,0.3,0,2.7,5,76.9,73.06,52.43,13.19,false,"DLC à J+0, stock 3 > écoulement 0"
-L203,S5,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Périmé depuis 1 j — retrait immédiat
-L758,S6,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Périmé depuis 1 j — retrait immédiat
-L1457,S5,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Périmé depuis 1 j — retrait immédiat
-L2893,S1,SKU028,Beurre,DÉMARQUER,priority,2,6,0.2,4,5.8,5,76.9,73.06,47.9,11.53,false,"DLC à J+2, stock 6 > écoulement 4"
-L1390,S3,SKU029,Jus frais,DÉMARQUER,priority,0,2,0.4,0,1.6,10,31.12,28.01,27.54,10.92,false,"DLC à J+0, stock 2 > écoulement 0"
-L1099,S2,SKU025,Salade,DÉMARQUER,priority,0,5,1.8,0,3.2,25,7.9,5.93,5.98,10.64,false,"DLC à J+0, stock 5 > écoulement 0"
-L1412,S4,SKU024,Dessert,DÉMARQUER,priority,0,4,0.2,0,3.8,5,76.9,73.06,47.02,10.1,false,"DLC à J+0, stock 4 > écoulement 0"
-L155,S4,SKU025,Salade,DÉMARQUER,priority,0,5,1.6,0,3.4,20,7.9,6.32,5.98,9.52,false,"DLC à J+0, stock 5 > écoulement 0"
-L437,S5,SKU023,Fromage,DÉMARQUER,priority,0,3,0.2,0,2.8,5,78.9,74.95,49.69,9.32,false,"DLC à J+0, stock 3 > écoulement 0"
-L2460,S2,SKU030,Œufs,DÉMARQUER,priority,0,1,0.1,0,0.9,10,76.9,69.21,52.43,7.71,false,"DLC à J+0, stock 1 > écoulement 0"
-L3157,S2,SKU030,Œufs,DÉMARQUER,priority,2,6,0.1,4,5.9,5,76.9,73.06,52.43,7.02,false,"DLC à J+2, stock 6 > écoulement 4"
-L1195,S4,SKU025,Salade,CONTRÔLER,review,17,1,0,,,0,7.9,7.9,5.98,5.98,true,"DLC absente — contrôle humain obligatoire (DLC estimée à J+17, indicative)"
-L2731,S4,SKU024,Dessert,DÉMARQUER,priority,0,3,0.1,0,2.9,5,76.9,73.06,47.02,5.34,false,"DLC à J+0, stock 3 > écoulement 0"
-L1332,S2,SKU025,Salade,DÉMARQUER,priority,0,5,0.9,0,4.1,10,7.9,7.11,5.98,5.27,false,"DLC à J+0, stock 5 > écoulement 0"
-L2281,S4,SKU025,Salade,DÉMARQUER,priority,1,11,0.8,5,10.2,5,6.32,6,5.98,5.05,false,"DLC à J+1, stock 11 > écoulement 5"
-L2284,S4,SKU025,Salade,DÉMARQUER,priority,1,11,0.8,5,10.2,5,6.32,6,5.98,5.05,false,"DLC à J+1, stock 11 > écoulement 5"
-L2375,S6,SKU025,Salade,DÉMARQUER,priority,0,5,0.8,0,4.2,10,6.32,5.69,5.98,4.79,false,"DLC à J+0, stock 5 > écoulement 0"
-L45,S1,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.3,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L55,S1,SKU030,Œufs,DÉMARQUER,priority,2,6,0,4,8.3,0,76.9,76.9,52.43,0,false,"DLC à J+2, stock 6 > écoulement 4"
-L68,S2,SKU023,Fromage,DÉMARQUER,priority,2,9,0,4,10.2,0,78.9,78.9,49.69,0,false,"DLC à J+2, stock 9 > écoulement 4"
-L80,S2,SKU025,Salade,DÉMARQUER,priority,2,8,0,6,16,0,7.9,7.9,5.98,0,false,"DLC à J+2, stock 8 > écoulement 6"
-L138,S3,SKU029,Jus frais,DÉMARQUER,priority,1,2,0,1,2.1,0,38.9,38.9,27.54,0,false,"DLC à J+1, stock 2 > écoulement 1"
-L157,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,1,11,0,7,12.2,0,36.9,36.9,27.83,0,false,"DLC à J+1, stock 11 > écoulement 7"
-L191,S5,SKU024,Dessert,DÉMARQUER,priority,0,3,0,0,3.4,0,76.9,76.9,47.02,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L196,S5,SKU024,Dessert,DÉMARQUER,priority,1,9,0,7,10.2,0,76.9,76.9,47.02,0,false,"DLC à J+1, stock 9 > écoulement 7"
-L213,S5,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.2,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L264,S1,SKU022,Lait frais,DÉMARQUER,priority,1,4,0,3,6.9,0,90.9,90.9,61.97,0,false,"DLC à J+1, stock 4 > écoulement 3"
-L308,S1,SKU029,Jus frais,DÉMARQUER,priority,2,5,0,2,5,0,38.9,38.9,27.54,0,false,"DLC à J+2, stock 5 > écoulement 2"
-L343,S2,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,3.2,0,7.9,7.9,5.98,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L351,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,1,7,0,6,11.5,0,36.9,36.9,27.83,0,false,"DLC à J+1, stock 7 > écoulement 6"
-L375,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,4,0,0,4.4,0,36.9,36.9,27.83,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L402,S4,SKU022,Lait frais,DÉMARQUER,priority,2,8,0,6,8.3,0,90.9,90.9,61.97,0,false,"DLC à J+2, stock 8 > écoulement 6"
-L420,S4,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,4.7,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L421,S4,SKU027,Crème,DÉMARQUER,priority,1,8,0,5,14.1,0,83.9,83.9,55,0,false,"DLC à J+1, stock 8 > écoulement 5"
-L491,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,5.6,0,83.9,83.9,55,0,false,"DLC à J+0, stock 5 > écoulement 0"
-L528,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,3,0,0,4.6,0,36.9,36.9,27.83,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L536,S1,SKU027,Crème,DÉMARQUER,priority,1,12,0,9,16,0,83.9,83.9,55,0,false,"DLC à J+1, stock 12 > écoulement 9"
-L566,S2,SKU025,Salade,DÉMARQUER,priority,1,4,0,3,9.5,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 4 > écoulement 3"
-L570,S2,SKU025,Salade,DÉMARQUER,priority,1,8,0,3,9.5,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 8 > écoulement 3"
-L572,S2,SKU025,Salade,DÉMARQUER,priority,1,5,0,3,9.5,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 5 > écoulement 3"
-L679,S4,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,3.4,0,7.9,7.9,5.98,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L709,S5,SKU023,Fromage,DÉMARQUER,priority,1,7,0,3,8.3,0,78.9,78.9,49.69,0,false,"DLC à J+1, stock 7 > écoulement 3"
-L745,S6,SKU024,Dessert,DÉMARQUER,priority,2,12,0,8,18.5,0,76.9,76.9,47.02,0,false,"DLC à J+2, stock 12 > écoulement 8"
-L754,S6,SKU025,Salade,DÉMARQUER,priority,0,4,0,0,4.2,0,7.9,7.9,5.98,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L867,S3,SKU022,Lait frais,DÉMARQUER,priority,2,8,0,6,10.9,0,90.9,90.9,61.97,0,false,"DLC à J+2, stock 8 > écoulement 6"
-L879,S3,SKU025,Salade,DÉMARQUER,priority,1,9,0,7,11.3,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 9 > écoulement 7"
-L935,S4,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,4.7,0,83.9,83.9,55,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L953,S5,SKU022,Lait frais,DÉMARQUER,priority,1,4,0,3,6.6,0,90.9,90.9,61.97,0,false,"DLC à J+1, stock 4 > écoulement 3"
-L960,S5,SKU024,Dessert,DÉMARQUER,priority,1,6,0,3,10.3,0,76.9,76.9,47.02,0,false,"DLC à J+1, stock 6 > écoulement 3"
-L1035,S1,SKU021,Yaourt,DÉMARQUER,priority,1,3,0,2,6,0,91.9,91.9,55.1,0,false,"DLC à J+1, stock 3 > écoulement 2"
-L1050,S1,SKU024,Dessert,DÉMARQUER,priority,1,9,0,6,11.5,0,76.9,76.9,47.02,0,false,"DLC à J+1, stock 9 > écoulement 6"
-L1097,S2,SKU025,Salade,DÉMARQUER,priority,1,7,0,3,10.6,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 7 > écoulement 3"
-L1160,S3,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5,0,83.9,83.9,55,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L1174,S4,SKU021,Yaourt,DÉMARQUER,priority,1,3,0,2,4.1,0,91.9,91.9,55.1,0,false,"DLC à J+1, stock 3 > écoulement 2"
-L1238,S5,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5.3,0,83.9,83.9,55,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L1264,S6,SKU024,Dessert,DÉMARQUER,priority,1,12,0,11,12.1,0,76.9,76.9,47.02,0,false,"DLC à J+1, stock 12 > écoulement 11"
-L1333,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,1,12,0,5,14.2,0,36.9,36.9,27.83,0,false,"DLC à J+1, stock 12 > écoulement 5"
-L1344,S2,SKU027,Crème,DÉMARQUER,priority,0,2,0,0,5.4,0,67.12,67.12,55,0,false,"DLC à J+0, stock 2 > écoulement 0"
-L1384,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,3,0,0,5.3,0,36.9,36.9,27.83,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L1447,S5,SKU025,Salade,DÉMARQUER,priority,0,4,0,0,4.9,0,7.9,7.9,5.98,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L1449,S5,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,4.9,0,7.9,7.9,5.98,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L1477,S6,SKU021,Yaourt,DÉMARQUER,priority,2,9,0,6,13,0,91.9,91.9,55.1,0,false,"DLC à J+2, stock 9 > écoulement 6"
-L1508,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,6.5,0,67.12,67.12,55,0,false,"DLC à J+0, stock 5 > écoulement 0"
-L1544,S2,SKU023,Fromage,DÉMARQUER,priority,1,6,0,4,7.9,0,78.9,78.9,49.69,0,false,"DLC à J+1, stock 6 > écoulement 4"
-L1624,S4,SKU025,Salade,DÉMARQUER,priority,1,9,0,8,12,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 9 > écoulement 8"
-L1662,S5,SKU030,Œufs,DÉMARQUER,priority,1,5,0,3,6.4,0,76.9,76.9,52.43,0,false,"DLC à J+1, stock 5 > écoulement 3"
-L1707,S1,SKU023,Fromage,DÉMARQUER,priority,1,8,0,4,8.7,0,78.9,78.9,49.69,0,false,"DLC à J+1, stock 8 > écoulement 4"
-L1814,S3,SKU030,Œufs,DÉMARQUER,priority,1,3,0,2,4.1,0,76.9,76.9,52.43,0,false,"DLC à J+1, stock 3 > écoulement 2"
-L1877,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,1,9,0,7,13.7,0,29.52,29.52,27.83,0,false,"DLC à J+1, stock 9 > écoulement 7"
-L1954,S2,SKU023,Fromage,DÉMARQUER,priority,1,6,0,4,6.1,0,78.9,78.9,49.69,0,false,"DLC à J+1, stock 6 > écoulement 4"
-L1960,S2,SKU024,Dessert,DÉMARQUER,priority,1,6,0,4,7.9,0,61.52,61.52,47.02,0,false,"DLC à J+1, stock 6 > écoulement 4"
-L2025,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,2,0,0,4.4,0,29.52,29.52,27.83,0,false,"DLC à J+0, stock 2 > écoulement 0"
-L2104,S5,SKU023,Fromage,DÉMARQUER,priority,1,7,0,5,8.4,0,78.9,78.9,49.69,0,false,"DLC à J+1, stock 7 > écoulement 5"
-L2145,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,5.6,0,83.9,83.9,55,0,false,"DLC à J+0, stock 5 > écoulement 0"
-L2250,S3,SKU027,Crème,DÉMARQUER,priority,1,11,0,8,15,0,83.9,83.9,55,0,false,"DLC à J+1, stock 11 > écoulement 8"
-L2288,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,1,9,0,8,12.1,0,36.9,36.9,27.83,0,false,"DLC à J+1, stock 9 > écoulement 8"
-L2399,S1,SKU024,Dessert,DÉMARQUER,priority,1,9,0,8,10.5,0,61.52,61.52,47.02,0,false,"DLC à J+1, stock 9 > écoulement 8"
-L2437,S2,SKU024,Dessert,DÉMARQUER,priority,2,10,0,8,14.2,0,61.52,61.52,47.02,0,false,"DLC à J+2, stock 10 > écoulement 8"
-L2449,S2,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,4.5,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L2526,S4,SKU027,Crème,DÉMARQUER,priority,1,10,0,6,14.2,0,83.9,83.9,55,0,false,"DLC à J+1, stock 10 > écoulement 6"
-L2538,S4,SKU030,Œufs,DÉMARQUER,priority,2,3,0,2,6.2,0,76.9,76.9,52.43,0,false,"DLC à J+2, stock 3 > écoulement 2"
-L2645,S1,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5.4,0,83.9,83.9,55,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L2691,S2,SKU030,Œufs,DÉMARQUER,priority,2,6,0,2,6.8,0,76.9,76.9,52.43,0,false,"DLC à J+2, stock 6 > écoulement 2"
-L2717,S3,SKU029,Jus frais,DÉMARQUER,priority,1,3,0,2,3,0,38.9,38.9,27.54,0,false,"DLC à J+1, stock 3 > écoulement 2"
-L2722,S4,SKU021,Yaourt,DÉMARQUER,priority,1,4,0,3,4,0,73.52,73.52,55.1,0,false,"DLC à J+1, stock 4 > écoulement 3"
-L2735,S4,SKU025,Salade,DÉMARQUER,priority,1,9,0,5,11.2,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 9 > écoulement 5"
-L2794,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,2,0,0,4.6,0,36.9,36.9,27.83,0,false,"DLC à J+0, stock 2 > écoulement 0"
-L2804,S5,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.3,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L2827,S6,SKU025,Salade,DÉMARQUER,priority,1,11,0,7,13.7,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 11 > écoulement 7"
-L2828,S6,SKU025,Salade,DÉMARQUER,priority,1,11,0,7,13.7,0,7.9,7.9,5.98,0,false,"DLC à J+1, stock 11 > écoulement 7"
-L2846,S6,SKU028,Beurre,DÉMARQUER,priority,2,5,0,2,6,0,76.9,76.9,47.9,0,false,"DLC à J+2, stock 5 > écoulement 2"
-L2904,S2,SKU022,Lait frais,DÉMARQUER,priority,1,5,0,3,7,0,72.72,72.72,61.97,0,false,"DLC à J+1, stock 5 > écoulement 3"
-L2931,S2,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.4,0,83.9,83.9,55,0,false,"DLC à J+0, stock 3 > écoulement 0"
-L2966,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,4,0,0,5.3,0,36.9,36.9,27.83,0,false,"DLC à J+0, stock 4 > écoulement 0"
-L2983,S4,SKU023,Fromage,DÉMARQUER,priority,2,9,0,6,14.9,0,78.9,78.9,49.69,0,false,"DLC à J+2, stock 9 > écoulement 6"
-L3174,S3,SKU024,Dessert,DÉMARQUER,priority,1,6,0,4,11.3,0,76.9,76.9,47.02,0,false,"DLC à J+1, stock 6 > écoulement 4"
-L3200,S4,SKU021,Yaourt,DÉMARQUER,priority,0,1,0,0,1.9,0,73.52,73.52,55.1,0,false,"DLC à J+0, stock 1 > écoulement 0"
+L1779,S3,SKU022,Lait frais,RETIRER,withdraw,-1,12,0,,,0,90.9,90.9,61.97,743.64,false,Expired 1 day(s) ago — withdraw now
+L1780,S3,SKU022,Lait frais,CONTRÔLER,review,14,11,0,,,0,90.9,90.9,61.97,681.67,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L1315,S2,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Expired 1 day(s) ago — withdraw now
+L1862,S5,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Expired 1 day(s) ago — withdraw now
+L1885,S6,SKU021,Yaourt,RETIRER,withdraw,-1,12,0,,,0,91.9,91.9,55.1,661.2,false,Expired 1 day(s) ago — withdraw now
+L2711,S3,SKU027,Crème,RETIRER,withdraw,-1,12,0,,,0,83.9,83.9,55,660,false,Expired 1 day(s) ago — withdraw now
+L2798,S5,SKU027,Crème,RETIRER,withdraw,-1,12,0,,,0,83.9,83.9,55,660,false,Expired 1 day(s) ago — withdraw now
+L2926,S2,SKU027,Crème,CONTRÔLER,review,19,12,0,,,0,83.9,83.9,55,660,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L3191,S3,SKU027,Crème,CONTRÔLER,review,19,12,0,,,0,83.9,83.9,55,660,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L2665,S2,SKU022,Lait frais,DÉMARQUER,priority,0,12,10.6,0,1.4,50,72.72,36.36,61.97,654.05,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1170,S3,SKU030,Œufs,CONTRÔLER,review,8,12,0,,,0,61.52,61.52,52.43,629.16,true,"No expiry date — human check required (estimated J+8 from shelf life, indicative)"
+L1852,S4,SKU030,Œufs,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,52.43,629.16,false,Expired 1 day(s) ago — withdraw now
+L3123,S1,SKU030,Œufs,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,52.43,629.16,false,Expired 1 day(s) ago — withdraw now
+L321,S2,SKU022,Lait frais,CONTRÔLER,review,14,10,0,,,0,90.9,90.9,61.97,619.7,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L2810,S6,SKU022,Lait frais,RETIRER,withdraw,-1,10,0,,,0,72.72,72.72,61.97,619.7,false,Expired 1 day(s) ago — withdraw now
+L2320,S5,SKU022,Lait frais,DÉMARQUER,priority,0,12,9.9,0,2.1,50,90.9,45.45,61.97,611.79,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L2950,S3,SKU021,Yaourt,RETIRER,withdraw,-1,11,0,,,0,73.52,73.52,55.1,606.1,false,Expired 1 day(s) ago — withdraw now
+L1020,S6,SKU027,Crème,RETIRER,withdraw,-1,11,0,,,0,83.9,83.9,55,605,false,Expired 1 day(s) ago — withdraw now
+L2755,S4,SKU027,Crème,CONTRÔLER,review,19,11,0,,,0,83.9,83.9,55,605,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1744,S2,SKU023,Fromage,CONTRÔLER,review,15,12,0,,,0,78.9,78.9,49.69,596.28,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L2424,S2,SKU022,Lait frais,DÉMARQUER,priority,0,11,9.5,0,1.5,50,72.72,36.36,61.97,591.09,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L2696,S3,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.6,0,1.4,50,73.52,36.76,55.1,586.25,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L356,S2,SKU030,Œufs,DÉMARQUER,priority,0,12,11.2,0,0.8,50,76.9,38.45,52.43,584.75,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L2316,S5,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.5,0,1.5,50,91.9,45.95,55.1,577.69,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L731,S5,SKU030,Œufs,RETIRER,withdraw,-1,11,0,,,0,61.52,61.52,52.43,576.73,false,Expired 1 day(s) ago — withdraw now
+L1392,S3,SKU030,Œufs,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,52.43,576.73,false,Expired 1 day(s) ago — withdraw now
+L177,S4,SKU030,Œufs,DÉMARQUER,priority,0,12,11,0,1,50,76.9,38.45,52.43,575.42,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L2,S1,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.3,0,1.7,50,91.9,45.95,55.1,569.07,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1697,S1,SKU021,Yaourt,DÉMARQUER,priority,0,12,10.3,0,1.7,50,91.9,45.95,55.1,569.07,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1581,S3,SKU024,Dessert,RETIRER,withdraw,-1,12,0,,,0,76.9,76.9,47.02,564.24,false,Expired 1 day(s) ago — withdraw now
+L951,S5,SKU022,Lait frais,RETIRER,withdraw,-1,9,0,,,0,90.9,90.9,61.97,557.73,false,Expired 1 day(s) ago — withdraw now
+L1362,S3,SKU022,Lait frais,CONTRÔLER,review,14,9,0,,,0,90.9,90.9,61.97,557.73,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L2267,S4,SKU022,Lait frais,RETIRER,withdraw,-1,9,0,,,0,90.9,90.9,61.97,557.73,false,Expired 1 day(s) ago — withdraw now
+L2092,S5,SKU021,Yaourt,RETIRER,withdraw,-1,10,0,,,0,91.9,91.9,55.1,551,false,Expired 1 day(s) ago — withdraw now
+L42,S1,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Expired 1 day(s) ago — withdraw now
+L2146,S6,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L2351,S5,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Expired 1 day(s) ago — withdraw now
+L2614,S6,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L2710,S3,SKU027,Crème,RETIRER,withdraw,-1,10,0,,,0,83.9,83.9,55,550,false,Expired 1 day(s) ago — withdraw now
+L2971,S3,SKU027,Crème,CONTRÔLER,review,19,10,0,,,0,83.9,83.9,55,550,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L3258,S6,SKU023,Fromage,RETIRER,withdraw,-1,11,0,,,0,78.9,78.9,49.69,546.59,false,Expired 1 day(s) ago — withdraw now
+L2697,S3,SKU021,Yaourt,DÉMARQUER,priority,0,11,9.6,0,1.4,50,73.52,36.76,55.1,531.15,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L499,S6,SKU030,Œufs,DÉMARQUER,priority,0,12,10.1,0,1.9,50,76.9,38.45,52.43,529.52,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L545,S1,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,61.52,61.52,52.43,524.3,false,Expired 1 day(s) ago — withdraw now
+L1642,S4,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,76.9,76.9,52.43,524.3,false,Expired 1 day(s) ago — withdraw now
+L2654,S1,SKU030,Œufs,RETIRER,withdraw,-1,10,0,,,0,76.9,76.9,52.43,524.3,false,Expired 1 day(s) ago — withdraw now
+L2537,S4,SKU030,Œufs,DÉMARQUER,priority,0,11,9.9,0,1.1,50,76.9,38.45,52.43,520.97,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L1863,S5,SKU021,Yaourt,DÉMARQUER,priority,0,11,9.4,0,1.6,50,91.9,45.95,55.1,519.77,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L667,S4,SKU024,Dessert,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,47.02,517.22,false,Expired 1 day(s) ago — withdraw now
+L744,S6,SKU024,Dessert,RETIRER,withdraw,-1,11,0,,,0,76.9,76.9,47.02,517.22,false,Expired 1 day(s) ago — withdraw now
+L1666,S6,SKU021,Yaourt,DÉMARQUER,priority,0,12,9.2,0,2.8,50,91.9,45.95,55.1,508.93,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1743,S2,SKU023,Fromage,RETIRER,withdraw,-1,10,0,,,0,78.9,78.9,49.69,496.9,false,Expired 1 day(s) ago — withdraw now
+L2703,S3,SKU023,Fromage,RETIRER,withdraw,-1,10,0,,,0,63.12,63.12,49.69,496.9,false,Expired 1 day(s) ago — withdraw now
+L2780,S5,SKU023,Fromage,CONTRÔLER,review,15,10,0,,,0,63.12,63.12,49.69,496.9,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L703,S5,SKU022,Lait frais,RETIRER,withdraw,-1,8,0,,,0,90.9,90.9,61.97,495.76,false,Expired 1 day(s) ago — withdraw now
+L163,S4,SKU027,Crème,CONTRÔLER,review,19,9,0,,,0,83.9,83.9,55,495,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L2999,S4,SKU027,Crème,CONTRÔLER,review,19,9,0,,,0,83.9,83.9,55,495,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L2896,S1,SKU030,Œufs,DÉMARQUER,priority,0,12,9.4,0,2.6,50,76.9,38.45,52.43,493.98,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L216,S5,SKU028,Beurre,DÉMARQUER,priority,1,11,10,1,1,50,76.9,38.45,47.9,478.52,false,Expires J+1 · stock 11 exceeds expected sell-off 1
+L313,S1,SKU030,Œufs,CONTRÔLER,review,8,9,0,,,0,76.9,76.9,52.43,471.87,true,"No expiry date — human check required (estimated J+8 from shelf life, indicative)"
+L2456,S2,SKU030,Œufs,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,52.43,471.87,false,Expired 1 day(s) ago — withdraw now
+L2721,S3,SKU030,Œufs,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,52.43,471.87,false,Expired 1 day(s) ago — withdraw now
+L560,S2,SKU024,Dessert,CONTRÔLER,review,16,10,0,,,0,76.9,76.9,47.02,470.2,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L2008,S3,SKU024,Dessert,RETIRER,withdraw,-1,10,0,,,0,61.52,61.52,47.02,470.2,false,Expired 1 day(s) ago — withdraw now
+L2422,S2,SKU022,Lait frais,DÉMARQUER,priority,0,9,7.5,0,1.5,50,72.72,36.36,61.97,467.15,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L1081,S2,SKU022,Lait frais,DÉMARQUER,priority,0,9,7.5,0,1.5,50,90.9,45.45,61.97,467.02,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L774,S1,SKU021,Yaourt,DÉMARQUER,priority,0,10,8.3,0,1.7,50,91.9,45.95,55.1,456.75,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L777,S1,SKU021,Yaourt,DÉMARQUER,priority,0,10,8.3,0,1.7,50,91.9,45.95,55.1,456.75,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2660,S2,SKU021,Yaourt,DÉMARQUER,priority,0,9,8.2,0,0.8,50,73.52,36.76,55.1,449.97,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2661,S2,SKU021,Yaourt,DÉMARQUER,priority,0,9,8.2,0,0.8,50,73.52,36.76,55.1,449.97,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2908,S2,SKU023,Fromage,DÉMARQUER,priority,0,12,9,0,3,50,78.9,39.45,49.69,449.02,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L102,S2,SKU030,Œufs,DÉMARQUER,priority,1,11,8.5,4,2.5,50,76.9,38.45,52.43,446.92,false,Expires J+1 · stock 11 exceeds expected sell-off 4
+L1173,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"No expiry date — human check required (estimated J+13 from shelf life, indicative)"
+L1603,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"No expiry date — human check required (estimated J+13 from shelf life, indicative)"
+L2264,S4,SKU021,Yaourt,RETIRER,withdraw,-1,8,0,,,0,91.9,91.9,55.1,440.8,false,Expired 1 day(s) ago — withdraw now
+L2494,S4,SKU021,Yaourt,CONTRÔLER,review,13,8,0,,,0,91.9,91.9,55.1,440.8,true,"No expiry date — human check required (estimated J+13 from shelf life, indicative)"
+L1209,S4,SKU027,Crème,CONTRÔLER,review,19,8,0,,,0,83.9,83.9,55,440,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1232,S5,SKU027,Crème,RETIRER,withdraw,-1,8,0,,,0,83.9,83.9,55,440,false,Expired 1 day(s) ago — withdraw now
+L2973,S3,SKU027,Crème,RETIRER,withdraw,-1,8,0,,,0,83.9,83.9,55,440,false,Expired 1 day(s) ago — withdraw now
+L649,S4,SKU021,Yaourt,DÉMARQUER,priority,1,11,7.9,3,3.1,50,91.9,45.95,55.1,437.69,false,Expires J+1 · stock 11 exceeds expected sell-off 3
+L809,S1,SKU030,Œufs,DÉMARQUER,priority,0,10,8.3,0,1.7,50,61.52,30.76,52.43,436.21,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L952,S5,SKU022,Lait frais,RETIRER,withdraw,-1,7,0,,,0,90.9,90.9,61.97,433.79,false,Expired 1 day(s) ago — withdraw now
+L1826,S4,SKU022,Lait frais,CONTRÔLER,review,14,7,0,,,0,90.9,90.9,61.97,433.79,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L898,S4,SKU021,Yaourt,DÉMARQUER,priority,1,11,7.8,3,3.2,50,91.9,45.95,55.1,428.7,false,Expires J+1 · stock 11 exceeds expected sell-off 3
+L1530,S2,SKU021,Yaourt,DÉMARQUER,priority,1,12,7.8,4,4.2,50,91.9,45.95,55.1,427.06,false,Expires J+1 · stock 12 exceeds expected sell-off 4
+L125,S3,SKU024,Dessert,RETIRER,withdraw,-1,9,0,,,0,76.9,76.9,47.02,423.18,false,Expired 1 day(s) ago — withdraw now
+L2109,S5,SKU024,Dessert,CONTRÔLER,review,16,9,0,,,0,61.52,61.52,47.02,423.18,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L3205,S4,SKU024,Dessert,CONTRÔLER,review,16,9,0,,,0,76.9,76.9,47.02,423.18,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L2233,S3,SKU023,Fromage,DÉMARQUER,priority,0,11,8.5,0,2.5,50,63.12,31.56,49.69,422.25,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L465,S5,SKU030,Œufs,RETIRER,withdraw,-1,8,0,,,0,76.9,76.9,52.43,419.44,false,Expired 1 day(s) ago — withdraw now
+L547,S1,SKU030,Œufs,RETIRER,withdraw,-1,8,0,,,0,61.52,61.52,52.43,419.44,false,Expired 1 day(s) ago — withdraw now
+L2039,S3,SKU030,Œufs,DÉMARQUER,priority,1,12,8,3,4,50,76.9,38.45,52.43,417.47,false,Expires J+1 · stock 12 exceeds expected sell-off 3
+L2089,S4,SKU030,Œufs,DÉMARQUER,priority,0,9,7.9,0,1.1,50,76.9,38.45,52.43,416.41,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L1853,S4,SKU030,Œufs,DÉMARQUER,priority,1,11,7.9,2,3.1,50,76.9,38.45,52.43,413.78,false,Expires J+1 · stock 11 exceeds expected sell-off 2
+L2543,S5,SKU021,Yaourt,DÉMARQUER,priority,0,9,7.4,0,1.6,50,91.9,45.95,55.1,407.45,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2421,S2,SKU022,Lait frais,DÉMARQUER,priority,0,8,6.5,0,1.5,50,72.72,36.36,61.97,405.18,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L2589,S6,SKU022,Lait frais,DÉMARQUER,priority,0,9,6.5,0,2.5,50,72.72,36.36,61.97,401.87,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2130,S5,SKU028,Beurre,DÉMARQUER,priority,2,10,8.4,2,1.6,50,76.9,38.45,47.9,400.89,false,Expires J+2 · stock 10 exceeds expected sell-off 2
+L870,S3,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,78.9,78.9,49.69,397.52,false,Expired 1 day(s) ago — withdraw now
+L1541,S2,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,78.9,78.9,49.69,397.52,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L1546,S2,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,78.9,78.9,49.69,397.52,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L2197,S2,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Expired 1 day(s) ago — withdraw now
+L2272,S4,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Expired 1 day(s) ago — withdraw now
+L2669,S2,SKU023,Fromage,RETIRER,withdraw,-1,8,0,,,0,63.12,63.12,49.69,397.52,false,Expired 1 day(s) ago — withdraw now
+L2781,S5,SKU023,Fromage,CONTRÔLER,review,15,8,0,,,0,63.12,63.12,49.69,397.52,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L3037,S5,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,394.64,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L3038,S5,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,394.64,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L1078,S2,SKU021,Yaourt,DÉMARQUER,priority,0,8,7.1,0,0.9,50,91.9,45.95,55.1,393.86,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L3122,S1,SKU030,Œufs,DÉMARQUER,priority,0,10,7.5,0,2.5,50,76.9,38.45,52.43,391.24,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L472,S6,SKU023,Fromage,DÉMARQUER,priority,0,11,7.9,0,3.1,50,78.9,39.45,49.69,391.14,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L728,S5,SKU028,Beurre,DÉMARQUER,priority,1,9,8.1,1,0.9,50,76.9,38.45,47.9,387.34,false,Expires J+1 · stock 9 exceeds expected sell-off 1
+L637,S3,SKU027,Crème,DÉMARQUER,priority,0,12,7,0,5,50,83.9,41.95,55,386.38,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1032,S1,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Expired 1 day(s) ago — withdraw now
+L1354,S3,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Expired 1 day(s) ago — withdraw now
+L2548,S5,SKU021,Yaourt,RETIRER,withdraw,-1,7,0,,,0,91.9,91.9,55.1,385.7,false,Expired 1 day(s) ago — withdraw now
+L173,S4,SKU027,Crème,CONTRÔLER,review,19,7,0,,,0,83.9,83.9,55,385,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1208,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Expired 1 day(s) ago — withdraw now
+L2067,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Expired 1 day(s) ago — withdraw now
+L2752,S4,SKU027,Crème,RETIRER,withdraw,-1,7,0,,,0,83.9,83.9,55,385,false,Expired 1 day(s) ago — withdraw now
+L1808,S3,SKU027,Crème,DÉMARQUER,priority,0,12,7,0,5,50,67.12,33.56,55,384.49,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L917,S4,SKU024,Dessert,DÉMARQUER,priority,0,11,8.1,0,2.9,50,76.9,38.45,47.02,380.74,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L515,S1,SKU024,Dessert,RETIRER,withdraw,-1,8,0,,,0,76.9,76.9,47.02,376.16,false,Expired 1 day(s) ago — withdraw now
+L2238,S3,SKU024,Dessert,CONTRÔLER,review,16,8,0,,,0,61.52,61.52,47.02,376.16,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L1825,S4,SKU022,Lait frais,DÉMARQUER,priority,1,11,6,2,5,50,90.9,45.45,61.97,372.52,false,Expires J+1 · stock 11 exceeds expected sell-off 2
+L1217,S5,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,90.9,90.9,61.97,371.82,false,Expired 1 day(s) ago — withdraw now
+L1995,S3,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,90.9,90.9,61.97,371.82,false,Expired 1 day(s) ago — withdraw now
+L2727,S4,SKU022,Lait frais,RETIRER,withdraw,-1,6,0,,,0,72.72,72.72,61.97,371.82,false,Expired 1 day(s) ago — withdraw now
+L464,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Expired 1 day(s) ago — withdraw now
+L2491,S3,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Expired 1 day(s) ago — withdraw now
+L3007,S4,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Expired 1 day(s) ago — withdraw now
+L3036,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Expired 1 day(s) ago — withdraw now
+L3252,S5,SKU030,Œufs,RETIRER,withdraw,-1,7,0,,,0,76.9,76.9,52.43,367.01,false,Expired 1 day(s) ago — withdraw now
+L1442,S5,SKU022,Lait frais,DÉMARQUER,priority,0,9,5.9,0,3.1,50,90.9,45.45,61.97,365.63,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L950,S5,SKU022,Lait frais,DÉMARQUER,priority,0,8,5.8,0,2.2,50,90.9,45.45,61.97,358.36,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L1900,S6,SKU027,Crème,DÉMARQUER,priority,0,12,6.5,0,5.5,45,67.12,36.92,55,355.52,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L319,S2,SKU022,Lait frais,DÉMARQUER,priority,1,10,5.7,3,4.3,50,90.9,45.45,61.97,350.85,false,Expires J+1 · stock 10 exceeds expected sell-off 3
+L3257,S6,SKU023,Fromage,DÉMARQUER,priority,0,11,7,0,4,50,78.9,39.45,49.69,349,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L120,S3,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Expired 1 day(s) ago — withdraw now
+L1186,S4,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Expired 1 day(s) ago — withdraw now
+L1525,S1,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Expired 1 day(s) ago — withdraw now
+L1539,S2,SKU023,Fromage,RETIRER,withdraw,-1,7,0,,,0,78.9,78.9,49.69,347.83,false,Expired 1 day(s) ago — withdraw now
+L2664,S2,SKU022,Lait frais,DÉMARQUER,priority,0,7,5.6,0,1.4,50,72.72,36.36,61.97,344.2,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1004,S6,SKU024,Dessert,DÉMARQUER,priority,0,11,7.3,0,3.7,50,76.9,38.45,47.02,341.12,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L1399,S4,SKU021,Yaourt,DÉMARQUER,priority,1,12,6.2,2,5.8,40,91.9,55.14,55.1,339.24,false,Expires J+1 · stock 12 exceeds expected sell-off 2
+L1254,S6,SKU021,Yaourt,DÉMARQUER,priority,0,8,6.1,0,1.9,50,91.9,45.95,55.1,335.82,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L243,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Expired 1 day(s) ago — withdraw now
+L1715,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,29.52,29.52,27.83,333.96,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L2125,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,29.52,29.52,27.83,333.96,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L2286,S4,SKU026,Jambon de dinde,CONTRÔLER,review,18,12,0,,,0,36.9,36.9,27.83,333.96,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L2343,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Expired 1 day(s) ago — withdraw now
+L2387,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,12,0,,,0,36.9,36.9,27.83,333.96,false,Expired 1 day(s) ago — withdraw now
+L919,S4,SKU024,Dessert,DÉMARQUER,priority,0,10,7.1,0,2.9,50,76.9,38.45,47.02,333.72,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2656,S1,SKU030,Œufs,DÉMARQUER,priority,0,8,6.3,0,1.7,50,76.9,38.45,52.43,331.38,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L1859,S5,SKU021,Yaourt,RETIRER,withdraw,-1,6,0,,,0,91.9,91.9,55.1,330.6,false,Expired 1 day(s) ago — withdraw now
+L2308,S4,SKU029,Jus frais,CONTRÔLER,review,7,12,0,,,0,38.9,38.9,27.54,330.48,true,"No expiry date — human check required (estimated J+7 from shelf life, indicative)"
+L1502,S6,SKU027,Crème,RETIRER,withdraw,-1,6,0,,,0,67.12,67.12,55,330,false,Expired 1 day(s) ago — withdraw now
+L358,S2,SKU030,Œufs,DÉMARQUER,priority,0,7,6.2,0,0.8,50,76.9,38.45,52.43,322.6,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1069,S1,SKU030,Œufs,DÉMARQUER,priority,1,12,6.1,6,5.9,40,61.52,36.91,52.43,320.27,false,Expires J+1 · stock 12 exceeds expected sell-off 6
+L2043,S4,SKU021,Yaourt,DÉMARQUER,priority,2,11,5.8,6,5.2,45,91.9,50.55,55.1,319.47,false,Expires J+2 · stock 11 exceeds expected sell-off 6
+L495,S6,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Expired 1 day(s) ago — withdraw now
+L1394,S3,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Expired 1 day(s) ago — withdraw now
+L2492,S3,SKU030,Œufs,RETIRER,withdraw,-1,6,0,,,0,76.9,76.9,52.43,314.58,false,Expired 1 day(s) ago — withdraw now
+L2038,S3,SKU030,Œufs,DÉMARQUER,priority,1,10,6,3,4,50,76.9,38.45,52.43,312.61,false,Expires J+1 · stock 10 exceeds expected sell-off 3
+L1360,S3,SKU022,Lait frais,RETIRER,withdraw,-1,5,0,,,0,90.9,90.9,61.97,309.85,false,Expired 1 day(s) ago — withdraw now
+L2514,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,11,0,,,0,36.9,36.9,27.83,306.13,false,Expired 1 day(s) ago — withdraw now
+L176,S4,SKU029,Jus frais,RETIRER,withdraw,-1,11,0,,,0,38.9,38.9,27.54,302.94,false,Expired 1 day(s) ago — withdraw now
+L699,S5,SKU022,Lait frais,DÉMARQUER,priority,0,7,4.9,0,2.1,50,90.9,45.45,61.97,301.94,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1396,S3,SKU030,Œufs,DÉMARQUER,priority,0,8,5.7,0,2.3,50,76.9,38.45,52.43,300.83,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L1000,S6,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Expired 1 day(s) ago — withdraw now
+L1545,S2,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Expired 1 day(s) ago — withdraw now
+L1832,S4,SKU023,Fromage,RETIRER,withdraw,-1,6,0,,,0,78.9,78.9,49.69,298.14,false,Expired 1 day(s) ago — withdraw now
+L2234,S3,SKU023,Fromage,CONTRÔLER,review,15,6,0,,,0,63.12,63.12,49.69,298.14,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L2621,S6,SKU027,Crème,DÉMARQUER,priority,0,11,5.4,0,5.6,40,83.9,50.34,55,297.48,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L2692,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,5.6,1,3.4,50,76.9,38.45,52.43,293.12,false,Expires J+1 · stock 9 exceeds expected sell-off 1
+L2694,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,5.6,1,3.4,50,76.9,38.45,52.43,293.12,false,Expires J+1 · stock 9 exceeds expected sell-off 1
+L8,S1,SKU022,Lait frais,DÉMARQUER,priority,0,7,4.7,0,2.3,50,90.9,45.45,61.97,292.25,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L2528,S4,SKU027,Crème,DÉMARQUER,priority,0,10,5.3,0,4.7,45,83.9,46.15,55,288.83,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L1773,S2,SKU029,Jus frais,DÉMARQUER,priority,1,11,10.5,2,0.5,50,38.9,19.45,27.54,288.53,false,Expires J+1 · stock 11 exceeds expected sell-off 2
+L1076,S2,SKU021,Yaourt,DÉMARQUER,priority,0,6,5.1,0,0.9,50,91.9,45.95,55.1,283.66,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L2816,S6,SKU024,Dessert,CONTRÔLER,review,16,6,0,,,0,76.9,76.9,47.02,282.12,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L3173,S3,SKU024,Dessert,DÉMARQUER,priority,0,10,5.9,0,4.1,50,76.9,38.45,47.02,279.26,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2885,S1,SKU026,Jambon de dinde,RETIRER,withdraw,-1,10,0,,,0,36.9,36.9,27.83,278.3,false,Expired 1 day(s) ago — withdraw now
+L639,S3,SKU027,Crème,DÉMARQUER,priority,0,10,5,0,5,40,83.9,50.34,55,276.38,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L605,S2,SKU030,Œufs,DÉMARQUER,priority,0,6,5.3,0,0.7,50,61.52,30.76,52.43,275.36,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L252,S6,SKU027,Crème,CONTRÔLER,review,19,5,0,,,0,83.9,83.9,55,275,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L760,S6,SKU027,Crème,RETIRER,withdraw,-1,5,0,,,0,83.9,83.9,55,275,false,Expired 1 day(s) ago — withdraw now
+L2357,S5,SKU027,Crème,RETIRER,withdraw,-1,5,0,,,0,83.9,83.9,55,275,false,Expired 1 day(s) ago — withdraw now
+L1126,S3,SKU021,Yaourt,DÉMARQUER,priority,1,10,5,3,5,40,91.9,55.14,55.1,273.61,false,Expires J+1 · stock 10 exceeds expected sell-off 3
+L2714,S3,SKU027,Crème,DÉMARQUER,priority,0,10,5,0,5,40,83.9,50.34,55,272.33,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2181,S2,SKU021,Yaourt,DÉMARQUER,priority,2,9,4.9,4,4.1,45,91.9,50.55,55.1,267.56,false,Expires J+2 · stock 9 exceeds expected sell-off 4
+L56,S1,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Expired 1 day(s) ago — withdraw now
+L993,S5,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,61.52,61.52,52.43,262.15,false,Expired 1 day(s) ago — withdraw now
+L1311,S1,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Expired 1 day(s) ago — withdraw now
+L2540,S4,SKU030,Œufs,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,52.43,262.15,false,Expired 1 day(s) ago — withdraw now
+L1514,S6,SKU028,Beurre,DÉMARQUER,priority,0,7,5.5,0,1.5,50,61.52,30.76,47.9,261.17,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L2090,S4,SKU030,Œufs,DÉMARQUER,priority,0,6,4.9,0,1.1,50,76.9,38.45,52.43,259.12,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L3011,S5,SKU021,Yaourt,DÉMARQUER,priority,1,12,4.6,11,7.4,25,73.52,55.14,55.1,255.21,false,Expires J+1 · stock 12 exceeds expected sell-off 11
+L3131,S2,SKU023,Fromage,DÉMARQUER,priority,0,8,5.1,0,2.9,50,78.9,39.45,49.69,252.27,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L3159,S2,SKU030,Œufs,DÉMARQUER,priority,1,9,4.8,2,4.2,45,76.9,42.3,52.43,251.43,false,Expires J+1 · stock 9 exceeds expected sell-off 2
+L1014,S6,SKU026,Jambon de dinde,CONTRÔLER,review,18,9,0,,,0,36.9,36.9,27.83,250.47,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L1878,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,9,0,,,0,29.52,29.52,27.83,250.47,false,Expired 1 day(s) ago — withdraw now
+L1917,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,9,0,,,0,29.52,29.52,27.83,250.47,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L3215,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,9,0,,,0,36.9,36.9,27.83,250.47,false,Expired 1 day(s) ago — withdraw now
+L911,S4,SKU023,Fromage,CONTRÔLER,review,15,5,0,,,0,78.9,78.9,49.69,248.45,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L1084,S2,SKU023,Fromage,CONTRÔLER,review,15,5,0,,,0,78.9,78.9,49.69,248.45,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L1538,S2,SKU023,Fromage,RETIRER,withdraw,-1,5,0,,,0,78.9,78.9,49.69,248.45,false,Expired 1 day(s) ago — withdraw now
+L1915,S1,SKU023,Fromage,RETIRER,withdraw,-1,5,0,,,0,78.9,78.9,49.69,248.45,false,Expired 1 day(s) ago — withdraw now
+L657,S4,SKU022,Lait frais,CONTRÔLER,review,14,4,0,,,0,90.9,90.9,61.97,247.88,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L1699,S1,SKU022,Lait frais,CONTRÔLER,review,14,4,0,,,0,90.9,90.9,61.97,247.88,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L2470,S3,SKU022,Lait frais,RETIRER,withdraw,-1,4,0,,,0,72.72,72.72,61.97,247.88,false,Expired 1 day(s) ago — withdraw now
+L3074,S6,SKU029,Jus frais,RETIRER,withdraw,-1,9,0,,,0,38.9,38.9,27.54,247.86,false,Expired 1 day(s) ago — withdraw now
+L1262,S6,SKU024,Dessert,DÉMARQUER,priority,0,9,5.3,0,3.7,50,76.9,38.45,47.02,247.83,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2261,S3,SKU030,Œufs,DÉMARQUER,priority,0,6,4.7,0,1.3,50,76.9,38.45,52.43,246.95,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L1253,S6,SKU021,Yaourt,DÉMARQUER,priority,1,11,4.4,5,6.6,30,91.9,64.33,55.1,241.65,false,Expires J+1 · stock 11 exceeds expected sell-off 5
+L3250,S5,SKU030,Œufs,DÉMARQUER,priority,1,11,4.6,5,6.4,30,76.9,53.83,52.43,240.31,false,Expires J+1 · stock 11 exceeds expected sell-off 5
+L1906,S1,SKU021,Yaourt,DÉMARQUER,priority,0,6,4.3,0,1.7,50,91.9,45.95,55.1,236.67,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L425,S4,SKU029,Jus frais,DÉMARQUER,priority,0,9,8.6,0,0.4,50,38.9,19.45,27.54,236.66,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L712,S5,SKU024,Dessert,CONTRÔLER,review,16,5,0,,,0,76.9,76.9,47.02,235.1,true,"No expiry date — human check required (estimated J+16 from shelf life, indicative)"
+L3138,S2,SKU024,Dessert,RETIRER,withdraw,-1,5,0,,,0,76.9,76.9,47.02,235.1,false,Expired 1 day(s) ago — withdraw now
+L608,S3,SKU021,Yaourt,DÉMARQUER,priority,2,11,4.2,10,6.8,25,91.9,68.93,55.1,232.66,false,Expires J+2 · stock 11 exceeds expected sell-off 10
+L244,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,8,0,,,0,36.9,36.9,27.83,222.64,false,Expired 1 day(s) ago — withdraw now
+L457,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,8,0,,,0,36.9,36.9,27.83,222.64,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L2024,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,8,0,,,0,29.52,29.52,27.83,222.64,false,Expired 1 day(s) ago — withdraw now
+L2791,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,8,0,,,0,36.9,36.9,27.83,222.64,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L5,S1,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,91.9,91.9,55.1,220.4,false,Expired 1 day(s) ago — withdraw now
+L1858,S5,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,91.9,91.9,55.1,220.4,false,Expired 1 day(s) ago — withdraw now
+L2951,S3,SKU021,Yaourt,RETIRER,withdraw,-1,4,0,,,0,73.52,73.52,55.1,220.4,false,Expired 1 day(s) ago — withdraw now
+L3162,S3,SKU021,Yaourt,CONTRÔLER,review,13,4,0,,,0,73.52,73.52,55.1,220.4,true,"No expiry date — human check required (estimated J+13 from shelf life, indicative)"
+L1243,S5,SKU029,Jus frais,RETIRER,withdraw,-1,8,0,,,0,31.12,31.12,27.54,220.32,false,Expired 1 day(s) ago — withdraw now
+L1935,S1,SKU029,Jus frais,RETIRER,withdraw,-1,8,0,,,0,38.9,38.9,27.54,220.32,false,Expired 1 day(s) ago — withdraw now
+L767,S6,SKU030,Œufs,DÉMARQUER,priority,0,6,4.2,0,1.8,50,61.52,30.76,52.43,220.14,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L771,S6,SKU030,Œufs,DÉMARQUER,priority,0,6,4.2,0,1.8,50,61.52,30.76,52.43,220.14,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L135,S3,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L161,S4,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L170,S4,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L388,S3,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L488,S6,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L855,S2,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L1239,S5,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1241,S5,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1922,S1,SKU027,Crème,CONTRÔLER,review,19,4,0,,,0,83.9,83.9,55,220,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1930,S1,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L3069,S6,SKU027,Crème,RETIRER,withdraw,-1,4,0,,,0,83.9,83.9,55,220,false,Expired 1 day(s) ago — withdraw now
+L713,S5,SKU024,Dessert,DÉMARQUER,priority,0,8,4.7,0,3.3,50,76.9,38.45,47.02,219.13,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L130,S3,SKU027,Crème,DÉMARQUER,priority,0,9,4,0,5,30,83.9,58.73,55,218.57,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L3156,S2,SKU030,Œufs,DÉMARQUER,priority,2,10,4.1,4,5.9,30,76.9,53.83,52.43,216.74,false,Expires J+2 · stock 10 exceeds expected sell-off 4
+L2183,S2,SKU021,Yaourt,DÉMARQUER,priority,2,8,3.9,4,4.1,40,91.9,55.14,55.1,212.46,false,Expires J+2 · stock 8 exceeds expected sell-off 4
+L2350,S5,SKU027,Crème,DÉMARQUER,priority,0,9,3.8,0,5.2,30,83.9,58.73,55,209.79,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L770,S6,SKU030,Œufs,RETIRER,withdraw,-1,4,0,,,0,61.52,61.52,52.43,209.72,false,Expired 1 day(s) ago — withdraw now
+L1167,S3,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,61.52,61.52,52.43,209.72,true,"No expiry date — human check required (estimated J+8 from shelf life, indicative)"
+L1854,S4,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,76.9,76.9,52.43,209.72,true,"No expiry date — human check required (estimated J+8 from shelf life, indicative)"
+L2979,S3,SKU030,Œufs,CONTRÔLER,review,8,4,0,,,0,76.9,76.9,52.43,209.72,true,"No expiry date — human check required (estimated J+8 from shelf life, indicative)"
+L2499,S4,SKU023,Fromage,DÉMARQUER,priority,1,11,4.2,10,6.8,25,63.12,47.34,49.69,208.13,false,Expires J+1 · stock 11 exceeds expected sell-off 10
+L2800,S5,SKU027,Crème,DÉMARQUER,priority,0,9,3.7,0,5.3,30,83.9,58.73,55,205.74,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2806,S5,SKU029,Jus frais,DÉMARQUER,priority,1,11,7.3,2,3.7,50,38.9,19.45,27.54,201.9,false,Expires J+1 · stock 11 exceeds expected sell-off 2
+L1039,S1,SKU023,Fromage,RETIRER,withdraw,-1,4,0,,,0,78.9,78.9,49.69,198.76,false,Expired 1 day(s) ago — withdraw now
+L2778,S5,SKU023,Fromage,CONTRÔLER,review,15,4,0,,,0,63.12,63.12,49.69,198.76,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L3256,S6,SKU023,Fromage,RETIRER,withdraw,-1,4,0,,,0,78.9,78.9,49.69,198.76,false,Expired 1 day(s) ago — withdraw now
+L2685,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,7.1,0,3.9,50,36.9,18.45,27.83,198.65,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L1979,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,7.1,0,3.9,50,29.52,14.76,27.83,198.57,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L323,S2,SKU023,Fromage,DÉMARQUER,priority,0,6,3.9,0,2.1,50,78.9,39.45,49.69,195.03,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L926,S4,SKU026,Jambon de dinde,RETIRER,withdraw,-1,7,0,,,0,36.9,36.9,27.83,194.81,false,Expired 1 day(s) ago — withdraw now
+L1440,S5,SKU021,Yaourt,DÉMARQUER,priority,0,6,3.5,0,2.5,50,91.9,45.95,55.1,193.51,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L1389,S3,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,31.12,31.12,27.54,192.78,false,Expired 1 day(s) ago — withdraw now
+L1813,S3,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,38.9,38.9,27.54,192.78,false,Expired 1 day(s) ago — withdraw now
+L3035,S5,SKU029,Jus frais,RETIRER,withdraw,-1,7,0,,,0,38.9,38.9,27.54,192.78,false,Expired 1 day(s) ago — withdraw now
+L423,S4,SKU028,Beurre,DÉMARQUER,priority,0,4,4,0,0,50,76.9,38.45,47.9,191.6,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1771,S2,SKU028,Beurre,CONTRÔLER,review,20,4,0,,,0,76.9,76.9,47.9,191.6,true,"No expiry date — human check required (estimated J+20 from shelf life, indicative)"
+L48,S1,SKU029,Jus frais,DÉMARQUER,priority,1,10,6.9,2,3.1,50,38.9,19.45,27.54,191.37,false,Expires J+1 · stock 10 exceeds expected sell-off 2
+L1109,S2,SKU027,Crème,DÉMARQUER,priority,0,8,3.5,0,4.5,30,83.9,58.73,55,191.3,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L660,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,3.8,0,2.2,50,78.9,39.45,49.69,188.72,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L664,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,3.8,0,2.2,50,78.9,39.45,49.69,188.72,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L915,S4,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Expired 1 day(s) ago — withdraw now
+L1492,S6,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Expired 1 day(s) ago — withdraw now
+L3135,S2,SKU024,Dessert,RETIRER,withdraw,-1,4,0,,,0,76.9,76.9,47.02,188.08,false,Expired 1 day(s) ago — withdraw now
+L2327,S5,SKU023,Fromage,DÉMARQUER,priority,1,12,3.8,9,8.2,20,63.12,50.5,49.69,187.42,false,Expires J+1 · stock 12 exceeds expected sell-off 9
+L1663,S5,SKU030,Œufs,DÉMARQUER,priority,0,6,3.6,0,2.4,50,76.9,38.45,52.43,187.05,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L3249,S5,SKU030,Œufs,DÉMARQUER,priority,0,6,3.6,0,2.4,50,76.9,38.45,52.43,187.05,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L1949,S2,SKU022,Lait frais,RETIRER,withdraw,-1,3,0,,,0,90.9,90.9,61.97,185.91,false,Expired 1 day(s) ago — withdraw now
+L2191,S2,SKU022,Lait frais,CONTRÔLER,review,14,3,0,,,0,90.9,90.9,61.97,185.91,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L2627,S6,SKU029,Jus frais,DÉMARQUER,priority,0,8,6.7,0,1.3,50,38.9,19.45,27.54,185.75,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L2318,S5,SKU021,Yaourt,DÉMARQUER,priority,1,8,3.4,4,4.6,30,91.9,64.33,55.1,185.33,false,Expires J+1 · stock 8 exceeds expected sell-off 4
+L2852,S6,SKU030,Œufs,DÉMARQUER,priority,1,10,3.4,4,6.6,20,76.9,61.52,52.43,179.86,false,Expires J+1 · stock 10 exceeds expected sell-off 4
+L2166,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,6.4,0,4.6,50,36.9,18.45,27.83,177.25,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L1285,S6,SKU029,Jus frais,DÉMARQUER,priority,1,11,6.4,2,4.6,50,31.12,15.56,27.54,176.44,false,Expires J+1 · stock 11 exceeds expected sell-off 2
+L3141,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,11,6.3,0,4.7,50,36.9,18.45,27.83,174.77,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L467,S5,SKU030,Œufs,DÉMARQUER,priority,1,8,3.3,2,4.7,30,76.9,53.83,52.43,174.61,false,Expires J+1 · stock 8 exceeds expected sell-off 2
+L2096,S5,SKU021,Yaourt,DÉMARQUER,priority,2,11,3.2,4,7.8,20,91.9,73.52,55.1,174.37,false,Expires J+2 · stock 11 exceeds expected sell-off 4
+L181,S5,SKU021,Yaourt,DÉMARQUER,priority,2,11,3.2,6,7.8,20,91.9,73.52,55.1,173.68,false,Expires J+2 · stock 11 exceeds expected sell-off 6
+L2663,S2,SKU022,Lait frais,DÉMARQUER,priority,1,8,2.8,4,5.2,20,72.72,58.18,61.97,171.3,false,Expires J+1 · stock 8 exceeds expected sell-off 4
+L1668,S6,SKU022,Lait frais,DÉMARQUER,priority,1,12,2.8,4,9.2,15,90.9,77.27,61.97,170.69,false,Expires J+1 · stock 12 exceeds expected sell-off 4
+L2632,S1,SKU021,Yaourt,DÉMARQUER,priority,1,9,3.1,4,5.9,20,73.52,58.82,55.1,169.3,false,Expires J+1 · stock 9 exceeds expected sell-off 4
+L942,S4,SKU029,Jus frais,DÉMARQUER,priority,2,9,6.1,8,2.9,50,31.12,15.56,27.54,168.68,false,Expires J+2 · stock 9 exceeds expected sell-off 8
+L443,S5,SKU024,Dessert,DÉMARQUER,priority,0,7,3.6,0,3.4,40,76.9,46.14,47.02,168.17,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L2634,S1,SKU022,Lait frais,DÉMARQUER,priority,0,5,2.7,0,2.3,45,72.72,40,61.97,168.04,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L634,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Expired 1 day(s) ago — withdraw now
+L725,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Expired 1 day(s) ago — withdraw now
+L792,S1,SKU026,Jambon de dinde,RETIRER,withdraw,-1,6,0,,,0,36.9,36.9,27.83,166.98,false,Expired 1 day(s) ago — withdraw now
+L1059,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,6,0,,,0,36.9,36.9,27.83,166.98,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L945,S5,SKU021,Yaourt,RETIRER,withdraw,-1,3,0,,,0,91.9,91.9,55.1,165.3,false,Expired 1 day(s) ago — withdraw now
+L1823,S4,SKU021,Yaourt,RETIRER,withdraw,-1,3,0,,,0,91.9,91.9,55.1,165.3,false,Expired 1 day(s) ago — withdraw now
+L1214,S4,SKU029,Jus frais,RETIRER,withdraw,-1,6,0,,,0,31.12,31.12,27.54,165.24,false,Expired 1 day(s) ago — withdraw now
+L300,S1,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Expired 1 day(s) ago — withdraw now
+L1770,S2,SKU027,Crème,CONTRÔLER,review,19,3,0,,,0,67.12,67.12,55,165,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L1848,S4,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,67.12,67.12,55,165,false,Expired 1 day(s) ago — withdraw now
+L2486,S3,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Expired 1 day(s) ago — withdraw now
+L2613,S6,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Expired 1 day(s) ago — withdraw now
+L2888,S1,SKU027,Crème,RETIRER,withdraw,-1,3,0,,,0,83.9,83.9,55,165,false,Expired 1 day(s) ago — withdraw now
+L2517,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,10,5.9,0,4.1,50,36.9,18.45,27.83,164.51,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L1320,S2,SKU022,Lait frais,DÉMARQUER,priority,0,5,2.6,0,2.4,45,90.9,50,61.97,163.44,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L1347,S2,SKU029,Jus frais,DÉMARQUER,priority,0,7,5.9,0,1.1,50,31.12,15.56,27.54,163.12,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1349,S2,SKU029,Jus frais,DÉMARQUER,priority,1,9,5.8,4,3.2,50,31.12,15.56,27.54,160,false,Expires J+1 · stock 9 exceeds expected sell-off 4
+L1831,S4,SKU023,Fromage,DÉMARQUER,priority,1,10,3.2,6,6.8,20,78.9,63.12,49.69,159.41,false,Expires J+1 · stock 10 exceeds expected sell-off 6
+L221,S5,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Expired 1 day(s) ago — withdraw now
+L944,S4,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,61.52,61.52,52.43,157.29,false,Expired 1 day(s) ago — withdraw now
+L994,S5,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,61.52,61.52,52.43,157.29,false,Expired 1 day(s) ago — withdraw now
+L1817,S3,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Expired 1 day(s) ago — withdraw now
+L1856,S4,SKU030,Œufs,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,52.43,157.29,false,Expired 1 day(s) ago — withdraw now
+L2321,S5,SKU022,Lait frais,DÉMARQUER,priority,1,9,2.5,5,6.5,15,90.9,77.27,61.97,156.63,false,Expires J+1 · stock 9 exceeds expected sell-off 5
+L2143,S6,SKU024,Dessert,DÉMARQUER,priority,0,7,3.3,0,3.7,35,61.52,39.99,47.02,154.03,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L145,S4,SKU021,Yaourt,DÉMARQUER,priority,2,8,2.8,6,5.2,25,91.9,68.93,55.1,153.48,false,Expires J+2 · stock 8 exceeds expected sell-off 6
+L2569,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,10,5.4,0,4.6,45,36.9,20.3,27.83,149.86,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2577,S5,SKU027,Crème,DÉMARQUER,priority,0,8,2.7,0,5.3,20,83.9,67.12,55,149.86,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L555,S2,SKU023,Fromage,DÉMARQUER,priority,0,5,3,0,2,50,78.9,39.45,49.69,149.5,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L230,S6,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Expired 1 day(s) ago — withdraw now
+L268,S1,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Expired 1 day(s) ago — withdraw now
+L554,S2,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Expired 1 day(s) ago — withdraw now
+L1181,S4,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,78.9,78.9,49.69,149.07,false,Expired 1 day(s) ago — withdraw now
+L2671,S2,SKU023,Fromage,RETIRER,withdraw,-1,3,0,,,0,63.12,63.12,49.69,149.07,false,Expired 1 day(s) ago — withdraw now
+L539,S1,SKU027,Crème,DÉMARQUER,priority,0,8,2.7,0,5.3,20,83.9,67.12,55,149,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L2257,S3,SKU028,Beurre,CONTRÔLER,review,20,3,0,,,0,76.9,76.9,47.9,143.7,true,"No expiry date — human check required (estimated J+20 from shelf life, indicative)"
+L3153,S2,SKU028,Beurre,RETIRER,withdraw,-1,3,0,,,0,76.9,76.9,47.9,143.7,false,Expired 1 day(s) ago — withdraw now
+L2432,S2,SKU024,Dessert,DÉMARQUER,priority,1,11,3,4,8,15,61.52,52.29,47.02,140.42,false,Expires J+1 · stock 11 exceeds expected sell-off 4
+L1402,S4,SKU023,Fromage,DÉMARQUER,priority,0,6,2.8,0,3.2,35,78.9,51.29,49.69,140.41,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L242,S6,SKU026,Jambon de dinde,CONTRÔLER,review,18,5,0,,,0,36.9,36.9,27.83,139.15,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L453,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,5,0,,,0,36.9,36.9,27.83,139.15,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L484,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Expired 1 day(s) ago — withdraw now
+L1017,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Expired 1 day(s) ago — withdraw now
+L2020,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,29.52,29.52,27.83,139.15,false,Expired 1 day(s) ago — withdraw now
+L2967,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Expired 1 day(s) ago — withdraw now
+L3142,S2,SKU026,Jambon de dinde,RETIRER,withdraw,-1,5,0,,,0,36.9,36.9,27.83,139.15,false,Expired 1 day(s) ago — withdraw now
+L310,S1,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Expired 1 day(s) ago — withdraw now
+L894,S3,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,31.12,31.12,27.54,137.7,false,Expired 1 day(s) ago — withdraw now
+L2719,S3,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Expired 1 day(s) ago — withdraw now
+L2977,S3,SKU029,Jus frais,CONTRÔLER,review,7,5,0,,,0,38.9,38.9,27.54,137.7,true,"No expiry date — human check required (estimated J+7 from shelf life, indicative)"
+L3073,S6,SKU029,Jus frais,RETIRER,withdraw,-1,5,0,,,0,38.9,38.9,27.54,137.7,false,Expired 1 day(s) ago — withdraw now
+L103,S2,SKU030,Œufs,DÉMARQUER,priority,1,5,2.5,4,2.5,40,76.9,46.14,52.43,132.34,false,Expires J+1 · stock 5 exceeds expected sell-off 4
+L2626,S6,SKU029,Jus frais,DÉMARQUER,priority,0,6,4.7,0,1.3,50,38.9,19.45,27.54,130.67,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L1287,S6,SKU030,Œufs,DÉMARQUER,priority,1,9,2.5,8,6.5,15,61.52,52.29,52.43,129.85,false,Expires J+1 · stock 9 exceeds expected sell-off 8
+L1248,S5,SKU030,Œufs,DÉMARQUER,priority,0,4,2.4,0,1.6,50,61.52,30.76,52.43,127.99,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L773,S1,SKU021,Yaourt,DÉMARQUER,priority,0,4,2.3,0,1.7,50,91.9,45.95,55.1,126.15,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L940,S4,SKU027,Crème,DÉMARQUER,priority,0,7,2.3,0,4.7,20,83.9,67.12,55,123.83,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1228,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,9,4.4,0,4.6,40,36.9,22.14,27.83,122.47,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2107,S5,SKU024,Dessert,DÉMARQUER,priority,0,6,2.6,0,3.4,30,61.52,43.06,47.02,121.87,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L463,S5,SKU030,Œufs,DÉMARQUER,priority,2,10,2.2,4,7.8,15,76.9,65.37,52.43,117.41,false,Expires J+2 · stock 10 exceeds expected sell-off 4
+L2630,S1,SKU021,Yaourt,DÉMARQUER,priority,1,8,2.1,4,5.9,15,73.52,62.49,55.1,114.2,false,Expires J+1 · stock 8 exceeds expected sell-off 4
+L3216,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,9,4.1,0,4.9,35,36.9,23.98,27.83,113.25,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L2454,S2,SKU030,Œufs,DÉMARQUER,priority,0,3,2.1,0,0.9,50,76.9,38.45,52.43,112.57,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L128,S3,SKU026,Jambon de dinde,RETIRER,withdraw,-1,4,0,,,0,36.9,36.9,27.83,111.32,false,Expired 1 day(s) ago — withdraw now
+L1305,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,4,0,,,0,36.9,36.9,27.83,111.32,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L1460,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,4,0,,,0,36.9,36.9,27.83,111.32,false,Expired 1 day(s) ago — withdraw now
+L2128,S5,SKU026,Jambon de dinde,CONTRÔLER,review,18,4,0,,,0,29.52,29.52,27.83,111.32,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L1738,S2,SKU021,Yaourt,CONTRÔLER,review,13,2,0,,,0,91.9,91.9,55.1,110.2,true,"No expiry date — human check required (estimated J+13 from shelf life, indicative)"
+L3232,S5,SKU021,Yaourt,RETIRER,withdraw,-1,2,0,,,0,73.52,73.52,55.1,110.2,false,Expired 1 day(s) ago — withdraw now
+L49,S1,SKU029,Jus frais,CONTRÔLER,review,7,4,0,,,0,38.9,38.9,27.54,110.16,true,"No expiry date — human check required (estimated J+7 from shelf life, indicative)"
+L424,S4,SKU029,Jus frais,RETIRER,withdraw,-1,4,0,,,0,38.9,38.9,27.54,110.16,false,Expired 1 day(s) ago — withdraw now
+L2037,S3,SKU029,Jus frais,RETIRER,withdraw,-1,4,0,,,0,38.9,38.9,27.54,110.16,false,Expired 1 day(s) ago — withdraw now
+L2450,S2,SKU027,Crème,CONTRÔLER,review,19,2,0,,,0,83.9,83.9,55,110,true,"No expiry date — human check required (estimated J+19 from shelf life, indicative)"
+L307,S1,SKU029,Jus frais,DÉMARQUER,priority,0,5,4,0,1,50,38.9,19.45,27.54,109.09,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L1937,S1,SKU029,Jus frais,DÉMARQUER,priority,0,5,4,0,1,50,38.9,19.45,27.54,109.09,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L882,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,8,3.6,0,4.4,35,36.9,23.98,27.83,100.06,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L2237,S3,SKU023,Fromage,RETIRER,withdraw,-1,2,0,,,0,63.12,63.12,49.69,99.38,false,Expired 1 day(s) ago — withdraw now
+L1904,S6,SKU028,Beurre,CONTRÔLER,review,20,2,0,,,0,76.9,76.9,47.9,95.8,true,"No expiry date — human check required (estimated J+20 from shelf life, indicative)"
+L1140,S3,SKU024,Dessert,RETIRER,withdraw,-1,2,0,,,0,76.9,76.9,47.02,94.04,false,Expired 1 day(s) ago — withdraw now
+L1882,S5,SKU029,Jus frais,DÉMARQUER,priority,1,6,3.3,2,2.7,50,38.9,19.45,27.54,89.91,false,Expires J+1 · stock 6 exceeds expected sell-off 2
+L2407,S1,SKU027,Crème,DÉMARQUER,priority,0,7,1.6,0,5.4,15,83.9,71.31,55,89.07,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L90,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.2,0,3.8,35,36.9,23.98,27.83,87.96,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1102,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.1,0,3.9,35,36.9,23.98,27.83,87.33,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L350,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,3.1,0,3.9,35,36.9,23.98,27.83,87.05,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L1133,S3,SKU024,Dessert,DÉMARQUER,priority,0,5,1.8,0,3.2,25,76.9,57.68,47.02,84.52,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L95,S2,SKU026,Jambon de dinde,CONTRÔLER,review,18,3,0,,,0,36.9,36.9,27.83,83.49,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L2607,S6,SKU026,Jambon de dinde,RETIRER,withdraw,-1,3,0,,,0,36.9,36.9,27.83,83.49,false,Expired 1 day(s) ago — withdraw now
+L3109,S1,SKU026,Jambon de dinde,CONTRÔLER,review,18,3,0,,,0,36.9,36.9,27.83,83.49,true,"No expiry date — human check required (estimated J+18 from shelf life, indicative)"
+L1572,S3,SKU022,Lait frais,DÉMARQUER,priority,1,9,1.3,6,7.7,10,90.9,81.81,61.97,82.7,false,Expires J+1 · stock 9 exceeds expected sell-off 6
+L645,S3,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,38.9,38.9,27.54,82.62,false,Expired 1 day(s) ago — withdraw now
+L1245,S5,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,31.12,31.12,27.54,82.62,false,Expired 1 day(s) ago — withdraw now
+L2309,S4,SKU029,Jus frais,RETIRER,withdraw,-1,3,0,,,0,38.9,38.9,27.54,82.62,false,Expired 1 day(s) ago — withdraw now
+L99,S2,SKU027,Crème,DÉMARQUER,priority,0,6,1.5,0,4.5,15,83.9,71.31,55,82.54,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L543,S1,SKU029,Jus frais,DÉMARQUER,priority,2,8,3,2,5,25,38.9,29.17,27.54,81.84,false,Expires J+2 · stock 8 exceeds expected sell-off 2
+L1564,S2,SKU029,Jus frais,DÉMARQUER,priority,0,4,3,0,1,50,38.9,19.45,27.54,81.4,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L493,S6,SKU029,Jus frais,DÉMARQUER,priority,2,9,2.9,6,6.1,20,38.9,31.12,27.54,80.25,false,Expires J+2 · stock 9 exceeds expected sell-off 6
+L1022,S6,SKU029,Jus frais,DÉMARQUER,priority,2,10,2.9,6,7.1,20,31.12,24.9,27.54,80.18,false,Expires J+2 · stock 10 exceeds expected sell-off 6
+L1515,S6,SKU029,Jus frais,DÉMARQUER,priority,0,5,2.9,0,2.1,50,31.12,15.56,27.54,79.03,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L1291,S1,SKU021,Yaourt,DÉMARQUER,priority,0,4,1.4,0,2.6,25,91.9,68.93,55.1,77.51,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L992,S5,SKU030,Œufs,DÉMARQUER,priority,0,3,1.4,0,1.6,35,61.52,39.99,52.43,74.72,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L3125,S2,SKU021,Yaourt,DÉMARQUER,priority,0,3,1.3,0,1.7,30,73.52,51.46,55.1,72.09,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L335,S2,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Expired 1 day(s) ago — withdraw now
+L341,S2,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Expired 1 day(s) ago — withdraw now
+L3057,S6,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Expired 1 day(s) ago — withdraw now
+L3101,S1,SKU025,Salade,RETIRER,withdraw,-1,12,0,,,0,7.9,7.9,5.98,71.76,false,Expired 1 day(s) ago — withdraw now
+L2689,S2,SKU029,Jus frais,DÉMARQUER,priority,1,4,2.5,2,1.5,50,38.9,19.45,27.54,70.05,false,Expires J+1 · stock 4 exceeds expected sell-off 2
+L2004,S3,SKU023,Fromage,DÉMARQUER,priority,0,4,1.4,0,2.6,25,78.9,59.18,49.69,69.48,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L2981,S4,SKU021,Yaourt,DÉMARQUER,priority,1,7,1.2,4,5.8,10,73.52,66.17,55.1,66.77,false,Expires J+1 · stock 7 exceeds expected sell-off 4
+L752,S6,SKU025,Salade,RETIRER,withdraw,-1,11,0,,,0,7.9,7.9,5.98,65.78,false,Expired 1 day(s) ago — withdraw now
+L2829,S6,SKU025,Salade,RETIRER,withdraw,-1,11,0,,,0,7.9,7.9,5.98,65.78,false,Expired 1 day(s) ago — withdraw now
+L2402,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,2.3,0,4.7,20,36.9,29.52,27.83,63.43,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L746,S6,SKU024,Dessert,DÉMARQUER,priority,0,5,1.3,0,3.7,15,76.9,65.37,47.02,63.21,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L768,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,1.2,0,1.8,30,61.52,43.06,52.43,62.85,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2673,S2,SKU024,Dessert,DÉMARQUER,priority,0,4,1.3,0,2.7,20,76.9,61.52,47.02,62.26,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L2270,S4,SKU022,Lait frais,RETIRER,withdraw,-1,1,0,,,0,90.9,90.9,61.97,61.97,false,Expired 1 day(s) ago — withdraw now
+L2906,S2,SKU022,Lait frais,CONTRÔLER,review,14,1,0,,,0,72.72,72.72,61.97,61.97,true,"No expiry date — human check required (estimated J+14 from shelf life, indicative)"
+L3245,S5,SKU029,Jus frais,DÉMARQUER,priority,0,4,2.2,0,1.8,50,38.9,19.45,27.54,61.1,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1008,S6,SKU025,Salade,RETIRER,withdraw,-1,10,0,,,0,7.9,7.9,5.98,59.8,false,Expired 1 day(s) ago — withdraw now
+L1838,S4,SKU025,Salade,CONTRÔLER,review,17,10,0,,,0,6.32,6.32,5.98,59.8,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L1596,S3,SKU029,Jus frais,DÉMARQUER,priority,1,6,2.2,4,3.8,25,38.9,29.17,27.54,59.71,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L3120,S1,SKU029,Jus frais,DÉMARQUER,priority,0,4,2.1,0,1.9,45,38.9,21.39,27.54,58.2,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1028,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,1.1,0,1.9,25,61.52,46.14,52.43,58.15,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L510,S1,SKU023,Fromage,DÉMARQUER,priority,0,4,1.2,0,2.8,20,78.9,63.12,49.69,57.94,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L3129,S2,SKU022,Lait frais,DÉMARQUER,priority,1,7,0.9,4,6.1,10,90.9,81.81,61.97,56.68,false,Expires J+1 · stock 7 exceeds expected sell-off 4
+L2657,S1,SKU030,Œufs,DÉMARQUER,priority,1,7,1.1,2,5.9,10,76.9,69.21,52.43,55.71,false,Expires J+1 · stock 7 exceeds expected sell-off 2
+L212,S5,SKU026,Jambon de dinde,RETIRER,withdraw,-1,2,0,,,0,36.9,36.9,27.83,55.66,false,Expired 1 day(s) ago — withdraw now
+L3009,S4,SKU030,Œufs,DÉMARQUER,priority,0,3,1.1,0,1.9,25,76.9,57.68,52.43,55.25,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L1944,S2,SKU021,Yaourt,RETIRER,withdraw,-1,1,0,,,0,91.9,91.9,55.1,55.1,false,Expired 1 day(s) ago — withdraw now
+L426,S4,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Expired 1 day(s) ago — withdraw now
+L2179,S1,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Expired 1 day(s) ago — withdraw now
+L2653,S1,SKU029,Jus frais,RETIRER,withdraw,-1,2,0,,,0,38.9,38.9,27.54,55.08,false,Expired 1 day(s) ago — withdraw now
+L695,S4,SKU030,Œufs,DÉMARQUER,priority,0,2,1,0,1,45,61.52,33.84,52.43,54.6,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L2178,S1,SKU029,Jus frais,DÉMARQUER,priority,2,7,2,6,5,15,38.9,33.06,27.54,54.3,false,Expires J+2 · stock 7 exceeds expected sell-off 6
+L1936,S1,SKU029,Jus frais,DÉMARQUER,priority,1,5,2,3,3,25,38.9,29.17,27.54,54.17,false,Expires J+1 · stock 5 exceeds expected sell-off 3
+L200,S5,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Expired 1 day(s) ago — withdraw now
+L717,S5,SKU025,Salade,CONTRÔLER,review,17,9,0,,,0,7.9,7.9,5.98,53.82,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L1053,S1,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Expired 1 day(s) ago — withdraw now
+L2869,S1,SKU025,Salade,RETIRER,withdraw,-1,9,0,,,0,7.9,7.9,5.98,53.82,false,Expired 1 day(s) ago — withdraw now
+L2315,S4,SKU030,Œufs,DÉMARQUER,priority,0,2,1,0,1,40,76.9,46.14,52.43,53.79,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L257,S1,SKU021,Yaourt,DÉMARQUER,priority,1,6,1,4,5,10,91.9,82.71,55.1,53.42,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L2515,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,0,6,1.9,0,4.1,20,36.9,29.52,27.83,53.19,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L764,S6,SKU029,Jus frais,DÉMARQUER,priority,2,8,1.9,4,6.1,15,38.9,33.06,27.54,52.83,false,Expires J+2 · stock 8 exceeds expected sell-off 4
+L85,S2,SKU025,Salade,DÉMARQUER,priority,0,12,8.8,0,3.2,50,7.9,3.95,5.98,52.64,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L1973,S2,SKU025,Salade,DÉMARQUER,priority,0,12,8.8,0,3.2,50,6.32,3.16,5.98,52.45,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L3124,S1,SKU030,Œufs,RETIRER,withdraw,-1,1,0,,,0,76.9,76.9,52.43,52.43,false,Expired 1 day(s) ago — withdraw now
+L1192,S4,SKU024,Dessert,DÉMARQUER,priority,0,4,1.1,0,2.9,15,76.9,65.37,47.02,52.36,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L653,S4,SKU021,Yaourt,DÉMARQUER,priority,1,4,0.9,3,3.1,15,91.9,78.12,55.1,51.99,false,Expires J+1 · stock 4 exceeds expected sell-off 3
+L407,S4,SKU025,Salade,DÉMARQUER,priority,0,12,8.6,0,3.4,50,7.9,3.95,5.98,51.18,false,Expires J+0 · stock 12 exceeds expected sell-off 0
+L902,S4,SKU021,Yaourt,DÉMARQUER,priority,0,2,0.9,0,1.1,35,91.9,59.74,55.1,50.77,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L101,S2,SKU029,Jus frais,DÉMARQUER,priority,0,2,1.8,0,0.2,50,38.9,19.45,27.54,50.58,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L2274,S4,SKU023,Fromage,CONTRÔLER,review,15,1,0,,,0,63.12,63.12,49.69,49.69,true,"No expiry date — human check required (estimated J+15 from shelf life, indicative)"
+L1286,S6,SKU029,Jus frais,DÉMARQUER,priority,0,3,1.8,0,1.2,50,31.12,15.56,27.54,48.7,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2506,S4,SKU025,Salade,RETIRER,withdraw,-1,8,0,,,0,7.9,7.9,5.98,47.84,false,Expired 1 day(s) ago — withdraw now
+L3181,S3,SKU025,Salade,RETIRER,withdraw,-1,8,0,,,0,7.9,7.9,5.98,47.84,false,Expired 1 day(s) ago — withdraw now
+L1757,S2,SKU024,Dessert,DÉMARQUER,priority,1,9,1,6,8,5,76.9,73.06,47.02,47.36,false,Expires J+1 · stock 9 exceeds expected sell-off 6
+L1582,S3,SKU024,Dessert,DÉMARQUER,priority,0,5,0.9,0,4.1,10,76.9,69.21,47.02,44.16,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L2688,S2,SKU029,Jus frais,DÉMARQUER,priority,1,3,1.5,2,1.5,45,38.9,21.39,27.54,42.51,false,Expires J+1 · stock 3 exceeds expected sell-off 2
+L278,S1,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Expired 1 day(s) ago — withdraw now
+L2337,S5,SKU025,Salade,CONTRÔLER,review,17,7,0,,,0,6.32,6.32,5.98,41.86,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L2787,S5,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Expired 1 day(s) ago — withdraw now
+L3105,S1,SKU025,Salade,RETIRER,withdraw,-1,7,0,,,0,7.9,7.9,5.98,41.86,false,Expired 1 day(s) ago — withdraw now
+L3268,S6,SKU025,Salade,CONTRÔLER,review,17,7,0,,,0,7.9,7.9,5.98,41.86,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L719,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,6,1.5,0,4.5,15,36.9,31.36,27.83,41.03,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L217,S5,SKU029,Jus frais,DÉMARQUER,priority,2,6,1.5,4,4.5,15,38.9,33.06,27.54,40.8,false,Expires J+2 · stock 6 exceeds expected sell-off 4
+L837,S2,SKU025,Salade,DÉMARQUER,priority,0,10,6.8,0,3.2,50,7.9,3.95,5.98,40.45,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L1304,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,7,1.4,0,5.6,10,36.9,33.21,27.83,38.87,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L194,S5,SKU024,Dessert,DÉMARQUER,priority,1,11,0.8,7,10.2,5,76.9,73.06,47.02,37.39,false,Expires J+1 · stock 11 exceeds expected sell-off 7
+L1455,S5,SKU025,Salade,DÉMARQUER,priority,0,11,6.1,0,4.9,50,7.9,3.95,5.98,36.74,false,Expires J+0 · stock 11 exceeds expected sell-off 0
+L201,S5,SKU025,Salade,DÉMARQUER,priority,0,10,6.1,0,3.9,50,7.9,3.95,5.98,36.27,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L202,S5,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Expired 1 day(s) ago — withdraw now
+L1143,S3,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Expired 1 day(s) ago — withdraw now
+L1631,S4,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Expired 1 day(s) ago — withdraw now
+L2564,S5,SKU025,Salade,CONTRÔLER,review,17,6,0,,,0,7.9,7.9,5.98,35.88,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L2600,S6,SKU025,Salade,RETIRER,withdraw,-1,6,0,,,0,7.9,7.9,5.98,35.88,false,Expired 1 day(s) ago — withdraw now
+L1163,S3,SKU028,Beurre,DÉMARQUER,priority,2,4,0.7,2,3.3,10,61.52,55.37,47.9,35.12,false,Expires J+2 · stock 4 exceeds expected sell-off 2
+L2374,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.8,0,4.2,50,6.32,3.16,5.98,34.69,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L1094,S2,SKU025,Salade,DÉMARQUER,priority,0,9,5.8,0,3.2,50,7.9,3.95,5.98,34.56,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L1007,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.7,0,4.3,50,7.9,3.95,5.98,34.15,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2599,S6,SKU025,Salade,DÉMARQUER,priority,0,10,5.7,0,4.3,50,7.9,3.95,5.98,34.15,false,Expires J+0 · stock 10 exceeds expected sell-off 0
+L2219,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,0,5,1.2,0,3.8,15,36.9,31.36,27.83,33.72,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L436,S5,SKU023,Fromage,DÉMARQUER,priority,1,9,0.6,5,8.4,5,78.9,74.95,49.69,32.12,false,Expires J+1 · stock 9 exceeds expected sell-off 5
+L1144,S3,SKU025,Salade,DÉMARQUER,priority,0,9,5.3,0,3.7,50,7.9,3.95,5.98,31.41,false,Expires J+0 · stock 9 exceeds expected sell-off 0
+L1218,S5,SKU022,Lait frais,DÉMARQUER,priority,1,8,0.5,4,7.5,5,90.9,86.36,61.97,30.84,false,Expires J+1 · stock 8 exceeds expected sell-off 4
+L1587,S3,SKU025,Salade,CONTRÔLER,review,17,5,0,,,0,7.9,7.9,5.98,29.9,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L2371,S6,SKU025,Salade,RETIRER,withdraw,-1,5,0,,,0,6.32,6.32,5.98,29.9,false,Expired 1 day(s) ago — withdraw now
+L462,S5,SKU029,Jus frais,DÉMARQUER,priority,0,2,1.1,0,0.9,45,38.9,21.39,27.54,29.37,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L858,S2,SKU029,Jus frais,RETIRER,withdraw,-1,1,0,,,0,31.12,31.12,27.54,27.54,false,Expired 1 day(s) ago — withdraw now
+L2258,S3,SKU029,Jus frais,CONTRÔLER,review,7,1,0,,,0,38.9,38.9,27.54,27.54,true,"No expiry date — human check required (estimated J+7 from shelf life, indicative)"
+L3246,S5,SKU029,Jus frais,RETIRER,withdraw,-1,1,0,,,0,38.9,38.9,27.54,27.54,false,Expired 1 day(s) ago — withdraw now
+L1401,S4,SKU022,Lait frais,DÉMARQUER,priority,0,3,0.4,0,2.6,10,90.9,81.81,61.97,26.45,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L627,S3,SKU025,Salade,DÉMARQUER,priority,0,8,4.3,0,3.7,45,7.9,4.35,5.98,25.87,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L1048,S1,SKU024,Dessert,DÉMARQUER,priority,1,12,0.5,6,11.5,5,76.9,73.06,47.02,25.65,false,Expires J+1 · stock 12 exceeds expected sell-off 6
+L2416,S1,SKU029,Jus frais,DÉMARQUER,priority,2,7,0.9,6,6.1,10,38.9,35.01,27.54,25.5,false,Expires J+2 · stock 7 exceeds expected sell-off 6
+L567,S2,SKU025,Salade,CONTRÔLER,review,17,4,0,,,0,7.9,7.9,5.98,23.92,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L618,S3,SKU025,Salade,CONTRÔLER,review,17,4,0,,,0,7.9,7.9,5.98,23.92,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L2602,S6,SKU025,Salade,RETIRER,withdraw,-1,4,0,,,0,7.9,7.9,5.98,23.92,false,Expired 1 day(s) ago — withdraw now
+L2826,S6,SKU025,Salade,RETIRER,withdraw,-1,4,0,,,0,7.9,7.9,5.98,23.92,false,Expired 1 day(s) ago — withdraw now
+L280,S1,SKU025,Salade,DÉMARQUER,priority,0,8,3.9,0,4.1,40,7.9,4.74,5.98,23.48,false,Expires J+0 · stock 8 exceeds expected sell-off 0
+L628,S3,SKU025,Salade,DÉMARQUER,priority,0,7,3.3,0,3.7,35,7.9,5.14,5.98,19.89,false,Expires J+0 · stock 7 exceeds expected sell-off 0
+L868,S3,SKU023,Fromage,DÉMARQUER,priority,0,3,0.4,0,2.6,10,78.9,71.01,49.69,19.5,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2118,S5,SKU025,Salade,RETIRER,withdraw,-1,3,0,,,0,6.32,6.32,5.98,17.94,false,Expired 1 day(s) ago — withdraw now
+L2963,S3,SKU025,Salade,RETIRER,withdraw,-1,3,0,,,0,7.9,7.9,5.98,17.94,false,Expired 1 day(s) ago — withdraw now
+L380,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,5,0.6,0,4.4,10,36.9,33.21,27.83,16.73,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L342,S2,SKU025,Salade,DÉMARQUER,priority,0,6,2.8,0,3.2,35,7.9,5.14,5.98,16.56,false,Expires J+0 · stock 6 exceeds expected sell-off 0
+L74,S2,SKU024,Dessert,DÉMARQUER,priority,0,3,0.3,0,2.7,5,76.9,73.06,47.02,16.3,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2435,S2,SKU024,Dessert,DÉMARQUER,priority,0,3,0.3,0,2.7,5,61.52,58.44,47.02,15.21,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L339,S2,SKU025,Salade,DÉMARQUER,priority,1,12,2.4,3,9.6,10,7.9,7.11,5.98,14.31,false,Expires J+1 · stock 12 exceeds expected sell-off 3
+L3288,S6,SKU030,Œufs,DÉMARQUER,priority,0,3,0.3,0,2.7,5,76.9,73.06,52.43,13.19,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L203,S5,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Expired 1 day(s) ago — withdraw now
+L758,S6,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Expired 1 day(s) ago — withdraw now
+L1457,S5,SKU025,Salade,RETIRER,withdraw,-1,2,0,,,0,7.9,7.9,5.98,11.96,false,Expired 1 day(s) ago — withdraw now
+L2893,S1,SKU028,Beurre,DÉMARQUER,priority,2,6,0.2,4,5.8,5,76.9,73.06,47.9,11.53,false,Expires J+2 · stock 6 exceeds expected sell-off 4
+L1390,S3,SKU029,Jus frais,DÉMARQUER,priority,0,2,0.4,0,1.6,10,31.12,28.01,27.54,10.92,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L1099,S2,SKU025,Salade,DÉMARQUER,priority,0,5,1.8,0,3.2,25,7.9,5.93,5.98,10.64,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L1412,S4,SKU024,Dessert,DÉMARQUER,priority,0,4,0.2,0,3.8,5,76.9,73.06,47.02,10.1,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L155,S4,SKU025,Salade,DÉMARQUER,priority,0,5,1.6,0,3.4,20,7.9,6.32,5.98,9.52,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L437,S5,SKU023,Fromage,DÉMARQUER,priority,0,3,0.2,0,2.8,5,78.9,74.95,49.69,9.32,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2460,S2,SKU030,Œufs,DÉMARQUER,priority,0,1,0.1,0,0.9,10,76.9,69.21,52.43,7.71,false,Expires J+0 · stock 1 exceeds expected sell-off 0
+L3157,S2,SKU030,Œufs,DÉMARQUER,priority,2,6,0.1,4,5.9,5,76.9,73.06,52.43,7.02,false,Expires J+2 · stock 6 exceeds expected sell-off 4
+L1195,S4,SKU025,Salade,CONTRÔLER,review,17,1,0,,,0,7.9,7.9,5.98,5.98,true,"No expiry date — human check required (estimated J+17 from shelf life, indicative)"
+L2731,S4,SKU024,Dessert,DÉMARQUER,priority,0,3,0.1,0,2.9,5,76.9,73.06,47.02,5.34,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L1332,S2,SKU025,Salade,DÉMARQUER,priority,0,5,0.9,0,4.1,10,7.9,7.11,5.98,5.27,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L2281,S4,SKU025,Salade,DÉMARQUER,priority,1,11,0.8,5,10.2,5,6.32,6,5.98,5.05,false,Expires J+1 · stock 11 exceeds expected sell-off 5
+L2284,S4,SKU025,Salade,DÉMARQUER,priority,1,11,0.8,5,10.2,5,6.32,6,5.98,5.05,false,Expires J+1 · stock 11 exceeds expected sell-off 5
+L2375,S6,SKU025,Salade,DÉMARQUER,priority,0,5,0.8,0,4.2,10,6.32,5.69,5.98,4.79,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L45,S1,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.3,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L55,S1,SKU030,Œufs,DÉMARQUER,priority,2,6,0,4,8.3,0,76.9,76.9,52.43,0,false,Expires J+2 · stock 6 exceeds expected sell-off 4
+L68,S2,SKU023,Fromage,DÉMARQUER,priority,2,9,0,4,10.2,0,78.9,78.9,49.69,0,false,Expires J+2 · stock 9 exceeds expected sell-off 4
+L80,S2,SKU025,Salade,DÉMARQUER,priority,2,8,0,6,16,0,7.9,7.9,5.98,0,false,Expires J+2 · stock 8 exceeds expected sell-off 6
+L138,S3,SKU029,Jus frais,DÉMARQUER,priority,1,2,0,1,2.1,0,38.9,38.9,27.54,0,false,Expires J+1 · stock 2 exceeds expected sell-off 1
+L157,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,1,11,0,7,12.2,0,36.9,36.9,27.83,0,false,Expires J+1 · stock 11 exceeds expected sell-off 7
+L191,S5,SKU024,Dessert,DÉMARQUER,priority,0,3,0,0,3.4,0,76.9,76.9,47.02,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L196,S5,SKU024,Dessert,DÉMARQUER,priority,1,9,0,7,10.2,0,76.9,76.9,47.02,0,false,Expires J+1 · stock 9 exceeds expected sell-off 7
+L213,S5,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.2,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L264,S1,SKU022,Lait frais,DÉMARQUER,priority,1,4,0,3,6.9,0,90.9,90.9,61.97,0,false,Expires J+1 · stock 4 exceeds expected sell-off 3
+L308,S1,SKU029,Jus frais,DÉMARQUER,priority,2,5,0,2,5,0,38.9,38.9,27.54,0,false,Expires J+2 · stock 5 exceeds expected sell-off 2
+L343,S2,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,3.2,0,7.9,7.9,5.98,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L351,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,1,7,0,6,11.5,0,36.9,36.9,27.83,0,false,Expires J+1 · stock 7 exceeds expected sell-off 6
+L375,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,4,0,0,4.4,0,36.9,36.9,27.83,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L402,S4,SKU022,Lait frais,DÉMARQUER,priority,2,8,0,6,8.3,0,90.9,90.9,61.97,0,false,Expires J+2 · stock 8 exceeds expected sell-off 6
+L420,S4,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,4.7,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L421,S4,SKU027,Crème,DÉMARQUER,priority,1,8,0,5,14.1,0,83.9,83.9,55,0,false,Expires J+1 · stock 8 exceeds expected sell-off 5
+L491,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,5.6,0,83.9,83.9,55,0,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L528,S1,SKU026,Jambon de dinde,DÉMARQUER,priority,0,3,0,0,4.6,0,36.9,36.9,27.83,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L536,S1,SKU027,Crème,DÉMARQUER,priority,1,12,0,9,16,0,83.9,83.9,55,0,false,Expires J+1 · stock 12 exceeds expected sell-off 9
+L566,S2,SKU025,Salade,DÉMARQUER,priority,1,4,0,3,9.5,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 4 exceeds expected sell-off 3
+L570,S2,SKU025,Salade,DÉMARQUER,priority,1,8,0,3,9.5,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 8 exceeds expected sell-off 3
+L572,S2,SKU025,Salade,DÉMARQUER,priority,1,5,0,3,9.5,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 5 exceeds expected sell-off 3
+L679,S4,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,3.4,0,7.9,7.9,5.98,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L709,S5,SKU023,Fromage,DÉMARQUER,priority,1,7,0,3,8.3,0,78.9,78.9,49.69,0,false,Expires J+1 · stock 7 exceeds expected sell-off 3
+L745,S6,SKU024,Dessert,DÉMARQUER,priority,2,12,0,8,18.5,0,76.9,76.9,47.02,0,false,Expires J+2 · stock 12 exceeds expected sell-off 8
+L754,S6,SKU025,Salade,DÉMARQUER,priority,0,4,0,0,4.2,0,7.9,7.9,5.98,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L867,S3,SKU022,Lait frais,DÉMARQUER,priority,2,8,0,6,10.9,0,90.9,90.9,61.97,0,false,Expires J+2 · stock 8 exceeds expected sell-off 6
+L879,S3,SKU025,Salade,DÉMARQUER,priority,1,9,0,7,11.3,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 9 exceeds expected sell-off 7
+L935,S4,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,4.7,0,83.9,83.9,55,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L953,S5,SKU022,Lait frais,DÉMARQUER,priority,1,4,0,3,6.6,0,90.9,90.9,61.97,0,false,Expires J+1 · stock 4 exceeds expected sell-off 3
+L960,S5,SKU024,Dessert,DÉMARQUER,priority,1,6,0,3,10.3,0,76.9,76.9,47.02,0,false,Expires J+1 · stock 6 exceeds expected sell-off 3
+L1035,S1,SKU021,Yaourt,DÉMARQUER,priority,1,3,0,2,6,0,91.9,91.9,55.1,0,false,Expires J+1 · stock 3 exceeds expected sell-off 2
+L1050,S1,SKU024,Dessert,DÉMARQUER,priority,1,9,0,6,11.5,0,76.9,76.9,47.02,0,false,Expires J+1 · stock 9 exceeds expected sell-off 6
+L1097,S2,SKU025,Salade,DÉMARQUER,priority,1,7,0,3,10.6,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 7 exceeds expected sell-off 3
+L1160,S3,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5,0,83.9,83.9,55,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1174,S4,SKU021,Yaourt,DÉMARQUER,priority,1,3,0,2,4.1,0,91.9,91.9,55.1,0,false,Expires J+1 · stock 3 exceeds expected sell-off 2
+L1238,S5,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5.3,0,83.9,83.9,55,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1264,S6,SKU024,Dessert,DÉMARQUER,priority,1,12,0,11,12.1,0,76.9,76.9,47.02,0,false,Expires J+1 · stock 12 exceeds expected sell-off 11
+L1333,S2,SKU026,Jambon de dinde,DÉMARQUER,priority,1,12,0,5,14.2,0,36.9,36.9,27.83,0,false,Expires J+1 · stock 12 exceeds expected sell-off 5
+L1344,S2,SKU027,Crème,DÉMARQUER,priority,0,2,0,0,5.4,0,67.12,67.12,55,0,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L1384,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,3,0,0,5.3,0,36.9,36.9,27.83,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L1447,S5,SKU025,Salade,DÉMARQUER,priority,0,4,0,0,4.9,0,7.9,7.9,5.98,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L1449,S5,SKU025,Salade,DÉMARQUER,priority,0,3,0,0,4.9,0,7.9,7.9,5.98,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L1477,S6,SKU021,Yaourt,DÉMARQUER,priority,2,9,0,6,13,0,91.9,91.9,55.1,0,false,Expires J+2 · stock 9 exceeds expected sell-off 6
+L1508,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,6.5,0,67.12,67.12,55,0,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L1544,S2,SKU023,Fromage,DÉMARQUER,priority,1,6,0,4,7.9,0,78.9,78.9,49.69,0,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L1624,S4,SKU025,Salade,DÉMARQUER,priority,1,9,0,8,12,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 9 exceeds expected sell-off 8
+L1662,S5,SKU030,Œufs,DÉMARQUER,priority,1,5,0,3,6.4,0,76.9,76.9,52.43,0,false,Expires J+1 · stock 5 exceeds expected sell-off 3
+L1707,S1,SKU023,Fromage,DÉMARQUER,priority,1,8,0,4,8.7,0,78.9,78.9,49.69,0,false,Expires J+1 · stock 8 exceeds expected sell-off 4
+L1814,S3,SKU030,Œufs,DÉMARQUER,priority,1,3,0,2,4.1,0,76.9,76.9,52.43,0,false,Expires J+1 · stock 3 exceeds expected sell-off 2
+L1877,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,1,9,0,7,13.7,0,29.52,29.52,27.83,0,false,Expires J+1 · stock 9 exceeds expected sell-off 7
+L1954,S2,SKU023,Fromage,DÉMARQUER,priority,1,6,0,4,6.1,0,78.9,78.9,49.69,0,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L1960,S2,SKU024,Dessert,DÉMARQUER,priority,1,6,0,4,7.9,0,61.52,61.52,47.02,0,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L2025,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,2,0,0,4.4,0,29.52,29.52,27.83,0,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L2104,S5,SKU023,Fromage,DÉMARQUER,priority,1,7,0,5,8.4,0,78.9,78.9,49.69,0,false,Expires J+1 · stock 7 exceeds expected sell-off 5
+L2145,S6,SKU027,Crème,DÉMARQUER,priority,0,5,0,0,5.6,0,83.9,83.9,55,0,false,Expires J+0 · stock 5 exceeds expected sell-off 0
+L2250,S3,SKU027,Crème,DÉMARQUER,priority,1,11,0,8,15,0,83.9,83.9,55,0,false,Expires J+1 · stock 11 exceeds expected sell-off 8
+L2288,S4,SKU026,Jambon de dinde,DÉMARQUER,priority,1,9,0,8,12.1,0,36.9,36.9,27.83,0,false,Expires J+1 · stock 9 exceeds expected sell-off 8
+L2399,S1,SKU024,Dessert,DÉMARQUER,priority,1,9,0,8,10.5,0,61.52,61.52,47.02,0,false,Expires J+1 · stock 9 exceeds expected sell-off 8
+L2437,S2,SKU024,Dessert,DÉMARQUER,priority,2,10,0,8,14.2,0,61.52,61.52,47.02,0,false,Expires J+2 · stock 10 exceeds expected sell-off 8
+L2449,S2,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,4.5,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2526,S4,SKU027,Crème,DÉMARQUER,priority,1,10,0,6,14.2,0,83.9,83.9,55,0,false,Expires J+1 · stock 10 exceeds expected sell-off 6
+L2538,S4,SKU030,Œufs,DÉMARQUER,priority,2,3,0,2,6.2,0,76.9,76.9,52.43,0,false,Expires J+2 · stock 3 exceeds expected sell-off 2
+L2645,S1,SKU027,Crème,DÉMARQUER,priority,0,4,0,0,5.4,0,83.9,83.9,55,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L2691,S2,SKU030,Œufs,DÉMARQUER,priority,2,6,0,2,6.8,0,76.9,76.9,52.43,0,false,Expires J+2 · stock 6 exceeds expected sell-off 2
+L2717,S3,SKU029,Jus frais,DÉMARQUER,priority,1,3,0,2,3,0,38.9,38.9,27.54,0,false,Expires J+1 · stock 3 exceeds expected sell-off 2
+L2722,S4,SKU021,Yaourt,DÉMARQUER,priority,1,4,0,3,4,0,73.52,73.52,55.1,0,false,Expires J+1 · stock 4 exceeds expected sell-off 3
+L2735,S4,SKU025,Salade,DÉMARQUER,priority,1,9,0,5,11.2,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 9 exceeds expected sell-off 5
+L2794,S5,SKU026,Jambon de dinde,DÉMARQUER,priority,0,2,0,0,4.6,0,36.9,36.9,27.83,0,false,Expires J+0 · stock 2 exceeds expected sell-off 0
+L2804,S5,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.3,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2827,S6,SKU025,Salade,DÉMARQUER,priority,1,11,0,7,13.7,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 11 exceeds expected sell-off 7
+L2828,S6,SKU025,Salade,DÉMARQUER,priority,1,11,0,7,13.7,0,7.9,7.9,5.98,0,false,Expires J+1 · stock 11 exceeds expected sell-off 7
+L2846,S6,SKU028,Beurre,DÉMARQUER,priority,2,5,0,2,6,0,76.9,76.9,47.9,0,false,Expires J+2 · stock 5 exceeds expected sell-off 2
+L2904,S2,SKU022,Lait frais,DÉMARQUER,priority,1,5,0,3,7,0,72.72,72.72,61.97,0,false,Expires J+1 · stock 5 exceeds expected sell-off 3
+L2931,S2,SKU027,Crème,DÉMARQUER,priority,0,3,0,0,5.4,0,83.9,83.9,55,0,false,Expires J+0 · stock 3 exceeds expected sell-off 0
+L2966,S3,SKU026,Jambon de dinde,DÉMARQUER,priority,0,4,0,0,5.3,0,36.9,36.9,27.83,0,false,Expires J+0 · stock 4 exceeds expected sell-off 0
+L2983,S4,SKU023,Fromage,DÉMARQUER,priority,2,9,0,6,14.9,0,78.9,78.9,49.69,0,false,Expires J+2 · stock 9 exceeds expected sell-off 6
+L3174,S3,SKU024,Dessert,DÉMARQUER,priority,1,6,0,4,11.3,0,76.9,76.9,47.02,0,false,Expires J+1 · stock 6 exceeds expected sell-off 4
+L3200,S4,SKU021,Yaourt,DÉMARQUER,priority,0,1,0,0,1.9,0,73.52,73.52,55.1,0,false,Expires J+0 · stock 1 exceeds expected sell-off 0

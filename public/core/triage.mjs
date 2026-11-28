@@ -17,25 +17,25 @@ export function triage(lot, products) {
       cls: 'review',
       daysLeft: imputed ? shelf : null,
       imputed,
-      reason: 'DLC absente — contrôle humain obligatoire'
-            + (imputed ? ` (DLC estimée à J+${shelf}, indicative)` : ''),
+      reason: 'No expiry date — human check required'
+            + (imputed ? ` (estimated J+${shelf} from shelf life, indicative)` : ''),
     };
   }
   const qty = num(lot.quantity), sales = num(lot.daily_sales);
   if (!Number.isFinite(qty) || !Number.isFinite(sales) || qty < 0 || sales < 0) {
     return { cls: 'review', daysLeft: null, imputed: false,
-             reason: 'Valeur manquante ou hors domaine — contrôle' };
+             reason: 'Missing or out-of-domain value — sent to check' };
   }
   const days = daysBetween(lot.snapshot_date, lot.expiry_date);
   if (days < 0) {
     return { cls: 'withdraw', daysLeft: days, imputed: false,
-             reason: `Périmé depuis ${-days} j — retrait immédiat` };
+             reason: `Expired ${-days} day(s) ago — withdraw now` };
   }
   const selloff = Math.max(0, sales) * Math.max(0, days);
   if (days <= 2 && qty > selloff) {
     return { cls: 'priority', daysLeft: days, imputed: false,
-             reason: `DLC à J+${days}, stock ${qty} > écoulement ${selloff}` };
+             reason: `Expires J+${days} · stock ${qty} exceeds expected sell-off ${selloff}` };
   }
   return { cls: 'monitor', daysLeft: days, imputed: false,
-           reason: `DLC à J+${days}, écoulement suffisant` };
+           reason: `Expires J+${days} · sell-off covers the stock` };
 }

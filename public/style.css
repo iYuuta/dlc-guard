@@ -268,3 +268,9 @@ h4.sec { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform:
   border-bottom: 1px solid var(--line); background: var(--panel-2); font-size: 13.5px; color: var(--ink-2); }
 .donebar b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .toolbar select.ctl { font-size: 13px; }
+
+/* compact per-class distribution */
+.classrow { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--ink-2); }
+.classrow span { display: inline-flex; align-items: center; gap: 7px; }
+.classrow i { width: 10px; height: 10px; border-radius: 3px; }
+.classrow b { color: var(--ink); font-variant-numeric: tabular-nums; }

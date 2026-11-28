@@ -32,10 +32,6 @@
     <a href="#/import" data-v="import">⭱ Import <span class="cnt" id="n-imp"></span></a>
     <div class="grp">System</div>
     <a href="#/model" data-v="model">◍ Model</a>
-    <div class="foot">
-      Synthetic data · H&amp;S Data Lab<br>
-      Computed <span id="gen"></span>
-    </div>
   </nav>
 
   <main class="work">
@@ -152,14 +148,13 @@
     <!-- model -->
     <div id="v-model" class="pane" hidden>
       <h2>Model</h2>
-      <p class="sub">C1 is a rule and is exact. C2 and C3 are learned and are estimates.</p>
+      <p class="sub">C1 is a rule, so it is exact. C2 and C3 are learned, so they are estimates.</p>
       <div class="card">
         <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
           C1 · Triage — official scorer <span class="mono">retail-bench-v1</span></h4>
         <div class="tiles" id="m-c1"></div>
-        <table class="t" style="margin-top:14px"><thead><tr>
-          <th>Class</th><th class="n">F1</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Lots</th>
-        </tr></thead><tbody id="m-perclass"></tbody></table>
+        <div id="m-perclass" style="margin-top:14px"></div>
+        <div class="note" id="m-note" style="margin-top:14px"></div>
       </div>
       <div class="card">
         <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
@@ -170,14 +165,13 @@
       <div class="card">
         <h4 class="sec">C2 · Training protocol</h4>
         <div class="tiles" id="tr-setup"></div>
-        <p class="sub" style="margin:12px 0 0"><strong>Temporal</strong> split, not random: we train on
-        days before the cut-off and measure on the days after. A random split would leak the future
-        into training and inflate the score.</p>
+        <p class="sub" style="margin:12px 0 0"><strong>Temporal</strong> split, not random — a random
+        one would leak the future into training and inflate the result.</p>
       </div>
 
       <div class="card">
         <h4 class="sec">Learning curve</h4>
-        <p class="sub">Mean absolute error vs training-set size. The gap between the curves is overfitting.</p>
+        <p class="sub">Error vs training-set size. The gap between the curves is overfitting.</p>
         <div id="tr-curve"></div>
         <div class="legend" style="margin-top:10px">
           <span><i style="background:var(--cat-1)"></i>Train MAE</span>
@@ -188,7 +182,7 @@
 
       <div class="card">
         <h4 class="sec">Learned coefficients</h4>
-        <p class="sub">Ridge via normal equations and Gaussian pivoting, hand-written, no library. The weights read directly.</p>
+        <p class="sub">Ridge, hand-written — no library. The weights read directly.</p>
         <div id="tr-coef"></div>
       </div>
 
@@ -202,10 +196,7 @@
         <h4 class="sec">C3 · where the elasticity comes from</h4>
         <div class="tiles" id="tr-promo"></div>
         <div class="note" style="margin-top:12px" id="tr-note"></div>
-        <div class="card">
-        <div class="note" id="m-note"></div>
       </div>
-    </div>
 
   </main>
 </div>
