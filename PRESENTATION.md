@@ -1,5 +1,15 @@
 # DLC Guard — presentation notes
 
+> **Current pricing update:** the deployed recommendation now maximises projected
+> sales revenue, rather than clearance. There are **241 discounts / 85 Keep price**.
+> The overview shows **11,015.59 MAD projected gain versus no discount** (94,567.63
+> versus 83,552.04 MAD), a sum of independent assumed-response scenarios, not
+> realised savings or a reconciled store forecast. L1668 now recommends **10%**:
+> 956.41 MAD, versus 927.24 MAD at the 15% clearance alternative. Whole-unit
+> counts are conservative display estimates; financial math remains unrounded.
+> Older clearance-policy and stock-value examples below are historical context,
+> not the current recommendation or current headline. See README.md and MODEL.md.
+
 > **Scope:** demo notes for the **v0 app**. For the full story (problem, the nightly
 > pipeline, the profit-based planner, MLOps, Morocco specifics, roadmap) use
 > [SOLUTION.md](SOLUTION.md). **Do not quote "+24.7 %"** as a model result: it was

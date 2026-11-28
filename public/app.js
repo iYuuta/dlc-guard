@@ -18,8 +18,8 @@ const pendingCompletions = new Set(), completionTimers = new Map();
 let toastTimer = null, undoAction = null;
 
 import { readFile, run as runPipeline } from '/import.mjs';
-import { explainDiscount } from '/core/explanation.mjs';
-import { lotPage, simulationResult } from '/lot.mjs';
+import { explainDiscount, pricingSummary } from '/core/explanation.mjs';
+import { lotPage, simulationResult, wholeUnitEstimate } from '/lot.mjs';
 import { modelPage } from '/model.mjs';
 
 const REF = await fetch('/data/results.json').then(r => r.json());
@@ -43,6 +43,7 @@ const useDataset = d => {
 };
 let done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 let tab = 'priority', openLot = null;
+let sortKey = 'mad', sortDirection = 'desc';
 
 const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
 const stores = [...new Set(ALL.map(a => a.store_id))].sort();
@@ -58,12 +59,31 @@ function pool() {
     (!q || `${a.sku} ${a.lot_id} ${a.name}`.toLowerCase().includes(q)));
 }
 function sorted(rows) {
-  const by = $('#f-sort').value;
-  const c = [...rows];
-  if (by === 'urgency') c.sort((a, b) => (a.days_left ?? 99) - (b.days_left ?? 99) || b.value_at_stake_mad - a.value_at_stake_mad);
-  else if (by === 'qty') c.sort((a, b) => b.quantity - a.quantity);
-  else c.sort((a, b) => b.value_at_stake_mad - a.value_at_stake_mad);
-  return c;
+  const value = a => sortKey === 'urgency' ? (a.dlc_imputed ? null : a.days_left)
+    : sortKey === 'qty' ? a.quantity
+    : sortKey === 'surplus' ? (a.cls === 'priority' && Number.isFinite(a.excess_units)
+      ? wholeUnitEstimate(a.quantity, a.forecast_base_units ?? a.quantity - a.excess_units).leftover : null)
+    : sortKey === 'price' ? (a.cls === 'priority' && a.unit_price > 0 ? a.price_after : null)
+    : a.value_at_stake_mad;
+  return [...rows].sort((a, b) => {
+    const av = value(a), bv = value(b), aValid = Number.isFinite(av), bValid = Number.isFinite(bv);
+    if (aValid !== bValid) return aValid ? -1 : 1;
+    return (aValid ? (av - bv) * (sortDirection === 'asc' ? 1 : -1) : 0)
+      || a.lot_id.localeCompare(b.lot_id, 'en', { numeric: true });
+  });
+}
+
+function renderSort() {
+  $('#f-sort').value = sortKey;
+  for (const button of document.querySelectorAll('[data-sort]')) {
+    const active = button.dataset.sort === sortKey;
+    const next = active && sortDirection === 'asc' ? 'descending' : active ? 'ascending'
+      : button.dataset.sort === 'urgency' ? 'ascending' : 'descending';
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', `${button.childNodes[0].textContent.trim()}: ${active ? sortDirection === 'asc' ? 'ascending' : 'descending' : 'not sorted'}. Sort ${next}`);
+    button.title = `Sort ${next}`;
+    button.querySelector('.sort-arrow').textContent = active ? sortDirection === 'asc' ? '↑' : '↓' : '↕';
+  }
 }
 
 // ---------- rendering ----------
@@ -84,7 +104,7 @@ function detail(a) {
   const action = {
     withdraw: ['Withdraw from sale', 'This lot is past its expiry date.'],
     priority: [discounted ? `Apply a ${a.markdown_pct}% discount` : 'Keep the current price',
-      discounted ? 'Recommended price per unit' : 'Forecast demand covers the stock. No discount recommended.'],
+      discounted ? 'Price with the highest projected sales revenue' : 'A discount does not improve projected revenue.'],
     review: ['Check this lot', 'Confirm the expiry and stock details before taking action.'],
     monitor: ['Keep on sale', 'No action required.'],
   }[a.cls];
@@ -107,9 +127,9 @@ function detail(a) {
       </section>
       ${forecast ? `<section class="forecast-facts">
         <h4>Demand before expiry</h4>
-        ${Number.isFinite(a.naive_selloff) ? `<div class="kv"><span>At the current sales rate</span><b>${a.naive_selloff} units</b></div>` : ''}
-        <div class="kv"><span>Forecast sales</span><b>${a.forecast_selloff} units</b></div>
-        <div class="kv"><span>Estimated surplus</span><b>${a.excess_units} units</b></div>
+        ${Number.isFinite(a.naive_selloff) ? `<div class="kv"><span>At the current sales rate</span><b>${wholeUnitEstimate(a.quantity, a.naive_selloff).sold} units</b></div>` : ''}
+        <div class="kv"><span>Forecast sales, no discount</span><b>${wholeUnitEstimate(a.quantity, a.forecast_base_units ?? a.forecast_selloff).sold} units</b></div>
+        <div class="kv"><span>Estimated surplus</span><b>${wholeUnitEstimate(a.quantity, a.forecast_base_units ?? a.forecast_selloff).leftover} units</b></div>
       </section>` : ''}
     </div>
     <div class="act detail-actions">
@@ -137,7 +157,7 @@ function row(a) {
     <span class="title"><a class="product-link" data-lot-link href="#/lot/${encodeURIComponent(a.lot_id)}">${esc(a.name)}</a><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
-    <span class="hide right">${a.cls === 'priority' && Number.isFinite(a.excess_units) ? a.excess_units.toFixed(0) : '—'}</span>
+    <span class="hide right">${a.cls === 'priority' && Number.isFinite(a.excess_units) ? wholeUnitEstimate(a.quantity, a.forecast_base_units ?? a.quantity - a.excess_units).leftover : '—'}</span>
     <span class="hide price">${priceCell(a)}</span>
     <span class="mad">${fmt(a.value_at_stake_mad)}</span>
     <button class="chev" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'View'} details for lot ${esc(a.lot_id)}">${isOpen ? '−' : '+'}</button>
@@ -155,6 +175,7 @@ function renderTabs(rows) {
 }
 
 function render() {
+  renderSort();
   const p = pool();
   renderTabs(p);
   const showDone = location.hash === '#/done';
@@ -250,6 +271,7 @@ function renderData() {
 
 function renderDash() {
   const total = res.scope.lots;
+  const pricing = M.pricing || pricingSummary(ALL, res.decisionEvidence);
   const priority = ALL.filter(a => a.cls === 'priority');
   const priced = ALL.some(a => a.unit_price > 0 || a.unit_cost > 0);
   const date = value => {
@@ -261,12 +283,12 @@ function renderDash() {
   $('#dh-scope').textContent = [from && to ? `${from} – ${to}` : 'Selected dataset',
     `${res.scope.stores} stores`, `${fmt(total)} lots reviewed`].join(' · ');
   $('#dh-revenue').innerHTML = !priority.length ? 'No surplus flagged'
-    : priced ? `${fmt(M.recoveredMad)} <span>MAD</span>` : 'Add your prices';
+    : priced ? `+${fmt(pricing.incrementalRevenue)} <span>MAD</span>` : 'Add your prices';
   $('#dh-revenue-caption').textContent = !priority.length ? 'No lots need a discount review in this dataset.'
-    : priced ? 'Surplus valued at recommended prices, assuming it all sells.'
+    : priced ? 'Compared with no discount, using demand-capped sales at each recommended price.'
     : 'Import unit prices to estimate the value of the opportunity.';
-  $('#dh-units').innerHTML = `<strong>${fmt(M.savedUnits)}</strong> surplus units to prioritise`;
-  $('#dh-estimate').textContent = 'Scenario estimates for the selected dataset. Revenue and waste reduction are not confirmed sales.';
+  $('#dh-units').innerHTML = `<strong>${fmt(Math.floor(pricing.extraUnits))}</strong> additional units projected sold`;
+  $('#dh-estimate').textContent = 'Sum of independent lot scenarios under an assumed price response. Shared store/product demand is not reconciled; these are not confirmed sales.';
   const actionable = M.actionable;
   $('#dh-focus').innerHTML = `
     <div class="focus-comparison"><div><span>Without triage</span><b>${fmt(total)} <small>lots</small></b></div><div class="focus-track"><i style="width:100%"></i></div></div>
@@ -274,7 +296,7 @@ function renderDash() {
     <div class="focus-result"><strong>${M.controlsRemovedPct}%</strong><span>fewer lots in the action queue</span></div>`;
   const sumFor = cls => ALL.filter(a => a.cls === cls).reduce((sum, a) => sum + (a.value_at_stake_mad || 0), 0);
   const paths = [
-    { cls: 'priority', icon: 'tag', title: 'Sell before expiry', value: M.avoidedWasteMad, label: 'surplus stock value', text: 'Target the surplus with a recommended discount.', link: 'Review discounts' },
+    { cls: 'priority', icon: 'tag', title: 'Choose a better price', value: pricing.incrementalRevenue, label: 'projected additional revenue', text: 'Prefer the discount that earns more, even if some stock remains.', link: 'Review discounts' },
     { cls: 'withdraw', icon: 'stop', title: 'Withdraw expired lots', value: M.sunkMad, label: 'stock already expired', text: 'Remove from sale. This value cannot be recovered.', link: 'Review withdrawals' },
     { cls: 'review', icon: 'date', title: 'Check uncertain lots', value: sumFor('review'), label: 'stock awaiting a check', text: 'Verify dates and data before making a decision.', link: 'Check these lots' },
   ];
@@ -306,8 +328,8 @@ function renderDash() {
     <div class="spotlight-price"><div><small>Recommended unit price</small><strong>${sample.unit_price > 0 ? money(sample.price_after) : 'Price not supplied'}</strong></div>
       ${sample.markdown_pct > 0 && sample.unit_price > 0 ? `<a class="spotlight-discount" data-lot-link data-discount-help="${esc(sample.lot_id)}" aria-describedby="discount-tooltip" href="#/lot/${encodeURIComponent(sample.lot_id)}">−${sample.markdown_pct}%<s>${sample.unit_price.toFixed(2)} MAD</s><small>Why this discount?</small></a>` : ''}</div>
     <div class="spotlight-facts"><div><strong>${fmt(sample.quantity)}</strong><span>in stock</span></div>
-      ${Number.isFinite(sample.forecast_selloff) ? `<div><strong>${sample.forecast_selloff}</strong><span>forecast sales*</span></div>` : ''}
-      <div><strong>${sample.excess_units}</strong><span>surplus units</span></div></div>
+      ${Number.isFinite(sample.forecast_selloff) ? `<div><strong>${wholeUnitEstimate(sample.quantity, sample.forecast_base_units ?? sample.forecast_selloff).sold}</strong><span>forecast sales*</span></div>` : ''}
+      <div><strong>${wholeUnitEstimate(sample.quantity, sample.forecast_base_units ?? sample.quantity-sample.excess_units).leftover}</strong><span>surplus units</span></div></div>
     <p class="spotlight-note">${Number.isFinite(sample.forecast_selloff) ? '*Before expiry, without the discount.' : 'Based on the current sales rate.'} Recommendation awaits staff action.</p>
     <a class="text-link" href="#/lot/${encodeURIComponent(sample.lot_id)}" data-lot-link>See forecast &amp; discount reasoning<svg class="icon"><use href="#i-arrow"/></svg></a>`
     : `<h2>No discounts to review.</h2><p class="sub">Open the action queue for withdrawals and checks.</p><button class="text-link" data-queue="all">Open action queue<svg class="icon"><use href="#i-arrow"/></svg></button>`;
@@ -429,7 +451,18 @@ $('#tabs').addEventListener('click', e => {
   const t = e.target.closest('[data-tab]');
   if (t) { tab = t.dataset.tab; openLot = null; render(); }
 });
-for (const id of ['#f-store', '#f-sort', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
+for (const id of ['#f-store', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
+$('#f-sort').addEventListener('input', () => {
+  sortKey = $('#f-sort').value; sortDirection = sortKey === 'urgency' ? 'asc' : 'desc';
+  openLot = null; render();
+});
+$('.head').addEventListener('click', e => {
+  const button = e.target.closest('[data-sort]');
+  if (!button) return;
+  const key = button.dataset.sort;
+  sortDirection = key === sortKey ? sortDirection === 'asc' ? 'desc' : 'asc' : key === 'urgency' ? 'asc' : 'desc';
+  sortKey = key; openLot = null; hideDiscountHelp(); render();
+});
 function clearCompletedActions() {
   for (const timer of completionTimers.values()) clearTimeout(timer);
   completionTimers.clear(); pendingCompletions.clear();
@@ -519,7 +552,7 @@ $('#imp-run').onclick = () => {
     $('#imp-tiles').innerHTML = [
       tile('Lots triaged', fmt(lastRun.scope.lots), 'layers: ' + lastRun.layers.join(' + ')),
       tile('To handle', fmt(M.actionable), M.controlsRemovedPct + ' % of checks eliminated'),
-      tile('Loss avoided', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' units saved'),
+      tile('Projected extra revenue', fmt(M.pricing.incrementalRevenue) + ' MAD', 'compared with no discount'),
       tile('No expiry', fmt(M.imputedLots), 'forced to human check'),
     ].join('');
     const full = lastRun.layers.includes('C2');

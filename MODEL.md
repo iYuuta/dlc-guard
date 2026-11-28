@@ -171,27 +171,16 @@ Lift = 8.46 / 5.53 = **×1.53**.
 
 ### From lift to a discount
 
-```
-surplus  = max(0, quantity − selloff)
-needed   = (surplus + selloff) / selloff        // demand multiplier required
-discount = 20 % × (needed − 1) / (lift − 1)     // linear interpolation
-           rounded UP to the next 5 % step, capped at 50 %
-```
+For each discount in 0%, 5%, …, 50%, estimate demand using the assumed lift,
+cap expected sold units at available stock, and multiply by the unit price rounded
+to cents. Choose the highest projected **whole-lot sales revenue**. Ties favour
+the smaller discount. Missing price, zero base demand or non-positive lift does
+not justify a positive discount.
 
-**Stated assumption:** the history records *that* a promotion ran, never *how
-deep* it was. We attribute the ×1.53 lift to a notional 20 % reference discount
-and interpolate linearly. This is an assumption, not a measured elasticity
-curve, and it is the weakest link in the chain. It is labelled as such on the
-Model page.
-
-Rounding **up** to a 5 % step is deliberate: retailers price in round steps, and
-under-discounting means the stock does not clear.
-
-This is a **clearance policy**, not a revenue optimiser: choose the smallest
-discount expected to clear the lot, subject to the cap. Its recommendation can
-differ from the highest-revenue discount. Selling more units is not always the
-same as collecting more revenue, because a deeper discount also reduces the
-price on units that were already expected to sell.
+The response attributes the aggregate ×1.53 promo lift to a notional 20%
+reference discount. It is an assumption, not measured product-specific elasticity.
+Revenue does not include disposal costs or a financial penalty for leftovers;
+the policy can therefore prefer leaving stock over a deeper discount.
 
 ### Explaining a recommendation in the app
 
@@ -218,9 +207,11 @@ unit_price   = original_price × (1 − d), rounded to cents
 revenue      = expected_sold × unit_price
 ```
 
-The page compares whole-lot revenue across 5% steps, displays the current
-clearance recommendation, and identifies the highest-revenue step separately.
-Expected fractional units are averages, not instructions to split a product.
+The page recommends the highest-revenue step and separately identifies the
+minimum clearance step. Expected fractional units remain in the financial math.
+For display, sold units are rounded down and leftovers equal whole stock minus
+that count; this avoids falsely showing full clearance. For example, 1.4/10.6
+is displayed as 1 expected sold and 11 left. A short caption explains the rounding.
 Moving the slider explores scenarios; it does not change the queue recommendation.
 Missing prices suppress revenue claims. Non-positive promotion response or zero
 forecast demand is not presented as evidence that a discount will create sales.
@@ -231,8 +222,8 @@ forecast demand is not presented as evidence that a discount will create sales.
 | Discount | Expected sold | Leftover | Unit price | Whole-lot revenue |
 |---|---:|---:|---:|---:|
 | 0% | 9.25 | 2.75 | 90.90 MAD | 840.42 MAD |
-| 10% | 11.69 | 0.31 | 81.81 MAD | 956.41 MAD |
-| 15% — clearance policy | 12.00 | 0.00 | 77.27 MAD | 927.24 MAD |
+| 10% — recommended | 11.69 | 0.31 | 81.81 MAD | 956.41 MAD |
+| 15% — clearance alternative | 12.00 | 0.00 | 77.27 MAD | 927.24 MAD |
 | 30% | 12.00 | 0.00 | 63.63 MAD | 763.56 MAD |
 
 15% is the first step expected to clear all 12 units. 30% clears the same stock
@@ -244,24 +235,28 @@ but collects 163.68 MAD less. 10% leaves about 0.31 units on average but models
 That does not prove that keeping leftovers is the right business choice. This
 revenue comparison does not price disposal costs or the environmental cost of
 waste. A clearance objective can reasonably select 15%; a revenue-first objective
-would select 10% **under these assumptions**. Neither is a measured result.
+selects 10% **under these assumptions**. Neither is a measured result.
 
-The dashboard's 39,770 MAD values **all surplus stock** at recommended prices,
-assuming it can all be sold. It is a stock opportunity, not the sum of the
-demand-constrained whole-lot revenues in this comparison. Its caption states
-that assumption; the product page makes the distinction explicit.
+The dashboard now shows **11,015.59 MAD projected additional revenue**:
+94,567.63 MAD at recommended prices minus 83,552.04 MAD with no discount.
+Both scenarios cap sales at forecast demand and stock and include the lower
+price on units that would sell anyway. These are sums of independent scenarios;
+shared store/SKU demand is not reconciled across lots.
 
 ### The resulting spread
 
 | Discount | Lots |
-|---|---|
-| 0 % (forecast clears it unaided) | **80** |
-| 5–45 % | 126 |
-| 50 % (capped) | 120 |
+|---|---:|
+| 0% — Keep price | 85 |
+| 5% | 21 |
+| 10% | 16 |
+| 15% | 18 |
+| 20% | 18 |
+| 25% | 12 |
+| 30% | 156 |
 
-So **80 of the 326 discount-class lots need no price cut at all** — the forecast
-says they will sell through. The 120 at the cap are lots expiring today whose
-forecast demand cannot absorb the stock at any legal discount.
+The 50% cap remains available for previews; none of the current revenue-optimal
+recommendations uses it. The official priority class still has 326 records.
 
 ---
 
@@ -278,73 +273,35 @@ forecast demand cannot absorb the stock at any legal discount.
 
 ## 6. How every money figure is computed
 
-All monetary fields come from `price_mad` and `cost_mad` on the lot itself.
+### Projected additional revenue — 11,015.59 MAD
 
-### Value at stake — 122 326 MAD
-
-Per actionable lot:
-
-```
-value_at_stake = (class == "discount" ? surplus : quantity) × cost_mad
+```text
+baseline revenue = sum(min(stock, base forecast) x original unit price)
+recommended revenue = sum(min(stock, response-adjusted forecast) x rounded recommended price)
+additional revenue = recommended revenue - baseline revenue
 ```
 
-Discount lots count only their **surplus** — the part that will not sell at full
-price. Withdraw and check lots count their **whole quantity**, because the entire
-lot is at risk. `monitor` lots contribute nothing. Summed over the 600 actionable
-lots: **122 326 MAD**, and it decomposes exactly:
+Across the 326 independent priority snapshots: baseline **83,552.04 MAD**;
+recommended **94,567.63 MAD**; additional **11,015.59 MAD**. Purchase cost is
+already committed in both scenarios. This is projected sales revenue, not profit.
+Disposal, extra handling, cannibalisation and tax are not modelled. A real pilot
+must establish actual sales; these totals reuse store/SKU forecasts per lot.
 
-| Component | MAD | Lots |
-|---|---|---|
-| Recoverable by discounting | 48 880 | 326 |
-| Already expired | 50 309 | 192 |
-| Awaiting a manual check | 23 136 | 82 |
-| **Total** | **122 326** | **600** |
+### Legacy stock valuations — not revenue gains
 
-### Loss avoided — 48 880 MAD
+The payload retains 1,084 modelled surplus units at 48,880 MAD purchase cost.
+`recoveredMad` is now 51,559 MAD, the value of **all** surplus at the new prices
+assuming it all sells. It is not demand-capped revenue and is not used for the
+headline gain. `belowCostUnits` is a stock valuation count, not actual units sold.
+Expired stock cost remains 50,309 MAD. Do not add these quantities to the
+incremental scenario revenue.
 
-```
-loss_avoided = Σ over discount lots of (surplus × cost_mad)
-```
+### Whole-unit presentation
 
-This is the **purchase cost that would have been written off** had the surplus
-expired unsold. It is the counterfactual against doing nothing: those 1 084
-units are on a path to the bin, and acting on them keeps that cost off the P&L.
-
-It is *not* profit, and it is not claimed as profit anywhere.
-
-### Revenue recovered — 39 770 MAD
-
-```
-revenue_recovered = Σ over discount lots of (surplus × price_mad × (1 − discount))
-```
-
-What the till actually takes once the discount is applied. Lower than the loss
-avoided because discounting cuts the price.
-
-### Units sold below cost — 919 of 1 084
-
-Where `price_mad × (1 − discount) < cost_mad`. We **report** this rather than
-preventing it, and that is the central economic decision:
-
-> On a lot already in stock the purchase cost is **sunk**. The only alternative
-> to a discounted sale is a total write-off. Selling a unit at 36.36 when it
-> cost 55.10 recovers 36.36 instead of 0.
-
-An earlier version capped the discount at break-even to avoid selling below
-cost. It returned 1 092 MAD, and at a flat 50 % clearance it went to −18 629 MAD.
-That was the wrong objective function, and switching from margin to recovered
-revenue is the fix.
-
-### Already lost — 50 309 MAD
-
-```
-already_lost = Σ over withdraw lots of (quantity × cost_mad)
-```
-
-Lots that expired **before** triage ran. No discount recovers this. It is shown
-because it sizes the real prize: the upstream lever is ordering less, not pricing
-better. `purchase_orders` (3 011 rows) is the table to join for that, and it is
-the first thing we would build next.
+Scenario pricing and selection use full floating-point demand. Only the UI rounds
+sold units down; displayed leftovers equal stock minus displayed sold. Revenue
+uses the unrounded expected sales. This is a conservative planning presentation,
+not an instruction to split products or proof of sales.
 
 ---
 

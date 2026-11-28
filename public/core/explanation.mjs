@@ -1,5 +1,4 @@
-// Evidence and counterfactuals for the existing clearance policy. These do not
-// change C1 labels, recommended discounts, or the dashboard's scenario totals.
+// Revenue-first recommendations, clearance comparisons and historical evidence.
 import { EXPIRY_DAY_FRACTION } from './demand.mjs';
 import { REFERENCE_DISCOUNT, MAX_MARKDOWN } from './markdown.mjs';
 export { REFERENCE_DISCOUNT };
@@ -71,22 +70,42 @@ export function explainDiscount(a, evidence) {
     ? scenarios.reduce((best, s) => s.revenue > best.revenue + 1e-7 ? s : best, scenarios[0]) : null;
   const stronger = scenarios.find(s => s.percent >= Math.max(30, a.markdown_pct + 15));
   let summary;
-  if (a.forecast_base_units === 0) summary = 'No sales are forecast before expiry. The 50% fallback cannot create modelled demand; a staff review is needed.';
-  else if (recommended.percent === 0) summary = `Forecast sales already cover the ${n(a.quantity)} units. A discount would reduce the unit price without clearing additional stock.`;
-  else if (recommended.clears) {
-    summary = `${n(recommended.percent)}% is the smallest 5% step expected to clear ${n(a.quantity)} units before expiry.`;
-    if (stronger?.clears && stronger.revenue !== null) summary += ` At ${n(stronger.percent)}%, the same stock sells for ${mad(recommended.revenue - stronger.revenue)} MAD less.`;
-  } else summary = `${n(recommended.percent)}% reaches the discount cap, but ${n(recommended.leftover)} units are still forecast to remain. This is a clearance attempt, not a guarantee of selling out.`;
-  let tradeoff;
-  if (bestRevenue && bestRevenue.revenue > recommended.revenue + 0.01) {
-    tradeoff = `${n(bestRevenue.percent)}% models ${mad(bestRevenue.revenue - recommended.revenue)} MAD more revenue, with ${n(bestRevenue.leftover)} units left. The current policy prioritises clearance; a revenue-first choice would be different.`;
-  } else if (bestRevenue) tradeoff = `The recommended rate also gives the highest estimated revenue among the tested 5% steps. More aggressive discounting does not improve it.`;
-  else tradeoff = 'A revenue comparison needs a positive sales forecast and a supplied unit price.';
-  const revenueTradeoff = bestRevenue && bestRevenue.percent < recommended.percent && bestRevenue.revenue > recommended.revenue + 0.01
-    ? { from: bestRevenue.percent, to: recommended.percent,
-        addedUnits: recommended.sold - bestRevenue.sold,
-        extraSalesRevenue: (recommended.sold - bestRevenue.sold) * recommended.unitPrice,
-        priceReductionCost: bestRevenue.sold * (bestRevenue.unitPrice - recommended.unitPrice),
-        netRevenueChange: recommended.revenue - bestRevenue.revenue } : null;
+  if (a.forecast_base_units === 0) summary = 'No sales are forecast before expiry. A discount cannot create modelled demand; a staff review is needed.';
+  else if (!bestRevenue) summary = 'Add a valid unit price to compare projected revenue. Review this recommendation manually.';
+  else if (recommended.percent === 0 && recommended.clears) summary = `The forecast already covers the stock. Keeping the current price gives the highest projected revenue.`;
+  else summary = `${n(recommended.percent)}% gives the highest projected sales revenue among 0–50% discounts in 5% steps.`;
+  const clearanceAlternative = minimumClearance && minimumClearance.percent > recommended.percent ? minimumClearance : null;
+  const comparison = clearanceAlternative || stronger;
+  const tradeoff = clearanceAlternative && recommended.revenue !== null
+    ? `Clearing the whole lot at ${n(clearanceAlternative.percent)}% would bring ${mad(recommended.revenue - clearanceAlternative.revenue)} MAD less. The recommendation favours revenue and may leave stock.`
+    : bestRevenue ? 'Deeper discounts do not improve projected revenue. Any remaining stock still needs a staff decision.'
+    : 'A revenue comparison needs a positive sales forecast and a supplied unit price.';
+  const revenueTradeoff = comparison && bestRevenue && comparison.percent > recommended.percent
+      && comparison.revenue < recommended.revenue - 0.01
+    ? { from: recommended.percent, to: comparison.percent,
+        addedUnits: comparison.sold - recommended.sold,
+        extraSalesRevenue: (comparison.sold - recommended.sold) * comparison.unitPrice,
+        priceReductionCost: recommended.sold * (recommended.unitPrice - comparison.unitPrice),
+        netRevenueChange: comparison.revenue - recommended.revenue } : null;
   return { available: true, scenarios, recommended, minimumClearance, bestRevenue, stronger, summary, tradeoff, revenueTradeoff };
+}
+
+/** Sum independent lot scenarios; shared store/SKU demand is not reconciled. */
+export function pricingSummary(actions, evidence) {
+  const totals = { baselineRevenue: 0, recommendedRevenue: 0, incrementalRevenue: 0,
+    baselineSold: 0, recommendedSold: 0, extraUnits: 0, leftoverUnits: 0, comparedLots: 0 };
+  for (const a of actions) {
+    const e = explainDiscount(a, evidence);
+    if (!e.available || e.recommended.revenue === null) continue;
+    const baseline = e.scenarios.find(s => s.percent === 0), recommended = e.recommended;
+    totals.comparedLots++;
+    totals.baselineRevenue += baseline.revenue;
+    totals.recommendedRevenue += recommended.revenue;
+    totals.baselineSold += baseline.sold;
+    totals.recommendedSold += recommended.sold;
+    totals.leftoverUnits += recommended.leftover;
+  }
+  totals.incrementalRevenue = totals.recommendedRevenue - totals.baselineRevenue;
+  totals.extraUnits = totals.recommendedSold - totals.baselineSold;
+  return totals;
 }

@@ -3,7 +3,7 @@ import { parseCsv, toCsv } from '/core/csv.mjs';
 import { triage } from '/core/triage.mjs';
 import { fitDemand, expectedSelloff } from '/core/demand.mjs';
 import { promoLift, markdownPct } from '/core/markdown.mjs';
-import { buildDecisionEvidence } from '/core/explanation.mjs';
+import { buildDecisionEvidence, pricingSummary } from '/core/explanation.mjs';
 
 const num = (v, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d; };
 
@@ -94,7 +94,7 @@ export function run(tables, fallbackLift = 1.53) {
       forecast = demand ? expectedSelloff(demand.predict, lot, daysLeft) : null;
       const selloff = forecast ?? naive;
       excess = Math.max(0, qty - selloff);
-      md = markdownPct(excess, selloff, lift);
+      md = markdownPct(excess, selloff, lift, price);
       savedUnits += excess; recovered += excess * price * (1 - md); avoidedWaste += excess * cost;
       if (price * (1 - md) < cost) belowCost += excess;
     }
@@ -120,6 +120,7 @@ export function run(tables, fallbackLift = 1.53) {
   }
   actions.sort((a, b) => b.value_at_stake_mad - a.value_at_stake_mad);
 
+  const decisionEvidence = buildDecisionEvidence(inventory, actions, { lift, source: inventory ? 'observed_promo_means' : 'reference_lift', cutDate: demand?.cutDate, predict: demand?.predict });
   return {
     imported: true, layers, generatedAt: new Date().toISOString(),
     challenge: { vertical: 'Import', card: 'Données importées', title: 'Tri des lots' },
@@ -133,6 +134,7 @@ export function run(tables, fallbackLift = 1.53) {
     },
     counts,
     metrics: {
+      pricing: pricingSummary(actions, decisionEvidence),
       macroF1: null, baselineMacroF1: 0.0122,
       actionable: actions.length,
       controlsRemovedPct: +((1 - actions.length / lots.length) * 100).toFixed(1),
@@ -144,7 +146,7 @@ export function run(tables, fallbackLift = 1.53) {
         cutDate: demand.cutDate } : null,
     },
     actions, actionsTotal: actions.length,
-    decisionEvidence: buildDecisionEvidence(inventory, actions, { lift, source: inventory ? 'observed_promo_means' : 'reference_lift', cutDate: demand?.cutDate, predict: demand?.predict }),
+    decisionEvidence,
     predictionsCsv: toCsv(predictions),
   };
 }

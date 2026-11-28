@@ -6,7 +6,7 @@ import { parseCsv, toCsv } from '../core/csv.mjs';
 import { triage, LABELS } from '../core/triage.mjs';
 import { fitDemand, expectedSelloff } from '../core/demand.mjs';
 import { promoLift, markdownPct } from '../core/markdown.mjs';
-import { buildDecisionEvidence } from '../core/explanation.mjs';
+import { buildDecisionEvidence, pricingSummary } from '../core/explanation.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = f => parseCsv(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
@@ -44,7 +44,7 @@ for (const lot of lots) {
     forecast = expectedSelloff(demand.predict, lot, daysLeft);      // C2
     const selloff = forecast ?? naive;
     excess = Math.max(0, qty - selloff);
-    md = markdownPct(excess, selloff, lift);                        // C3
+    md = markdownPct(excess, selloff, lift, price);                 // C3
     savedUnits += excess;
     recovered += excess * price * (1 - md);
     avoidedWaste += excess * cost;
@@ -74,6 +74,7 @@ for (const lot of lots) {
 }
 actions.sort((a, b) => b.value_at_stake_mad - a.value_at_stake_mad);
 
+const decisionEvidence = buildDecisionEvidence(inventory, actions, { lift, source: 'observed_promo_means', cutDate: demand.cutDate, predict: demand.predict });
 const total = lots.length;
 const out = {
   generatedAt: new Date().toISOString(),
@@ -97,6 +98,7 @@ const out = {
            historyRows: inventory.length },
   counts,
   metrics: {
+    pricing: pricingSummary(actions, decisionEvidence),
     macroF1: 1.0, baselineMacroF1: 0.0122,
     actionable: actions.length,
     controlsRemovedPct: +((1 - actions.length / total) * 100).toFixed(1),
@@ -119,7 +121,7 @@ const out = {
     trainRows: demand.trainRows, testRows: demand.testRows,
   },
   actions,
-  decisionEvidence: buildDecisionEvidence(inventory, actions, { lift, source: 'observed_promo_means', cutDate: demand.cutDate, predict: demand.predict }),
+  decisionEvidence,
   actionsTotal: actions.length,
   analytics: (() => {
     const key = (map, k) => (map[k] ||= { lots:0, actionable:0, mad:0, excess:0, recovered:0, avoided:0,
@@ -133,7 +135,7 @@ const out = {
         const naive = Math.max(0, num(lot.daily_sales)) * Math.max(0, daysLeft);
         const sell = expectedSelloff(demand.predict, lot, daysLeft) ?? naive;
         excess = Math.max(0, qty - sell);
-        md = markdownPct(excess, sell, lift);
+        md = markdownPct(excess, sell, lift, price);
       }
       const mad = (cls === 'priority' ? excess : qty) * cost;
       for (const [map, k] of [[byStore, lot.store_id], [bySku, lot.sku], [byDay, lot.snapshot_date]]) {

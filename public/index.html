@@ -62,6 +62,8 @@
           <option value="mad">MAD at stake</option>
           <option value="urgency">Expiry urgency</option>
           <option value="qty">Quantity</option>
+          <option value="surplus">Surplus</option>
+          <option value="price">Sell price</option>
         </select>
         <button class="ctl" id="dl">↓ Export CSV</button>
         </div>
@@ -73,9 +75,12 @@
       </div>
       <div class="list">
         <div class="head">
-          <span></span><span>Action</span><span>Product / lot</span><span class="hide">Expiry</span>
-          <span class="hide right">Stock</span><span class="hide right">Surplus</span>
-          <span class="hide right">Sell price</span><span class="right">Value · MAD</span><span></span>
+          <span></span><span>Action</span><span>Product / lot</span>
+          <button class="sort-heading hide" data-sort="urgency">Expiry <span class="sort-arrow" aria-hidden="true">↕</span></button>
+          <button class="sort-heading hide right" data-sort="qty">Stock <span class="sort-arrow" aria-hidden="true">↕</span></button>
+          <button class="sort-heading hide right" data-sort="surplus">Surplus <span class="sort-arrow" aria-hidden="true">↕</span></button>
+          <button class="sort-heading hide right" data-sort="price">Sell price <span class="sort-arrow" aria-hidden="true">↕</span></button>
+          <button class="sort-heading right" data-sort="mad">Value · MAD <span class="sort-arrow" aria-hidden="true">↓</span></button><span></span>
         </div>
         <div id="rows"></div>
       </div>
@@ -92,7 +97,7 @@
         </div>
         <div class="impact-layout">
           <section class="recovery-panel" aria-labelledby="recovery-heading">
-            <div class="recovery-top"><span class="eyebrow" id="recovery-heading">The opportunity before expiry</span><svg class="icon"><use href="#i-leaf"/></svg></div>
+            <div class="recovery-top"><span class="eyebrow" id="recovery-heading">Projected revenue gain</span><svg class="icon"><use href="#i-leaf"/></svg></div>
             <p class="recovery-amount" id="dh-revenue"></p>
             <p class="recovery-caption" id="dh-revenue-caption"></p>
             <div class="recovery-footer"><span id="dh-units"></span><button class="light-link" data-queue="priority">Review discounts <svg class="icon"><use href="#i-arrow"/></svg></button></div>
