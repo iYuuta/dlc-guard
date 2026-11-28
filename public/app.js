@@ -130,7 +130,7 @@ function render() {
 
 // ---------- views ----------
 function route() {
-  const v = (location.hash.replace('#/', '') || 'worklist');
+  const v = (location.hash.replace('#/', '') || 'dash');
   const view = ['model','done','import','dash'].includes(v) ? v : 'worklist';
   $('#v-worklist').hidden = ['model','import','dash'].includes(view);
   $('#v-dash').hidden = view !== 'dash';
@@ -188,52 +188,84 @@ function renderData() {
 
 function renderDash() {
   const A = res.analytics;
-  if (!A) { $('#dh-kpi').innerHTML = `<div class="tile"><small>Indisponible</small><strong>—</strong>
-    <em>Aggregates are not computed for imported data.</em></div>`;
-    for (const i of ['#dh-store','#dh-sku','#dh-day','#dh-class','#dh-table','#dh-day-legend']) $(i).innerHTML='';
-    return; }
-  const totalMad = A.byStore.reduce((s, r) => s + r.mad, 0);
+  if (!A) {
+    $('#dh-kpi').innerHTML = `<div class="tile"><small>Unavailable</small><strong>—</strong>
+      <em>Aggregates are not computed for imported data.</em></div>`;
+    for (const i of ['#dh-split','#dh-split-legend','#dh-store','#dh-sku','#dh-day','#dh-day-legend','#dh-table'])
+      $(i).innerHTML = '';
+    $('#dh-split-lede').textContent = '';
+    return;
+  }
+  const total = res.scope.lots, atStake = A.byStore.reduce((s, r) => s + r.mad, 0);
+  const months = { '11': 'November', '10': 'October', '12': 'December' };
+  const d = x => `${+x.slice(8)} ${months[x.slice(5, 7)] || x.slice(5, 7)}`;
+  $('#dh-scope').textContent =
+    `${res.scope.stores} stores · ${res.scope.skus} fresh products · ${fmt(total)} lots · ${d(res.scope.from)} to ${d(res.scope.to)}`;
+
   $('#dh-kpi').innerHTML = [
-    tile('Total value at stake', fmt(totalMad) + ' MAD', fmt(M.actionable) + ' lots to handle'),
-    tile('Loss avoided', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' units saved'),
-    tile('Revenue recovered', fmt(M.recoveredMad) + ' MAD', 'after markdown'),
-    tile('Already lost', fmt(M.sunkMad) + ' MAD', 'expired · lever is ordering'),
+    `<div class="tile kpi-hero"><small>Checks eliminated</small><strong>${M.controlsRemovedPct} %</strong>
+      <em>${fmt(M.actionable)} lots need action, ${fmt(total - M.actionable)} do not</em></div>`,
+    tile('Value at stake', fmt(atStake) + ' MAD', 'across the lots needing action'),
+    tile('Recoverable', fmt(M.avoidedWasteMad) + ' MAD', `${fmt(M.savedUnits)} units, if marked down today`),
+    tile('Already lost', fmt(M.sunkMad) + ' MAD', 'expired before triage — sunk'),
   ].join('');
 
-  const hbars = (rows, labelOf, valueOf, color = 'var(--cat-1)') => {
+  // one split, three parts — they sum to the value at stake
+  const byCls = Object.fromEntries(A.byClass.map(c => [c.cls, c]));
+  const parts = ['priority', 'withdraw', 'review'].map(k => ({ k, ...byCls[k] }));
+  const sum = parts.reduce((s, p) => s + p.mad, 0) || 1;
+  const WORD = { priority: 'recoverable by marking down', withdraw: 'already expired',
+                 review: 'waiting on a manual check' };
+  $('#dh-split-lede').innerHTML =
+    `Of the <strong>${fmt(sum)} MAD</strong> at stake, ` +
+    parts.map(p => `<strong>${fmt(p.mad)}</strong> is ${WORD[p.k]}`).join(', ') + '.';
+  $('#dh-split').innerHTML = parts.map(p => {
+    const pct = (p.mad / sum) * 100;
+    return `<div style="flex:${p.mad};background:${CLS[p.k].color}"
+      title="${CLS[p.k].label} — ${fmt(p.mad)} MAD across ${fmt(p.lots)} lots">
+      ${pct > 9 ? `<span class="lbl">${pct.toFixed(0)} %</span>` : ''}</div>`;
+  }).join('');
+  $('#dh-split-legend').innerHTML = parts.map(p =>
+    `<span><i style="background:${CLS[p.k].color}"></i>${CLS[p.k].label} — ${fmt(p.mad)} MAD · ${fmt(p.lots)} lots</span>`).join('');
+
+  const hbars = (rows, labelOf, subOf, valueOf, color) => {
     const mx = Math.max(...rows.map(valueOf)) || 1;
     return `<div class="hbars">` + rows.map(r => `
-      <div class="hbar"><span class="lab">${esc(labelOf(r))}</span>
-        <span class="tr"><i style="width:${(valueOf(r)/mx)*100}%;background:${color}"
+      <div class="hbar"><span class="lab">${esc(labelOf(r))}${subOf ? `<small>${esc(subOf(r))}</small>` : ''}</span>
+        <span class="tr"><i style="width:${(valueOf(r) / mx) * 100}%;background:${color}"
           title="${esc(labelOf(r))} — ${fmt(valueOf(r))} MAD"></i></span>
         <span class="vv">${fmt(valueOf(r))}</span></div>`).join('') + `</div>`;
   };
-  $('#dh-store').innerHTML = hbars(A.byStore, r => r.store, r => r.mad);
-  $('#dh-sku').innerHTML   = hbars(A.bySku.slice(0, 10), r => `${r.name} · ${r.sku}`, r => r.mad, 'var(--cat-3)');
+  $('#dh-store').innerHTML = hbars(A.byStore, r => r.store, r => `${r.actionable} lots`, r => r.mad, 'var(--cat-1)');
+  $('#dh-sku').innerHTML   = hbars(A.bySku.slice(0, 10), r => r.name, r => r.sku, r => r.mad, 'var(--cat-3)');
 
-  // stacked columns by day
-  const keys = ['withdraw','priority','review'];
-  const dayMax = Math.max(...A.byDay.map(d => d.mad)) || 1;
-  $('#dh-day').innerHTML = `<div class="cols-chart">` + A.byDay.map(d => {
-    const h = (d.mad / dayMax) * 100, tot = keys.reduce((s,k)=>s+d[k],0) || 1;
-    return `<div class="col" title="${d.day} — ${fmt(d.mad)} MAD · ${d.actionable} lots">` +
-      keys.map(k => `<i style="height:${h * (d[k]/tot)}%;background:${CLS[k].color}"></i>`).join('') + `</div>`;
-  }).join('') + `</div><div class="cols-x">${A.byDay.map(d => `<span>${d.day.slice(8)}</span>`).join('')}</div>`;
+  // stacked columns with a real value axis
+  const keys = ['withdraw', 'priority', 'review'];
+  const raw = Math.max(...A.byDay.map(x => x.mad)) || 1;
+  const step = Math.pow(10, Math.floor(Math.log10(raw / 4)));
+  const top = Math.ceil(raw / step) * step;
+  const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => top * f);
+  $('#dh-day').innerHTML = `
+    <div class="cols-wrap">
+      <div class="cols-axis">${ticks.map(t => `<span>${fmt(t)}</span>`).join('')}</div>
+      <div class="cols-plot">
+        ${ticks.map((t, i) => `<div class="gl" style="top:${(i / (ticks.length - 1)) * 100}%"></div>`).join('')}
+        <div class="cols-chart">${A.byDay.map(x => {
+          const h = (x.mad / top) * 100, tot = keys.reduce((s, k) => s + x[k], 0) || 1;
+          return `<div class="col" title="${d(x.day)} — ${fmt(x.mad)} MAD across ${x.actionable} lots">` +
+            keys.map(k => `<i style="height:${h * (x[k] / tot)}%;background:${CLS[k].color}"></i>`).join('') + `</div>`;
+        }).join('')}</div>
+      </div>
+    </div>
+    <div class="cols-x">${A.byDay.map(x => `<span>${+x.day.slice(8)}</span>`).join('')}</div>`;
   $('#dh-day-legend').innerHTML = keys.map(k =>
     `<span><i style="background:${CLS[k].color}"></i>${CLS[k].label}</span>`).join('') +
-    `<span style="color:var(--ink-3)">height = MAD at stake · axis = day of November</span>`;
-
-  const cm = Math.max(...A.byClass.map(c => c.mad)) || 1;
-  $('#dh-class').innerHTML = `<div class="hbars">` + A.byClass.filter(c => c.cls !== 'monitor')
-    .sort((a,b) => b.mad - a.mad).map(c => `
-      <div class="hbar"><span class="lab"><span class="badge b-${c.cls}"><i>${CLS[c.cls].icon}</i>${CLS[c.cls].label}</span></span>
-        <span class="tr"><i style="width:${(c.mad/cm)*100}%;background:${CLS[c.cls].color}"
-          title="${CLS[c.cls].label} — ${fmt(c.mad)} MAD sur ${fmt(c.lots)} lots"></i></span>
-        <span class="vv">${fmt(c.mad)}</span></div>`).join('') + `</div>`;
+    `<span style="color:var(--ink-3)">MAD at stake · day of ${months[res.scope.to.slice(5, 7)] || ''}</span>`;
 
   $('#dh-table').innerHTML = A.byStore.map(r => `<tr><td>${esc(r.store)}</td>
-    <td class="n">${fmt(r.actionable)}</td><td class="n">${fmt(r.excess)} u</td>
-    <td class="n">${fmt(r.avoided)}</td><td class="n">${fmt(r.mad)}</td></tr>`).join('');
+    <td class="n">${fmt(r.lots)}</td><td class="n">${fmt(r.actionable)}</td>
+    <td class="n">${fmt(r.excess)}</td><td class="n">${fmt(r.avoided)}</td>
+    <td class="n">${fmt(r.mad)}</td></tr>`).join('');
 }
 
 function renderTraining() {

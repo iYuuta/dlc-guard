@@ -88,11 +88,15 @@ it if the jury asks about technical depth.
 
 ## 5. Demo path through the site — four clicks
 
-1. **Morning queue** — "This is what the manager opens. 600 lots, sorted by
-   dirhams at stake." Click a row → the detail shows the C1 rule trace, the C2
-   naive-vs-forecast comparison, the value. Tick one off; the progress bar moves.
-2. **Dashboard** — "Where the money is." Value by store, by product, by day,
-   by action. S5 and Œufs/SKU030 are the concentrations.
+1. **Dashboard** (the landing page) — "81.8 % of the morning check is wasted
+   effort." Then the one line that frames everything: *of the 152 404 MAD at
+   stake, 78 959 is recoverable by marking down, 50 309 is already expired, and
+   23 136 is waiting on a manual check.* Point at the split bar — those three
+   sum exactly to the total. Then where it concentrates: store S5, product
+   Œufs/SKU030, and the per-day workload.
+2. **Morning queue** — "This is what the manager actually opens. 600 lots,
+   sorted by dirhams at stake." Click a row → the detail shows the C1 rule trace,
+   the C2 naive-vs-forecast comparison, the value. Tick one off; progress moves.
 3. **Model** — "The score, and the training behind it." Per-class F1 all at 1,
    then the learning curve, the 11 learned coefficients, the residual histogram.
    Point at the temporal split: *we train on the past and measure on the future;

@@ -30,10 +30,11 @@
 
 <div class="shell">
   <nav class="side">
+    <div class="grp">Overview</div>
+    <a href="#/dash" data-v="dash" class="on">▦ Dashboard</a>
     <div class="grp">Operations</div>
-    <a href="#/worklist" data-v="worklist" class="on">📋 Morning queue <span class="cnt" id="n-work"></span></a>
+    <a href="#/worklist" data-v="worklist">📋 Morning queue <span class="cnt" id="n-work"></span></a>
     <a href="#/done" data-v="done">✓ Done <span class="cnt" id="n-done"></span></a>
-    <a href="#/dash" data-v="dash">▦ Dashboard</a>
     <a href="#/import" data-v="import">⭱ Import <span class="cnt" id="n-imp"></span></a>
     <div class="grp">System</div>
     <a href="#/model" data-v="model">◍ Model</a>
@@ -64,23 +65,40 @@
 
     <!-- dashboard -->
     <div id="v-dash" class="pane" hidden>
-      <h2>Value at stake</h2>
-      <p class="sub">Where the dirhams concentrate — by store, by product, over time.</p>
+      <div class="pane-head">
+        <div>
+          <h2>Fresh lot triage</h2>
+          <p class="sub" id="dh-scope"></p>
+        </div>
+        <a class="btn primary" href="#/worklist">Open the queue →</a>
+      </div>
+
       <div class="tiles" id="dh-kpi"></div>
+
+      <div class="card">
+        <h4 class="sec">Where the value sits</h4>
+        <p class="sub" id="dh-split-lede"></p>
+        <div class="bar" id="dh-split"></div>
+        <div class="legend" id="dh-split-legend"></div>
+      </div>
+
       <div class="dash-grid">
         <div class="card"><h4 class="sec">By store</h4><div id="dh-store"></div></div>
         <div class="card"><h4 class="sec">By product</h4><div id="dh-sku"></div></div>
       </div>
-      <div class="card"><h4 class="sec">By day</h4>
+
+      <div class="card">
+        <h4 class="sec">Value at stake per day</h4>
+        <p class="sub">Each column is one morning's workload, stacked by action.</p>
         <div id="dh-day"></div>
         <div class="legend" id="dh-day-legend" style="margin-top:10px"></div>
       </div>
-      <div class="dash-grid">
-        <div class="card"><h4 class="sec">By action</h4><div id="dh-class"></div></div>
-        <div class="card"><h4 class="sec">Store detail</h4>
-          <table class="t"><thead><tr><th>Store</th><th class="n">To handle</th><th class="n">Surplus</th>
-          <th class="n">Loss avoided</th><th class="n">MAD at stake</th></tr></thead>
-          <tbody id="dh-table"></tbody></table></div>
+
+      <div class="card">
+        <h4 class="sec">Store detail</h4>
+        <table class="t"><thead><tr><th>Store</th><th class="n">Lots</th><th class="n">To handle</th>
+        <th class="n">Surplus units</th><th class="n">Loss avoided</th><th class="n">MAD at stake</th></tr></thead>
+        <tbody id="dh-table"></tbody></table>
       </div>
     </div>
 
