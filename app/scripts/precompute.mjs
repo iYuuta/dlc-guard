@@ -9,7 +9,8 @@ import { promoLift, markdownPct } from '../core/markdown.mjs';
 import { buildDecisionEvidence } from '../core/explanation.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const read = f => parseCsv(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+const REPO = path.resolve(ROOT, '..');   // data/ is shared with model/ at the repo root
+const read = f => parseCsv(fs.readFileSync(path.join(REPO, 'data', f), 'utf8'));
 const num = (v, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d; };
 
 const lots = read('fresh_lots.csv');

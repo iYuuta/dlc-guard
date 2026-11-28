@@ -8,7 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const ctx = vm.createContext({ console, Math, Date, JSON, Object, Array, String, Number, Set, Map, isNaN, parseFloat, parseInt });
 ctx.globalThis = ctx;
 for (const f of ['retail-data.js', 'verticals.js', 'benchmark.js'])
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'), ctx, { filename: f });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, '..', 'reference', f), 'utf8'), ctx, { filename: f });
 
 const d = ctx.HNSBenchmark.dataset('fresh', ctx.HNSRetailData.generate());
 const text = fs.readFileSync(path.join(ROOT, 'public/data/predictions.csv'), 'utf8');

@@ -5,6 +5,10 @@
 > [PIPELINE.md](PIPELINE.md) (the Python training and decision pipeline). The forecast gain
 > below was measured against a weak baseline; see the corrected table in
 > [SOLUTION.md §12](SOLUTION.md#12-what-we-can-honestly-claim).
+>
+> **Paths:** since the restructure the JS app lives in `app/` and the Python pipeline in
+> `model/`. Paths below (`core/`, `scripts/`, `public/`, `tests/`) are relative to `app/`,
+> and `npm` commands run from `app/`.
 
 Everything needed to understand, run, verify, extend or defend this project,
 assuming zero prior context.
@@ -273,7 +277,7 @@ npm run build
 vercel deploy --prod --yes
 ```
 
-`vercel.json` sets `outputDirectory: public` and `cleanUrls`.
+`vercel.json` (repository root) sets `outputDirectory: app/public` and `cleanUrls`.
 
 **Gotcha already hit and fixed:** the project deployed with
 `ssoProtection: all_except_custom_domains`, which puts a Vercel login wall in

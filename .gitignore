@@ -3,3 +3,9 @@ node_modules/
 .DS_Store
 *.log
 *.md
+# Python model pipeline
+.venv/
+__pycache__/
+.pytest_cache/
+model/out/
+model/out_*/

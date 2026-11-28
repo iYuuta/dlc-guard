@@ -1,0 +1,272 @@
+{
+ "period": {
+  "from": "2026-11-15",
+  "to": "2026-11-21",
+  "nights": 7
+ },
+ "decisions": {
+  "lots_planned": 1592,
+  "discounts": 74,
+  "withdrawals": 180,
+  "checks": 47,
+  "transfers_suggested": 0
+ },
+ "money_expected": {
+  "waste_units_no_action": 449.7291,
+  "waste_units_with_plan": 160.3091,
+  "waste_cost_no_action_mad": 19424.6277,
+  "waste_cost_with_plan_mad": 6681.4785,
+  "gain_vs_no_discount_mad": 6282.138,
+  "already_expired_cost_mad": 55392.67,
+  "note": "Model expectations on each night's lots (independent snapshots), not measured sales."
+ },
+ "model": {
+  "champion_now": 1,
+  "events": [
+   {
+    "at": "2026-11-28T17:14:25+00:00",
+    "business_date": "2026-11-15",
+    "event": "reject",
+    "version": 2,
+    "previous": 1,
+    "reason": "demand MAE 1.903 worse than champion 1.898; compared on 7 days unseen by both (2026-11-09 to 2026-11-15)"
+   },
+   {
+    "at": "2026-11-28T17:14:26+00:00",
+    "business_date": "2026-11-16",
+    "event": "promote",
+    "version": 3,
+    "previous": 1,
+    "reason": "forced deploy without the gate (fault injection)"
+   },
+   {
+    "at": "2026-11-28T17:14:28+00:00",
+    "business_date": "2026-11-19",
+    "event": "rollback",
+    "version": 1,
+    "previous": 3,
+    "reason": "live error 1.50, 1.56, 1.54x what the model expects (limit 1.25x) for 3 nights"
+   }
+  ],
+  "live_mae_demand": {
+   "mean": 3.0653,
+   "max": 4.7807
+  },
+  "live_error_ratio": {
+   "mean": 1.2346,
+   "max": 1.5598
+  },
+  "drift_alerts": [],
+  "output_flags": []
+ },
+ "data_quality": {
+  "quarantined_batches": [],
+  "missing_or_degraded": []
+ },
+ "restock_advice": [
+  {
+   "store_id": "S4",
+   "sku": "SKU028",
+   "product_name": "Beurre",
+   "suggested_change_pct": -25,
+   "waste_share": 0.2222,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "8 of 36 units received in the last 28 days were thrown away (22%). Order about 25% less."
+  },
+  {
+   "store_id": "S5",
+   "sku": "SKU028",
+   "product_name": "Beurre",
+   "suggested_change_pct": -25,
+   "waste_share": 0.2222,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "8 of 36 units received in the last 28 days were thrown away (22%). Order about 25% less."
+  },
+  {
+   "store_id": "S2",
+   "sku": "SKU029",
+   "product_name": "Jus frais",
+   "suggested_change_pct": -25,
+   "waste_share": 0.2083,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "10 of 48 units received in the last 28 days were thrown away (21%). Order about 25% less."
+  },
+  {
+   "store_id": "S2",
+   "sku": "SKU028",
+   "product_name": "Beurre",
+   "suggested_change_pct": -20,
+   "waste_share": 0.1667,
+   "expected_leftover_units_current_lots": 0.3767,
+   "reason": "6 of 36 units received in the last 28 days were thrown away (17%). Order about 20% less."
+  },
+  {
+   "store_id": "S3",
+   "sku": "SKU029",
+   "product_name": "Jus frais",
+   "suggested_change_pct": -20,
+   "waste_share": 0.1528,
+   "expected_leftover_units_current_lots": 0.8859,
+   "reason": "11 of 72 units received in the last 28 days were thrown away (15%). Order about 20% less."
+  },
+  {
+   "store_id": "S1",
+   "sku": "SKU029",
+   "product_name": "Jus frais",
+   "suggested_change_pct": -15,
+   "waste_share": 0.125,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "9 of 72 units received in the last 28 days were thrown away (12%). Order about 15% less."
+  },
+  {
+   "store_id": "S3",
+   "sku": "SKU030",
+   "product_name": "Œufs",
+   "suggested_change_pct": -15,
+   "waste_share": 0.1146,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "11 of 96 units received in the last 28 days were thrown away (11%). Order about 15% less."
+  },
+  {
+   "store_id": "S4",
+   "sku": "SKU021",
+   "product_name": "Yaourt",
+   "suggested_change_pct": -15,
+   "waste_share": 0.1042,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "5 of 48 units received in the last 28 days were thrown away (10%). Order about 15% less."
+  },
+  {
+   "store_id": "S1",
+   "sku": "SKU022",
+   "product_name": "Lait frais",
+   "suggested_change_pct": -15,
+   "waste_share": 0.1012,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "17 of 168 units received in the last 28 days were thrown away (10%). Order about 15% less."
+  },
+  {
+   "store_id": "S5",
+   "sku": "SKU022",
+   "product_name": "Lait frais",
+   "suggested_change_pct": -15,
+   "waste_share": 0.1012,
+   "expected_leftover_units_current_lots": 0.0,
+   "reason": "17 of 168 units received in the last 28 days were thrown away (10%). Order about 15% less."
+  }
+ ],
+ "simulation_money_saved": [
+  {
+   "policy": "planner_final_day_clearance (e_true 1.5)",
+   "profit": 167264.2,
+   "revenue": 554057.4367,
+   "waste_units": 233.3333,
+   "waste_cost_mad": 10306.2933,
+   "below_cost_units": 203.0,
+   "discounted_units": 1128.0,
+   "saved_vs_no_discount_mad": 6329.1433,
+   "saved_vs_no_discount_min": 4821.05,
+   "saved_vs_v0_mad": 4032.4667
+  },
+  {
+   "policy": "v0_rule (e_true 1.5)",
+   "profit": 163231.7333,
+   "revenue": 548875.6167,
+   "waste_units": 292.0,
+   "waste_cost_mad": 13435.0533,
+   "below_cost_units": 509.3333,
+   "discounted_units": 665.3333,
+   "saved_vs_no_discount_mad": 2296.6767,
+   "saved_vs_no_discount_min": 979.91,
+   "saved_vs_v0_mad": 0.0
+  },
+  {
+   "policy": "planner_no_floor (e_true 2.0)",
+   "profit": 174113.67,
+   "revenue": 563042.94,
+   "waste_units": 101.3333,
+   "waste_cost_mad": 4427.6967,
+   "below_cost_units": 382.0,
+   "discounted_units": 1312.3333,
+   "saved_vs_no_discount_mad": 13178.6133,
+   "saved_vs_no_discount_min": 10508.82,
+   "saved_vs_v0_mad": 6773.2967
+  },
+  {
+   "policy": "planner_final_day_clearance (e_true 2.0)",
+   "profit": 173912.9667,
+   "revenue": 562581.6633,
+   "waste_units": 120.0,
+   "waste_cost_mad": 5185.71,
+   "below_cost_units": 199.6667,
+   "discounted_units": 1283.6667,
+   "saved_vs_no_discount_mad": 12977.91,
+   "saved_vs_no_discount_min": 10597.57,
+   "saved_vs_v0_mad": 6572.5933
+  },
+  {
+   "policy": "planner_strict_floor (e_true 2.0)",
+   "profit": 172827.0367,
+   "revenue": 561850.5667,
+   "waste_units": 189.3333,
+   "waste_cost_mad": 7973.83,
+   "below_cost_units": 0.0,
+   "discounted_units": 1221.6667,
+   "saved_vs_no_discount_mad": 11891.98,
+   "saved_vs_no_discount_min": 9399.13,
+   "saved_vs_v0_mad": 5486.6633
+  },
+  {
+   "policy": "v0_rule (e_true 2.0)",
+   "profit": 167340.3733,
+   "revenue": 553261.6967,
+   "waste_units": 202.0,
+   "waste_cost_mad": 9353.0767,
+   "below_cost_units": 567.0,
+   "discounted_units": 740.3333,
+   "saved_vs_no_discount_mad": 6405.3167,
+   "saved_vs_no_discount_min": 4493.57,
+   "saved_vs_v0_mad": 0.0
+  },
+  {
+   "policy": "no_discount",
+   "profit": 160935.0567,
+   "revenue": 544046.4667,
+   "waste_units": 589.6667,
+   "waste_cost_mad": 26116.2433,
+   "below_cost_units": 0.0,
+   "discounted_units": 0.0,
+   "saved_vs_no_discount_mad": 0.0,
+   "saved_vs_no_discount_min": 0.0,
+   "saved_vs_v0_mad": null
+  },
+  {
+   "policy": "planner_final_day_clearance (e_true 2.5)",
+   "profit": 178285.1833,
+   "revenue": 568427.59,
+   "waste_units": 57.6667,
+   "waste_cost_mad": 2484.3367,
+   "below_cost_units": 165.0,
+   "discounted_units": 1377.3333,
+   "saved_vs_no_discount_mad": 17350.1267,
+   "saved_vs_no_discount_min": 14768.27,
+   "saved_vs_v0_mad": 7605.6267
+  },
+  {
+   "policy": "v0_rule (e_true 2.5)",
+   "profit": 170679.5567,
+   "revenue": 556869.09,
+   "waste_units": 113.0,
+   "waste_cost_mad": 5041.66,
+   "below_cost_units": 664.0,
+   "discounted_units": 820.0,
+   "saved_vs_no_discount_mad": 9744.5,
+   "saved_vs_no_discount_min": 7650.26,
+   "saved_vs_v0_mad": 0.0
+  }
+ ],
+ "to_adjust": [
+  "A model was rolled back this week: review the deploy that caused it before the next retrain.",
+  "Biggest waste: Beurre in S4 (22% of deliveries thrown away): -25% on the next orders."
+ ]
+}

@@ -1,0 +1,28 @@
+# Moroccan calendar for the forecaster. Verify against the official calendar every year.
+
+# Fixed-date national holidays.
+fixed:
+  - {month: 1,  day: 1,  name: "New Year"}
+  - {month: 1,  day: 11, name: "Independence Manifesto Day"}
+  - {month: 1,  day: 14, name: "Yennayer (Amazigh New Year)", confirmed: false}   # sources disagree (12/13/14)
+  - {month: 5,  day: 1,  name: "Labour Day"}
+  - {month: 7,  day: 30, name: "Throne Day"}
+  - {month: 8,  day: 14, name: "Oued Ed-Dahab Day"}
+  - {month: 8,  day: 20, name: "Revolution of the King and the People"}
+  - {month: 8,  day: 21, name: "Youth Day"}
+  - {month: 10, day: 31, name: "Unity Day", confirmed: false}                    # listed by one source only
+  - {month: 11, day: 6,  name: "Green March"}
+  - {month: 11, day: 18, name: "Independence Day"}
+
+# Islamic holidays, computed from the Hijri calendar every year (they move ~11 days earlier each year).
+islamic:
+  - {name: "Islamic New Year", month: 1,  day: 1,  days: 1}
+  - {name: "Mawlid",           month: 3,  day: 12, days: 2}
+  - {name: "Eid al-Fitr",      month: 10, day: 1,  days: 2}
+  - {name: "Eid al-Adha",      month: 12, day: 10, days: 2}
+
+# Official dates announced by the Ministry of Habous after the moon sighting. They replace the
+# computed start date for that Hijri year (the computation can be a day off). Examples:
+#   - {name: "Ramadan",     hijri_year: 1448, date: "2027-02-09"}
+#   - {name: "Eid al-Fitr", hijri_year: 1447, date: "2026-03-21"}
+overrides: []

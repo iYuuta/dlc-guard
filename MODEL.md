@@ -5,6 +5,10 @@
 > [PIPELINE.md](PIPELINE.md) (the Python training and decision pipeline). The forecast gain
 > below was measured against a weak baseline; see the corrected table in
 > [SOLUTION.md §12](SOLUTION.md#12-what-we-can-honestly-claim).
+>
+> **Paths:** since the restructure the JS app lives in `app/` and the Python pipeline in
+> `model/`. Paths below (`core/`, `scripts/`, `public/`, `tests/`) are relative to `app/`,
+> and `npm` commands run from `app/`.
 
 End-to-end: what goes in, what each layer does to it, and exactly how every
 number on the dashboard is derived. Nothing here is rounded for effect — the

@@ -9,7 +9,7 @@
     "build": "node scripts/precompute.mjs && node scripts/verify.mjs",
     "precompute": "node scripts/precompute.mjs",
     "verify": "node scripts/verify.mjs",
-    "reference": "python3 reference/fresh_triage.py data /tmp/hs-ref-out"
+    "reference": "python3 ../reference/fresh_triage.py ../data /tmp/hs-ref-out"
   },
   "engines": { "node": ">=20" }
 }

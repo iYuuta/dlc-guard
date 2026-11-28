@@ -1,0 +1,27 @@
+[project]
+name = "dlcguard"
+version = "0.1.0"
+description = "DLC Guard model pipeline: forecast fresh demand, plan markdowns, keep the model honest"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "lightgbm>=4.5",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+dlcguard = "dlcguard.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dlcguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

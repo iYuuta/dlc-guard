@@ -1,0 +1,26 @@
+DLC Guard weekly report  2026-11-15 -> 2026-11-21  (7 nights)
+
+Decisions: 1592 lot-nights planned, 74 discounts, 180 withdrawals, 47 checks, 0 transfers suggested
+Expected waste: 450 -> 160 units (19,425 -> 6,681 MAD at cost)
+Expected extra money vs no discount: 6,282 MAD
+Already expired before any decision: 55,393 MAD (the ordering lever)
+
+Model: champion v1, live demand MAE mean 3.07, error vs expected mean 1.23x (max 1.56x)
+  2026-11-15  REJECT   v2  demand MAE 1.903 worse than champion 1.898; compared on 7 days unseen by both (2026-11-09 to 2026-11-15)
+  2026-11-16  PROMOTE  v3  forced deploy without the gate (fault injection)
+  2026-11-19  ROLLBACK v1  live error 1.50, 1.56, 1.54x what the model expects (limit 1.25x) for 3 nights
+
+Simulated money saved (same customers, 28 days):
+  planner_final_day_clearance (e_true 1.5)   saves   6,329 MAD vs no discount,   4,032 vs v0; waste 233 u / 10,306 MAD
+  v0_rule (e_true 1.5)                       saves   2,297 MAD vs no discount,       0 vs v0; waste 292 u / 13,435 MAD
+  planner_no_floor (e_true 2.0)              saves  13,179 MAD vs no discount,   6,773 vs v0; waste 101 u / 4,428 MAD
+  planner_final_day_clearance (e_true 2.0)   saves  12,978 MAD vs no discount,   6,573 vs v0; waste 120 u / 5,186 MAD
+  planner_strict_floor (e_true 2.0)          saves  11,892 MAD vs no discount,   5,487 vs v0; waste 189 u / 7,974 MAD
+  v0_rule (e_true 2.0)                       saves   6,405 MAD vs no discount,       0 vs v0; waste 202 u / 9,353 MAD
+  no_discount                                saves       0 MAD vs no discount,       — vs v0; waste 590 u / 26,116 MAD
+  planner_final_day_clearance (e_true 2.5)   saves  17,350 MAD vs no discount,   7,606 vs v0; waste 58 u / 2,484 MAD
+  v0_rule (e_true 2.5)                       saves   9,744 MAD vs no discount,       0 vs v0; waste 113 u / 5,042 MAD
+
+To adjust:
+  - A model was rolled back this week: review the deploy that caused it before the next retrain.
+  - Biggest waste: Beurre in S4 (22% of deliveries thrown away): -25% on the next orders.

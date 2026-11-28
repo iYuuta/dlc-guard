@@ -1,0 +1,631 @@
+{
+ "start": "2026-11-08",
+ "end": "2026-11-21",
+ "faults": [
+  {
+   "kind": "price_x100",
+   "store": "S3",
+   "date": "2026-11-10"
+  },
+  {
+   "kind": "duplicate",
+   "store": "S2",
+   "date": "2026-11-12"
+  },
+  {
+   "kind": "missing",
+   "store": "S4",
+   "date": "2026-11-13"
+  },
+  {
+   "kind": "bad_model",
+   "date": "2026-11-16"
+  }
+ ],
+ "nights": [
+  {
+   "date": "2026-11-08",
+   "validation": {
+    "pass": 2,
+    "warn": 4,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [
+    "trained and promoted v1 (first model)"
+   ],
+   "live_mae_demand": null,
+   "live_error_ratio": null,
+   "sanity": {
+    "share_at_40_plus": 0.0324,
+    "mean_discount_pct": 2.0833,
+    "flags": []
+   },
+   "drift_psi": 0.15,
+   "transfers": 0,
+   "restock_items": 34,
+   "totals": {
+    "lots_on_shelf": 254,
+    "lots_needing_action": 51,
+    "discounts": 13,
+    "withdrawals": 31,
+    "checks": 7,
+    "expected_waste_units_no_action": 124.0364,
+    "expected_waste_units_with_plan": 43.4917,
+    "expected_waste_cost_no_action_mad": 5891.2253,
+    "expected_waste_cost_with_plan_mad": 2016.6854,
+    "expected_profit_no_action_mad": 23509.1639,
+    "expected_profit_with_plan_mad": 25700.1905,
+    "expected_revenue_mad": 86686.3705,
+    "expected_gain_vs_no_discount_mad": 2191.0266,
+    "already_expired_cost_mad": 7250.72
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "validation": {
+    "pass": 2,
+    "warn": 4,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [],
+   "live_mae_demand": 1.5532,
+   "live_error_ratio": 0.9859,
+   "sanity": {
+    "share_at_40_plus": 0.0048,
+    "mean_discount_pct": 1.5385,
+    "flags": []
+   },
+   "drift_psi": 0.1202,
+   "transfers": 0,
+   "restock_items": 33,
+   "totals": {
+    "lots_on_shelf": 246,
+    "lots_needing_action": 51,
+    "discounts": 13,
+    "withdrawals": 33,
+    "checks": 5,
+    "expected_waste_units_no_action": 94.6222,
+    "expected_waste_units_with_plan": 30.6518,
+    "expected_waste_cost_no_action_mad": 4201.0702,
+    "expected_waste_cost_with_plan_mad": 1340.1078,
+    "expected_profit_no_action_mad": 22899.4627,
+    "expected_profit_with_plan_mad": 24377.9444,
+    "expected_revenue_mad": 79875.5344,
+    "expected_gain_vs_no_discount_mad": 1478.4817,
+    "already_expired_cost_mad": 6901.78
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "validation": {
+    "pass": 2,
+    "warn": 3,
+    "fail": 1,
+    "missing": 0
+   },
+   "degraded": [
+    "S3"
+   ],
+   "champion": 1,
+   "events": [
+    "quarantined S3: price_out_of_range, lot_price_out_of_range"
+   ],
+   "live_mae_demand": 1.5495,
+   "live_error_ratio": 0.9595,
+   "sanity": {
+    "share_at_40_plus": 0.0269,
+    "mean_discount_pct": 1.7489,
+    "flags": []
+   },
+   "drift_psi": 0.1158,
+   "transfers": 0,
+   "restock_items": 34,
+   "totals": {
+    "lots_on_shelf": 262,
+    "lots_needing_action": 51,
+    "discounts": 12,
+    "withdrawals": 33,
+    "checks": 6,
+    "expected_waste_units_no_action": 89.9195,
+    "expected_waste_units_with_plan": 35.79,
+    "expected_waste_cost_no_action_mad": 3394.9542,
+    "expected_waste_cost_with_plan_mad": 1458.8312,
+    "expected_profit_no_action_mad": 28567.9311,
+    "expected_profit_with_plan_mad": 29528.8614,
+    "expected_revenue_mad": 93103.0114,
+    "expected_gain_vs_no_discount_mad": 960.9303,
+    "already_expired_cost_mad": 9022.57
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "validation": {
+    "pass": 4,
+    "warn": 2,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [],
+   "live_mae_demand": 1.7183,
+   "live_error_ratio": 0.9918,
+   "sanity": {
+    "share_at_40_plus": 0.0045,
+    "mean_discount_pct": 0.5882,
+    "flags": []
+   },
+   "drift_psi": 0.0981,
+   "transfers": 0,
+   "restock_items": 32,
+   "totals": {
+    "lots_on_shelf": 257,
+    "lots_needing_action": 42,
+    "discounts": 6,
+    "withdrawals": 34,
+    "checks": 2,
+    "expected_waste_units_no_action": 58.9742,
+    "expected_waste_units_with_plan": 23.2931,
+    "expected_waste_cost_no_action_mad": 2557.1724,
+    "expected_waste_cost_with_plan_mad": 926.1633,
+    "expected_profit_no_action_mad": 27330.6416,
+    "expected_profit_with_plan_mad": 28171.9266,
+    "expected_revenue_mad": 88032.3866,
+    "expected_gain_vs_no_discount_mad": 841.2851,
+    "already_expired_cost_mad": 9536.46
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "validation": {
+    "pass": 1,
+    "warn": 4,
+    "fail": 1,
+    "missing": 0
+   },
+   "degraded": [
+    "S2"
+   ],
+   "champion": 1,
+   "events": [
+    "quarantined S2: stale_batch"
+   ],
+   "live_mae_demand": 1.7383,
+   "live_error_ratio": 0.9611,
+   "sanity": {
+    "share_at_40_plus": 0.0267,
+    "mean_discount_pct": 2.1778,
+    "flags": []
+   },
+   "drift_psi": 0.1159,
+   "transfers": 0,
+   "restock_items": 32,
+   "totals": {
+    "lots_on_shelf": 259,
+    "lots_needing_action": 50,
+    "discounts": 16,
+    "withdrawals": 26,
+    "checks": 8,
+    "expected_waste_units_no_action": 111.2528,
+    "expected_waste_units_with_plan": 33.0046,
+    "expected_waste_cost_no_action_mad": 5505.1458,
+    "expected_waste_cost_with_plan_mad": 1607.0559,
+    "expected_profit_no_action_mad": 25211.6562,
+    "expected_profit_with_plan_mad": 27134.839,
+    "expected_revenue_mad": 89905.549,
+    "expected_gain_vs_no_discount_mad": 1923.1828,
+    "already_expired_cost_mad": 5561.23
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "validation": {
+    "pass": 3,
+    "warn": 2,
+    "fail": 0,
+    "missing": 1
+   },
+   "degraded": [
+    "S4"
+   ],
+   "champion": 1,
+   "events": [
+    "S4 batch missing: planned from its last good data"
+   ],
+   "live_mae_demand": 2.1597,
+   "live_error_ratio": 0.9286,
+   "sanity": {
+    "share_at_40_plus": 0.0052,
+    "mean_discount_pct": 0.2094,
+    "flags": []
+   },
+   "drift_psi": 0.1337,
+   "transfers": 0,
+   "restock_items": 33,
+   "totals": {
+    "lots_on_shelf": 230,
+    "lots_needing_action": 40,
+    "discounts": 1,
+    "withdrawals": 34,
+    "checks": 5,
+    "expected_waste_units_no_action": 17.0474,
+    "expected_waste_units_with_plan": 11.0364,
+    "expected_waste_cost_no_action_mad": 603.6425,
+    "expected_waste_cost_with_plan_mad": 402.0213,
+    "expected_profit_no_action_mad": 27144.5783,
+    "expected_profit_with_plan_mad": 27239.2424,
+    "expected_revenue_mad": 79241.7924,
+    "expected_gain_vs_no_discount_mad": 94.6642,
+    "already_expired_cost_mad": 8104.59
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "validation": {
+    "pass": 1,
+    "warn": 5,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [],
+   "live_mae_demand": 1.9325,
+   "live_error_ratio": 0.9374,
+   "sanity": {
+    "share_at_40_plus": 0.0123,
+    "mean_discount_pct": 1.9018,
+    "flags": []
+   },
+   "drift_psi": 0.1251,
+   "transfers": 0,
+   "restock_items": 34,
+   "totals": {
+    "lots_on_shelf": 178,
+    "lots_needing_action": 27,
+    "discounts": 12,
+    "withdrawals": 11,
+    "checks": 4,
+    "expected_waste_units_no_action": 70.909,
+    "expected_waste_units_with_plan": 23.2366,
+    "expected_waste_cost_no_action_mad": 3212.4146,
+    "expected_waste_cost_with_plan_mad": 992.0449,
+    "expected_profit_no_action_mad": 17340.7143,
+    "expected_profit_with_plan_mad": 18495.834,
+    "expected_revenue_mad": 59621.854,
+    "expected_gain_vs_no_discount_mad": 1155.1197,
+    "already_expired_cost_mad": 3687.71
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "validation": {
+    "pass": 0,
+    "warn": 6,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [
+    "retrained v2: REJECTED (demand MAE 1.903 worse than champion 1.898; compared on 7 days unseen by both (2026-11-09 to 2026-11-15))"
+   ],
+   "live_mae_demand": 1.523,
+   "live_error_ratio": 1.0245,
+   "sanity": {
+    "share_at_40_plus": 0.0223,
+    "mean_discount_pct": 2.2346,
+    "flags": []
+   },
+   "drift_psi": 0.0968,
+   "transfers": 0,
+   "restock_items": 33,
+   "totals": {
+    "lots_on_shelf": 208,
+    "lots_needing_action": 45,
+    "discounts": 16,
+    "withdrawals": 18,
+    "checks": 11,
+    "expected_waste_units_no_action": 79.9216,
+    "expected_waste_units_with_plan": 27.8276,
+    "expected_waste_cost_no_action_mad": 3570.9783,
+    "expected_waste_cost_with_plan_mad": 1127.7728,
+    "expected_profit_no_action_mad": 22414.2317,
+    "expected_profit_with_plan_mad": 23596.5775,
+    "expected_revenue_mad": 75049.6175,
+    "expected_gain_vs_no_discount_mad": 1182.3458,
+    "already_expired_cost_mad": 7716.67
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "validation": {
+    "pass": 3,
+    "warn": 3,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 3,
+   "events": [
+    "FAULT INJECTED: v3 deployed without the gate"
+   ],
+   "live_mae_demand": 1.4679,
+   "live_error_ratio": 0.966,
+   "sanity": {
+    "share_at_40_plus": 0.0094,
+    "mean_discount_pct": 0.9859,
+    "flags": []
+   },
+   "drift_psi": 0.1105,
+   "transfers": 0,
+   "restock_items": 31,
+   "totals": {
+    "lots_on_shelf": 243,
+    "lots_needing_action": 39,
+    "discounts": 9,
+    "withdrawals": 24,
+    "checks": 6,
+    "expected_waste_units_no_action": 43.9804,
+    "expected_waste_units_with_plan": 13.6207,
+    "expected_waste_cost_no_action_mad": 2121.5545,
+    "expected_waste_cost_with_plan_mad": 658.2954,
+    "expected_profit_no_action_mad": 29434.8955,
+    "expected_profit_with_plan_mad": 30150.4175,
+    "expected_revenue_mad": 91123.5175,
+    "expected_gain_vs_no_discount_mad": 715.522,
+    "already_expired_cost_mad": 5971.01
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "validation": {
+    "pass": 1,
+    "warn": 5,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 3,
+   "events": [],
+   "live_mae_demand": 4.3397,
+   "live_error_ratio": 1.5043,
+   "sanity": {
+    "share_at_40_plus": 0.0,
+    "mean_discount_pct": 0.9479,
+    "flags": []
+   },
+   "drift_psi": 0.101,
+   "transfers": 0,
+   "restock_items": 37,
+   "totals": {
+    "lots_on_shelf": 243,
+    "lots_needing_action": 43,
+    "discounts": 11,
+    "withdrawals": 23,
+    "checks": 9,
+    "expected_waste_units_no_action": 45.1083,
+    "expected_waste_units_with_plan": 17.2899,
+    "expected_waste_cost_no_action_mad": 1646.622,
+    "expected_waste_cost_with_plan_mad": 656.2087,
+    "expected_profit_no_action_mad": 28117.1879,
+    "expected_profit_with_plan_mad": 28589.7224,
+    "expected_revenue_mad": 87210.1424,
+    "expected_gain_vs_no_discount_mad": 472.5346,
+    "already_expired_cost_mad": 7016.29
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "validation": {
+    "pass": 1,
+    "warn": 5,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 3,
+   "events": [],
+   "live_mae_demand": 4.5848,
+   "live_error_ratio": 1.5598,
+   "sanity": {
+    "share_at_40_plus": 0.0,
+    "mean_discount_pct": 0.402,
+    "flags": []
+   },
+   "drift_psi": 0.1013,
+   "transfers": 0,
+   "restock_items": 35,
+   "totals": {
+    "lots_on_shelf": 237,
+    "lots_needing_action": 42,
+    "discounts": 4,
+    "withdrawals": 34,
+    "checks": 4,
+    "expected_waste_units_no_action": 22.9665,
+    "expected_waste_units_with_plan": 10.1566,
+    "expected_waste_cost_no_action_mad": 974.1339,
+    "expected_waste_cost_with_plan_mad": 448.1585,
+    "expected_profit_no_action_mad": 28268.9356,
+    "expected_profit_with_plan_mad": 28465.7121,
+    "expected_revenue_mad": 84847.7021,
+    "expected_gain_vs_no_discount_mad": 196.7765,
+    "already_expired_cost_mad": 10101.5
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "validation": {
+    "pass": 2,
+    "warn": 4,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [
+    "AUTO ROLLBACK v3 -> v1: live error 1.50, 1.56, 1.54x what the model expects (limit 1.25x) for 3 nights"
+   ],
+   "live_mae_demand": 4.7807,
+   "live_error_ratio": 1.5394,
+   "sanity": {
+    "share_at_40_plus": 0.037,
+    "mean_discount_pct": 2.0635,
+    "flags": []
+   },
+   "drift_psi": 0.0838,
+   "transfers": 0,
+   "restock_items": 36,
+   "totals": {
+    "lots_on_shelf": 227,
+    "lots_needing_action": 51,
+    "discounts": 13,
+    "withdrawals": 32,
+    "checks": 6,
+    "expected_waste_units_no_action": 88.3245,
+    "expected_waste_units_with_plan": 32.4349,
+    "expected_waste_cost_no_action_mad": 3813.4665,
+    "expected_waste_cost_with_plan_mad": 1335.9412,
+    "expected_profit_no_action_mad": 21339.6482,
+    "expected_profit_with_plan_mad": 22603.2447,
+    "expected_revenue_mad": 74449.1947,
+    "expected_gain_vs_no_discount_mad": 1263.5965,
+    "already_expired_cost_mad": 11897.27
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "validation": {
+    "pass": 0,
+    "warn": 6,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [],
+   "live_mae_demand": 2.5071,
+   "live_error_ratio": 1.0637,
+   "sanity": {
+    "share_at_40_plus": 0.0,
+    "mean_discount_pct": 1.2183,
+    "flags": []
+   },
+   "drift_psi": 0.056,
+   "transfers": 0,
+   "restock_items": 35,
+   "totals": {
+    "lots_on_shelf": 225,
+    "lots_needing_action": 39,
+    "discounts": 11,
+    "withdrawals": 22,
+    "checks": 6,
+    "expected_waste_units_no_action": 91.6179,
+    "expected_waste_units_with_plan": 31.7301,
+    "expected_waste_cost_no_action_mad": 3743.2876,
+    "expected_waste_cost_with_plan_mad": 1254.1538,
+    "expected_profit_no_action_mad": 20212.6604,
+    "expected_profit_with_plan_mad": 21512.9663,
+    "expected_revenue_mad": 71304.5263,
+    "expected_gain_vs_no_discount_mad": 1300.306,
+    "already_expired_cost_mad": 6232.48
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "validation": {
+    "pass": 1,
+    "warn": 5,
+    "fail": 0,
+    "missing": 0
+   },
+   "degraded": [],
+   "champion": 1,
+   "events": [],
+   "live_mae_demand": 2.254,
+   "live_error_ratio": 0.9845,
+   "sanity": {
+    "share_at_40_plus": 0.0282,
+    "mean_discount_pct": 1.7514,
+    "flags": []
+   },
+   "drift_psi": 0.0573,
+   "transfers": 0,
+   "restock_items": 36,
+   "totals": {
+    "lots_on_shelf": 209,
+    "lots_needing_action": 42,
+    "discounts": 10,
+    "withdrawals": 27,
+    "checks": 5,
+    "expected_waste_units_no_action": 77.8099,
+    "expected_waste_units_with_plan": 27.2493,
+    "expected_waste_cost_no_action_mad": 3554.5849,
+    "expected_waste_cost_with_plan_mad": 1200.9481,
+    "expected_profit_no_action_mad": 18972.8102,
+    "expected_profit_with_plan_mad": 20123.8668,
+    "expected_revenue_mad": 65201.9068,
+    "expected_gain_vs_no_discount_mad": 1151.0566,
+    "already_expired_cost_mad": 6457.45
+   }
+  }
+ ],
+ "registry_events": [
+  {
+   "at": "2026-11-28T17:14:17+00:00",
+   "business_date": "2026-11-08",
+   "event": "promote",
+   "version": 1,
+   "previous": null,
+   "reason": "first model"
+  },
+  {
+   "at": "2026-11-28T17:14:25+00:00",
+   "business_date": "2026-11-15",
+   "event": "reject",
+   "version": 2,
+   "previous": 1,
+   "reason": "demand MAE 1.903 worse than champion 1.898; compared on 7 days unseen by both (2026-11-09 to 2026-11-15)"
+  },
+  {
+   "at": "2026-11-28T17:14:26+00:00",
+   "business_date": "2026-11-16",
+   "event": "promote",
+   "version": 3,
+   "previous": 1,
+   "reason": "forced deploy without the gate (fault injection)"
+  },
+  {
+   "at": "2026-11-28T17:14:28+00:00",
+   "business_date": "2026-11-19",
+   "event": "rollback",
+   "version": 1,
+   "previous": 3,
+   "reason": "live error 1.50, 1.56, 1.54x what the model expects (limit 1.25x) for 3 nights"
+  }
+ ],
+ "quarantine": [
+  {
+   "date": "2026-11-10",
+   "store_id": "S3",
+   "reasons": [
+    "price_out_of_range",
+    "lot_price_out_of_range"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "store_id": "S2",
+   "reasons": [
+    "stale_batch"
+   ]
+  }
+ ],
+ "seconds": 15.5
+}

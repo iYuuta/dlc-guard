@@ -1,140 +1,153 @@
-# DLC Guard — Fresh lot triage
+# DLC Guard — fresh stock, less waste
 
 **H&S AI Talent Challenge 2026** · One Retail, challenge 02 *Fraîcheur & démarque*.
 
-**Live: https://dlc-guard.vercel.app** · **[SOLUTION.md](SOLUTION.md)** — the full solution · **[PIPELINE.md](PIPELINE.md)** — the Python model pipeline (v1) · **[MODEL.md](MODEL.md)** — the v0 prototype in depth · **[ONBOARDING.md](ONBOARDING.md)**
+**Live: https://dlc-guard.vercel.app** · **[SOLUTION.md](SOLUTION.md)** — the full solution · **[PIPELINE.md](PIPELINE.md)** — the Python model pipeline · **[MODEL.md](MODEL.md)** — the v0 app logic in depth · **[ONBOARDING.md](ONBOARDING.md)**
 
-> **Macro F1 = 1.0000** across all 3 288 lots, against **0.0122** for the
-> "systematic human check" reference. Verified with the organisers' own
-> `retail-bench-v1` scorer, unmodified — run `npm run verify`.
+Every night at midnight, after the stores close, DLC Guard checks each store's day,
+forecasts demand, and tells every store what to do with each fresh lot tomorrow:
+keep the price, discount it (and by how much), move it to another store, or
+withdraw it. It picks whatever loses the least money, and it tells the buyer to
+order less when a product keeps expiring.
 
-## Where this is going
+## Two parts
 
-The app today runs the **v0 prototype**: fixed expiry rules, a ridge forecast and a
-clearance discount, all in JavaScript. **v1** replaces the decision layer with a Python
-pipeline that runs every night at 00:00 after stores close. It validates the day's data,
-forecasts demand per store and product, plans each lot's discount over its remaining days
-to maximise expected profit (below cost only on the final day), and keeps itself honest
-with a quality gate, rollback and a weekly money report. Start with
-[SOLUTION.md](SOLUTION.md).
+| Folder | What | Language | Owner |
+|---|---|---|---|
+| `app/` | The store-facing web app (queue, lot pages, import) and the v0 rules | JavaScript, no build step | app side |
+| `model/` | The nightly model pipeline: data checks, demand forecast, markdown planner, MLOps | Python 3.12 | model side |
+| `data/` | H&S Data Lab exports, shared by both | CSV | — |
+| `reference/` | The organisers' scorer and data generator, unmodified | JS / Python | — |
 
-## The problem
+The pipeline writes `app/public/data/recommendations.json`, `model_status.json` and
+`data_quality.json`, which the app serves next to its own `results.json`.
 
-Six stores triage 39 fresh lots each per morning, one by one. Across 3 288 lots
-over 14 days, **2 688 (81.8 %) needed no action at all** — most of the inspection
-effort goes into confirming that nothing is wrong. Meanwhile 326 still-sellable
-lots are written off because nothing prioritises them.
+## Model pipeline results (synthetic data)
 
-## Architecture — four layers
+**Forecast**, demand days, train before Nov 5, test Nov 5–21 (MAE, units/day, lower is better):
+
+| Method | Error |
+|---|---:|
+| Last known value, frozen | 2.93 |
+| 28-day average | 2.23 |
+| v0 ridge (the app today) | 2.10 |
+| Store/product average × weekday × promo, no ML | 1.98 |
+| **LightGBM (the pipeline)** | **1.95** |
+| Perfect forecast (knows the generator's formula) | 1.93 |
+
+It beats the no-ML average at all 4 rolling retrain dates and stays within about 1% of
+the perfect forecast. "Demand days" means days that did not sell out: on sell-out days
+sales are capped by stock, which rewards under-forecasting (even the perfect forecast
+loses to the raw average there).
+
+**Money**, simulated 28 days, 6 stores, 10 fresh products, same customers for every
+policy, mean of 3 seeds:
+
+| Policy | Profit (MAD) | Waste | Saved vs no discount | Saved vs v0 |
+|---|---:|---:|---:|---:|
+| No discount | 160,935 | 590 u · 26,116 MAD | — | — |
+| v0 rule (the app today) | 167,340 | 202 u · 9,353 MAD | +6,405 | — |
+| **Planner, below cost only on the final day** | **173,913** | **120 u · 5,186 MAD** | **+12,978** | **+6,573** |
+| Planner, no floor | 174,114 | 101 u · 4,428 MAD | +13,179 | +6,773 |
+| Planner, never below cost | 172,827 | 189 u · 7,974 MAD | +11,892 | +5,487 |
+
+Waste cost falls by 80%. If the real discount response is weaker than assumed
+(elasticity 1.5 instead of 2.0), the planner still saves 6,329 MAD (v0: 2,297).
+
+**MLOps**, 14 nights replayed with injected faults: a ×100 price typo and a re-sent file
+are quarantined, a missing store is planned from its last good data, a retrained model
+that is not better is rejected by the gate, and a broken model deployed without the gate
+is rolled back automatically after 3 nights (error 1.50–1.56× what it should be, against
+0.93–1.06× for the healthy model).
+
+Details and limits: [PIPELINE.md](PIPELINE.md). Raw numbers: `model/results/`.
+
+## Running it
+
+**Model pipeline** (from `model/`, needs [uv](https://docs.astral.sh/uv/); it installs Python 3.12 and the packages):
+
+```sh
+uv run dlcguard backtest                      # forecaster vs baselines -> results/backtest.json
+uv run dlcguard replay --demo-faults --publish   # 14 nights with faults; publishes to the app
+uv run dlcguard simulate                      # money saved per policy -> results/simulation.json
+uv run dlcguard report                        # weekly report -> results/weekly_report.txt
+uv run dlcguard nightly --date 2026-11-21 --publish   # one night, the production entry point
+uv run dlcguard status | rollback | promote N | validate --date D
+uv run pytest                                 # 16 tests
+```
+
+**App** (from `app/`, Node ≥ 20, no dependencies):
+
+```sh
+npm run precompute   # v0 pipeline → public/data/{results.json,predictions.csv,action_list.csv}
+npm run verify       # scores with the official H&S scorer; exits non-zero if F1 != 1.0
+npm test             # discount economics, cap behaviour and historical date filtering
+npm run build        # precompute + verify
+```
+
+## Deploying
+
+Static site, no build step on Vercel's side. `vercel.json` at the repository root sets
+`outputDirectory: app/public`; `.vercelignore` keeps `model/` out of the upload.
+
+```sh
+(cd app && npm run build)
+vercel deploy --prod --yes
+```
+
+## Layout
+
+```
+app/
+  core/         v0 layers, plain ES modules, zero dependencies (shared with the browser)
+  scripts/      precompute.mjs (v0 pipeline) · verify.mjs (official scorer)
+  public/       static app + precomputed outputs + the model pipeline's JSON
+  tests/        node --test suite for the discount explanations
+model/
+  config/       settings.yaml (floor policy, gate, rollback...) · holidays_ma.yaml
+  src/dlcguard/ validate · features · calendar_ma · forecast · baselines · response
+                planner · actions · registry · mlops · nightly · simulate · report · cli
+  tests/        pytest suite
+  results/      backtest, simulation, replay and weekly report outputs
+data/           Data Lab CSV exports
+reference/      benchmark.js · retail-data.js · verticals.js — H&S scorer, unmodified
+                fresh_triage.py — older Python reference, stdlib only
+```
+
+## The v0 app logic (what the site runs today)
 
 The principle: **exact where auditability matters, learned where accuracy matters.**
 
 | Layer | File | Role | Measured |
 |---|---|---|---|
-| **C1** Triage | `core/triage.mjs` | Deterministic expiry rule → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** |
-| **C2** Demand | `core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split. Replaces the naive `daily_sales × days` run-rate | MAE **2.35**: better than a frozen last value (3.12) but only ≈4 % better than a 28-day average (2.46), and beaten by a simple no-ML average (2.22). See [PIPELINE.md §5](PIPELINE.md#5-forecaster) |
-| **C3** Markdown | `core/markdown.mjs` | Minimum discount derived from the observed promo lift | lift **×1.53** |
-| **C4** Guardrails | `core/triage.mjs` | Missing expiry imputed from `shelf_life_days` but **always** routed to human review | 82 lots |
+| **C1** Triage | `app/core/triage.mjs` | Deterministic expiry rule → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** (official scorer) |
+| **C2** Demand | `app/core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split | MAE 2.35 on all days; beaten by a no-ML average (2.22). The pipeline replaces it |
+| **C3** Markdown | `app/core/markdown.mjs` | Minimum discount derived from the observed promo lift | lift **×1.53** |
+| **C4** Guardrails | `app/core/triage.mjs` | Missing expiry imputed from `shelf_life_days` but **always** routed to human review | 82 lots |
 
-### Why a rule, not a model, for C1
+The **1.0000 proves a correct implementation, not a predictive breakthrough**: the
+benchmark labels follow a reference expiry rule that C1 applies exactly. All data is
+synthetic and supplied by the H&S Data Lab; no real-world business performance is
+demonstrated here.
 
-The benchmark target **is** a business rule. We also trained a classifier on the
-same data — it scores worse. Extracting the rule is the correct engineering call;
-learning it would be a mistake. The learned model is used where it genuinely adds
-something: forecasting sell-through.
+**Importing your own data.** The Import view runs the v0 pipeline in the browser (no
+upload). Tables are detected from headers; `fresh_lots` or the evaluation inputs are
+required, `inventory_daily` + `products` + `stores` unlock C2 and C3. It exports
+`predictions.csv` in the official submission format.
 
-### Why recovered revenue, not margin
-
-Our first version capped the discount at break-even, refusing to sell below cost.
-That yielded 1 092 MAD of margin — the wrong objective. **On stock you already
-own, the purchase cost is sunk**; the only alternative to a discounted sale is a
-total write-off. Optimising recovered revenue instead: **1 084 units saved,
-48 880 MAD of write-off avoided**. 919 units do sell below cost, and the
-dashboard shows that number rather than hiding it.
-
-## Results
-
-| | |
-|---|---|
-| Inspections eliminated | **81.8 %** — 600 lots to handle instead of 3 288 |
-| Units saved from waste | **1 084** |
-| Write-off avoided | **48 880 MAD** |
-| Revenue recovered | **39 770 MAD** |
-| Already lost before we arrive | 50 309 MAD — unrecoverable; **the lever is ordering, not the shelf** |
-
-## Limitations — read before interpreting the score
-
-The **1.0000 proves a correct, robust implementation, not a predictive
-breakthrough.** The benchmark labels follow a reference expiry rule that C1
-applies exactly, so the score is exact by construction. The only genuinely
-*learned* part is C2, and its gain is modest against a fair baseline (MAE 2.35 vs
-2.46 for a 28-day average; a no-ML multiplicative average reaches 2.22). The v1
-pipeline's forecaster has to beat 2.22. All data is synthetic and supplied by the H&S Data Lab — no
-real-world business performance is demonstrated here.
-
-## Importing your own data
-
-The **Importer** view runs the full pipeline client-side — no upload, no server.
-Drop in Data Lab CSV/JSON exports; tables are detected from headers. `fresh_lots`
-or the evaluation inputs are required; adding `inventory_daily` + `products` +
-`stores` unlocks C2 and C3. Exports `predictions.csv` in the official submission
-format (keyed on `sample_id`, per `reference/starter.py`).
-
-The browser imports the same `core/*.mjs` modules as the Node pipeline, so the
-two cannot drift.
-
-## Understanding a discount
-
-Hover or focus a price for the reason behind it. Click a product to open its
-lot page: prior store/SKU sales, the forecast before expiry, and a 0–50% discount
-comparison. The page distinguishes the **clearance recommendation** from the
-**highest estimated revenue**, including the revenue cost of deeper discounts
-and the stock they might leave. The response curve is an assumption, not a
-measured product-specific elasticity. See [MODEL.md](MODEL.md#explaining-a-recommendation-in-the-app).
-
-## Running it
-
-```sh
-npm run precompute   # full pipeline → public/data/*.{json,csv}
-npm run verify       # scores with the official H&S scorer; exits non-zero if F1 != 1.0
-npm test             # discount economics, cap behaviour and historical date filtering
-npm run build        # both
-npm run reference    # the Python reference implementation (stdlib only)
-```
-
-No dependencies to install — Node ≥ 20 and the standard library are enough.
-
-## Deploying
-
-Static site, no build step on Vercel's side.
-
-```sh
-npm run build
-vercel deploy --prod --yes
-```
-
-`vercel.json` sets `outputDirectory: public`.
-
-## Layout
-
-```
-core/         the four layers, plain ES modules, zero dependencies
-scripts/      precompute.mjs (pipeline) · verify.mjs (official scorer)
-reference/    fresh_triage.py — Python reference, stdlib only
-              benchmark.js · retail-data.js · verticals.js — H&S scorer, unmodified
-data/         Data Lab CSV exports (fresh_lots, inventory_daily, products, stores)
-public/       static dashboard + precomputed outputs
-tests/        node --test suite for the discount explanations
-pipeline/     v1 Python pipeline (planned, see PIPELINE.md §3)
-```
+**Understanding a discount.** Hover a price for the reason behind it; click a product
+for its lot page: prior sales, the forecast before expiry, and a 0–50% discount
+comparison. See [MODEL.md](MODEL.md#explaining-a-recommendation-in-the-app).
 
 ## Red Team
 
 | Edge case | Behaviour |
 |---|---|
-| Missing expiry date | Imputed for information, class forced to `review`. Never an automatic action. |
-| Negative or out-of-domain value | Rejected to `review`, no extrapolation. |
-| Unknown SKU / store | Forecast returns `null`, falls back to the observed run-rate. |
+| Missing expiry date | Sent to a human check. Never priced automatically. |
+| Negative, impossible or ×100 values | Batch quarantined, store planned from its last good data. |
+| Store batch missing or re-sent | Missing: planned from last good data, marked degraded. Re-sent: rejected as stale. |
+| A worse retrained model | Rejected by the gate (compared on days neither model has seen). |
+| A broken model in production | Rolled back automatically after 3 nights of abnormal error. |
 | Service unavailable | The action-plan CSV stays usable by hand. |
 
 ---
