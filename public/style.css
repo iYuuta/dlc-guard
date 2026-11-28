@@ -209,3 +209,21 @@ h4.sec { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform:
   color: var(--ink-3); font-weight: 500; }
 .hist-x { display: flex; gap: 3px; margin-top: 5px; font-size: 10px; color: var(--ink-3); }
 .hist-x span { flex: 1; text-align: center; }
+
+/* ---------- dashboard ---------- */
+.dash-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 1040px) { .dash-grid { grid-template-columns: 1fr 1fr; } }
+.hbars { display: grid; gap: 7px; margin-top: 10px; }
+.hbar { display: grid; grid-template-columns: 104px 1fr 92px; align-items: center; gap: 10px; font-size: 13px; }
+.hbar .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar .tr { height: 20px; background: var(--panel-2); border-radius: 4px; overflow: hidden; display: flex; gap: 2px; }
+.hbar .tr i { display: block; height: 100%; }
+.hbar .vv { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.cols-chart { display: flex; align-items: stretch; gap: 4px; height: 170px; margin-top: 12px; }
+.cols-chart .col { flex: 1; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; gap: 2px; min-width: 0; }
+.cols-chart .col:hover { filter: brightness(1.18); }
+.cols-chart .col i { display: block; border-radius: 2px; min-height: 0; }
+.cols-chart .col i:first-child { border-radius: 4px 4px 0 0; }
+.cols-x { display: flex; gap: 4px; margin-top: 6px; font-size: 10px; color: var(--ink-3); }
+.cols-x span { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; }

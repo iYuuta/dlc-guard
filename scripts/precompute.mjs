@@ -72,15 +72,15 @@ const out = {
   challenge: { id: 'fresh', vertical: 'One Retail', card: '02 · Fraîcheur & démarque',
                title: 'Réduire les pertes alimentaires' },
   tables: [
-    ['fresh_lots', lots.length, 'Les lots à trier — entrée de C1'],
-    ['inventory_daily', inventory.length, 'Entraînement C2 + élasticité C3'],
-    ['products', productRows.length, 'Durée de vie, demande de base, coût/prix'],
-    ['stores', stores.length, 'Indice de trafic'],
-    ['customers', 1200, 'Non utilisée par ce challenge'],
-    ['purchase_orders', 3011, 'Piste d’extension : attaquer le sur-stock à la commande'],
-    ['tickets', 29061, 'Non utilisée par ce challenge'],
-    ['ticket_lines', 101349, 'Non utilisée par ce challenge'],
-    ['shelf_audits', 1440, 'Non utilisée (challenge inspection)'],
+    ['fresh_lots', lots.length, 'The lots to triage — C1 input'],
+    ['inventory_daily', inventory.length, 'C2 training + C3 elasticity'],
+    ['products', productRows.length, 'Shelf life, base demand, cost and price'],
+    ['stores', stores.length, 'Store traffic index'],
+    ['customers', 1200, 'Not used by this challenge'],
+    ['purchase_orders', 3011, 'Extension route: attack over-ordering upstream'],
+    ['tickets', 29061, 'Not used by this challenge'],
+    ['ticket_lines', 101349, 'Not used by this challenge'],
+    ['shelf_audits', 1440, 'Not used (that is the inspection challenge)'],
   ],
   scope: { lots: total, stores: new Set(lots.map(l => l.store_id)).size,
            skus: new Set(lots.map(l => l.sku)).size,
@@ -112,6 +112,39 @@ const out = {
   },
   actions,
   actionsTotal: actions.length,
+  analytics: (() => {
+    const key = (map, k) => (map[k] ||= { lots:0, actionable:0, mad:0, excess:0, recovered:0, avoided:0,
+                                          withdraw:0, priority:0, review:0, monitor:0 });
+    const byStore = {}, bySku = {}, byDay = {}, byClass = {};
+    for (const lot of lots) {
+      const { cls, daysLeft } = triage(lot, products);
+      const qty = num(lot.quantity), price = num(lot.price_mad), cost = num(lot.cost_mad);
+      let excess = 0, md = 0;
+      if (cls === 'priority') {
+        const naive = Math.max(0, num(lot.daily_sales)) * Math.max(0, daysLeft);
+        const sell = expectedSelloff(demand.predict, lot, daysLeft) ?? naive;
+        excess = Math.max(0, qty - sell);
+        md = markdownPct(excess, sell, lift);
+      }
+      const mad = (cls === 'priority' ? excess : qty) * cost;
+      for (const [map, k] of [[byStore, lot.store_id], [bySku, lot.sku], [byDay, lot.snapshot_date]]) {
+        const o = key(map, k); o.lots++; o[cls]++;
+        if (cls !== 'monitor') { o.actionable++; o.mad += mad; }
+        if (cls === 'priority') { o.excess += excess; o.recovered += excess*price*(1-md); o.avoided += excess*cost; }
+      }
+      const c = key(byClass, cls); c.lots++; if (cls !== 'monitor') c.mad += mad;
+    }
+    const tidy = (map, labelKey) => Object.entries(map).map(([k, v]) => ({
+      [labelKey]: k, ...v, mad: Math.round(v.mad), recovered: Math.round(v.recovered),
+      avoided: Math.round(v.avoided), excess: Math.round(v.excess) }));
+    const names = Object.fromEntries(productRows.map(p => [p.sku, p.name]));
+    return {
+      byStore: tidy(byStore, 'store').sort((a,b) => b.mad - a.mad),
+      bySku: tidy(bySku, 'sku').map(r => ({ ...r, name: names[r.sku] || r.sku })).sort((a,b) => b.mad - a.mad),
+      byDay: tidy(byDay, 'day').sort((a,b) => a.day < b.day ? -1 : 1),
+      byClass: tidy(byClass, 'cls'),
+    };
+  })(),
 };
 
 fs.mkdirSync(path.join(ROOT, 'public/data'), { recursive: true });

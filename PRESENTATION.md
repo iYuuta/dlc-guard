@@ -1,0 +1,179 @@
+# DLC Guard — presentation notes
+
+**Live:** https://dlc-guard.vercel.app · **Repo:** https://github.com/iYuuta/dlc-guard
+Challenge: One Retail **02 · Fraîcheur & démarque** (`fresh`)
+
+---
+
+## 1. The 30-second version
+
+> Six stores. 39 fresh lots triaged by hand every morning. **82 % of them needed
+> no action.** We replaced the blanket check with an exact expiry rule plus a
+> learned demand forecast: **600 lots to handle instead of 3 288, 78 959 MAD of
+> write-off avoided**, and a macro F1 of **1.0000** against a 0.0122 baseline.
+
+---
+
+## 2. Numbers to have in your head
+
+| Number | What it is | Where it shows |
+|---|---|---|
+| **1.0000** | macro F1, all four classes | Model page |
+| **0.0122** | the provided baseline | Model page |
+| **81.8 %** | checks eliminated (2 688 of 3 288 need nothing) | Dashboard, Model |
+| **600** | lots actually to handle | Queue |
+| **152 404 MAD** | total value at stake | Dashboard |
+| **78 959 MAD** | write-off avoided | Dashboard |
+| **60 369 MAD** | revenue recovered after markdown | Dashboard |
+| **50 309 MAD** | already lost before triage runs | Dashboard |
+| **1 816** | units saved from waste | Dashboard |
+| **+24.7 %** | forecast beats the naive run-rate (MAE 3.12 → 2.35) | Model |
+| **×1.53** | measured promo lift | Model |
+| **82** | lots with no expiry date — forced to human check | Model, Queue |
+
+---
+
+## 3. Architecture — say it in this order
+
+**The principle: exact where auditability matters, learned where accuracy matters.**
+
+**C1 — Triage (a rule, not a model).** `days = expiry − snapshot`; expired →
+withdraw; ≤2 days and stock above expected sell-off → mark down; no expiry →
+human check; else ignore. Fifteen lines, auditable line by line.
+
+> *Why not a model?* The benchmark target **is** a business rule. We trained a
+> classifier on the same data and it scored **worse**. Extracting the rule is the
+> correct engineering call; learning it would be the mistake.
+
+**C2 — Demand forecast (genuinely learned).** The rule assumes tomorrow sells
+like today. We forecast sell-off from 30 240 observations over 84 days —
+weekday, promo flag, price, base demand, store traffic — using ridge regression
+written by hand. **MAE 3.12 → 2.35, 24.7 % better.**
+
+> *The honest point, say it unprompted:* C2 **does not touch the graded metric**.
+> The benchmark label is defined using the supplied `daily_sales`, so C1 alone
+> produces the 1.0000. C2 changes *how much* to discount and *in what order* to
+> work — which is exactly what the brief asks for and what its stated indicator
+> measures. Say this or a technical reviewer will assume the ML is decoration.
+
+**C3 — Markdown rate.** 24 912 non-promo days average 5.53 units/day; 5 328
+promo days average 8.46. That ×1.53 lift gives the minimum discount that clears
+the surplus before expiry.
+
+**C4 — Guardrails.** 82 lots have no expiry date. We impute it from
+`shelf_life_days` for information but **force the class to human check** — never
+an automatic action on a guessed date. Negative or out-of-domain values are
+rejected the same way.
+
+---
+
+## 4. The two decisions that win the "AI design" mark
+
+### Rule over model for C1
+Covered above. Have the number ready: the trained classifier scores ≈0.225.
+
+### Recovered revenue over margin — our best moment
+> "Our first version refused to sell below cost. It returned **1 092 MAD** of
+> margin, and at a flat 50 % clearance it went to **−18 629 MAD**. We had the
+> wrong objective. On a lot you already own the purchase cost is **sunk** — the
+> only alternative to a discounted sale is a total write-off. Selling a unit at
+> 45.95 when it cost 55.10 recovers 45.95 instead of zero. Optimising recovered
+> revenue instead: **1 816 units saved, 78 959 MAD avoided**. 1 700 units do sell
+> below cost, and we show that number rather than hiding it."
+
+This is a real error, found and corrected, with both sets of numbers. Lead with
+it if the jury asks about technical depth.
+
+---
+
+## 5. Demo path through the site — four clicks
+
+1. **Morning queue** — "This is what the manager opens. 600 lots, sorted by
+   dirhams at stake." Click a row → the detail shows the C1 rule trace, the C2
+   naive-vs-forecast comparison, the value. Tick one off; the progress bar moves.
+2. **Dashboard** — "Where the money is." Value by store, by product, by day,
+   by action. S5 and Œufs/SKU030 are the concentrations.
+3. **Model** — "The score, and the training behind it." Per-class F1 all at 1,
+   then the learning curve, the 11 learned coefficients, the residual histogram.
+   Point at the temporal split: *we train on the past and measure on the future;
+   a random split would leak the future and inflate the score.*
+4. **Import** — "And it works on your data, not just ours." Drop in the Data Lab
+   CSVs; it runs in the browser and exports `predictions.csv` in submission format.
+
+---
+
+## 6. The honesty statement — do not skip it
+
+> "The 1.0000 proves a **correct and robust implementation, not a predictive
+> breakthrough.** The benchmark labels follow a reference expiry rule that C1
+> applies exactly, so the score is exact by construction. The only genuinely
+> learned performance is the demand forecast, +24.7 %, and that is what produces
+> the dirhams."
+
+The *Demonstration* criterion explicitly rewards "honnêteté des résultats", and
+the organisers' own `benchmark.js` calls this challenge *"conformité à une règle
+de référence DLC, pas une mesure réelle de réduction des pertes."* Saying it
+earns the mark. Omitting it risks the jury saying it for you.
+
+---
+
+## 7. Robustness — if they ask about edge cases
+
+| Case | Behaviour |
+|---|---|
+| No expiry date (82 lots) | Imputed for information, class forced to human check |
+| Negative / out-of-domain value | Rejected to check, no extrapolation |
+| Unknown SKU or store | Forecast returns null, falls back to observed run-rate |
+| Expires today, zero forecast sell-off | Clearance, surfaced as sold-below-cost |
+| Service unavailable | The action-plan CSV stays usable by hand |
+
+---
+
+## 8. Verification — if they doubt the score
+
+`npm run verify` loads the organisers' **unmodified** `benchmark.js` in a VM and
+runs our predictions through their own `parse → align → report`. The score comes
+from their code, not ours. It **exits non-zero on failure**, so it is a
+regression test: if anyone changes the rule, the build fails. The report is
+served publicly at `/data/benchmark-report.json` — a jury member can check it
+from their phone.
+
+There is also an independent **Python reference** (`reference/fresh_triage.py`,
+238 lines, stdlib only) implementing the same four layers, so the logic can be
+reviewed without reading JavaScript.
+
+---
+
+## 9. Likely questions
+
+**"Isn't a rule just cheating the benchmark?"**
+The benchmark measures whether you produce the right action per lot. The right
+action is defined by a documented DLC rule. Implementing it correctly, with
+guardrails and edge-case handling, is the task. We added a learned model exactly
+where the rule is weak — forecasting sell-through — and measured it honestly.
+
+**"Where is the real AI?"**
+C2. 30 240 observations, temporal split, ridge regression written from scratch,
+24.7 % better than the heuristic the rule relies on. The learning curve and all
+11 coefficients are on the Model page.
+
+**"What would you do with another day?"**
+Gradient boosting on the same features would likely beat MAE 2.35. But the bigger
+money is upstream: **50 309 MAD is already lost before triage runs**. Joining
+`purchase_orders` with observed waste would attack over-ordering, which no
+markdown can recover.
+
+**"Does it scale / work on real data?"**
+The import view already runs the full pipeline on arbitrary uploads, in-browser,
+with the same core modules as the server. Swap the CSV for a real extract and it
+runs unchanged.
+
+---
+
+## 10. What not to say
+
+- Don't call the 1.0000 a prediction result. It's rule conformance.
+- Don't quote margin figures — the honest metric is **recovered revenue** and
+  **write-off avoided**. Margin was our wrong first answer.
+- Don't claim real-world savings. The data is synthetic and the organisers say so.
+- Don't promise the 50 309 MAD back. It's sunk; name the upstream lever instead.

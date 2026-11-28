@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DLC Guard — tri des lots frais</title>
+<title>DLC Guard — fresh lot triage</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e0e0d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%230ca30c%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -12,35 +12,34 @@
 <header class="topbar">
   <div class="brand">
     <span class="dot">◍</span>
-    <span>DLC Guard<small id="store-label">One Retail · frais</small></span>
+    <span>DLC Guard<small id="store-label">One Retail · fresh</small></span>
   </div>
-  <select class="ctl" id="f-store" aria-label="Magasin"></select>
-  <select class="ctl" id="f-sort" aria-label="Tri">
-    <option value="mad">Trier : MAD en jeu</option>
-    <option value="urgency">Trier : urgence DLC</option>
-    <option value="qty">Trier : quantité</option>
+  <select class="ctl" id="f-store" aria-label="Store"></select>
+  <select class="ctl" id="f-sort" aria-label="Sort">
+    <option value="mad">Sort: MAD at stake</option>
+    <option value="urgency">Sort: expiry urgency</option>
+    <option value="qty">Sort: quantity</option>
   </select>
   <div class="spacer"></div>
   <div class="progress-wrap">
-    <span id="prog-text">0 / 0 traités</span>
+    <span id="prog-text">0 / 0 done</span>
     <span class="progress"><i id="prog-bar" style="width:0"></i></span>
-    <button class="ctl" id="reset" title="Réinitialiser la journée">↺</button>
+    <button class="ctl" id="reset" title="Reset the day">↺</button>
   </div>
 </header>
 
 <div class="shell">
   <nav class="side">
-    <div class="grp">Opérations</div>
-    <a href="#/worklist" data-v="worklist" class="on">📋 File du matin <span class="cnt" id="n-work"></span></a>
-    <a href="#/done" data-v="done">✓ Traités <span class="cnt" id="n-done"></span></a>
-    <a href="#/import" data-v="import">⭱ Importer <span class="cnt" id="n-imp"></span></a>
-    <div class="grp">Système</div>
-    <a href="#/model" data-v="model">◍ Modèle &amp; score</a>
-    <a href="#/training" data-v="training">◔ Entraînement</a>
-    <a href="#/data" data-v="data">⛁ Données</a>
+    <div class="grp">Operations</div>
+    <a href="#/worklist" data-v="worklist" class="on">📋 Morning queue <span class="cnt" id="n-work"></span></a>
+    <a href="#/done" data-v="done">✓ Done <span class="cnt" id="n-done"></span></a>
+    <a href="#/dash" data-v="dash">▦ Dashboard</a>
+    <a href="#/import" data-v="import">⭱ Import <span class="cnt" id="n-imp"></span></a>
+    <div class="grp">System</div>
+    <a href="#/model" data-v="model">◍ Model</a>
     <div class="foot">
-      Données fictives · H&amp;S Data Lab<br>
-      Calcul : <span id="gen"></span>
+      Synthetic data · H&amp;S Data Lab<br>
+      Computed <span id="gen"></span>
     </div>
   </nav>
 
@@ -50,50 +49,78 @@
       <div class="toolbar">
         <div class="tabs" id="tabs"></div>
         <div class="spacer"></div>
-        <input class="search" id="q" type="search" placeholder="SKU, lot, produit…  (/)">
+        <input class="search" id="q" type="search" placeholder="SKU, lot, product…  (/)">
         <button class="ctl" id="dl">⭳ CSV</button>
       </div>
       <div class="list">
         <div class="head">
-          <span></span><span>Action</span><span>Lot</span><span class="hide">DLC</span>
+          <span></span><span>Action</span><span>Lot</span><span class="hide">Expiry</span>
           <span class="hide right">Stock</span><span class="hide right">Surplus</span>
-          <span class="hide right">Remise</span><span class="right">MAD</span><span></span>
+          <span class="hide right">Markdown</span><span class="right">MAD</span><span></span>
         </div>
         <div id="rows"></div>
       </div>
     </div>
 
+    <!-- dashboard -->
+    <div id="v-dash" class="pane" hidden>
+      <h2>Value at stake</h2>
+      <p class="sub">Where the dirhams concentrate — by store, by product, over time.</p>
+      <div class="tiles" id="dh-kpi"></div>
+      <div class="dash-grid">
+        <div class="card"><h4 class="sec">By store</h4><div id="dh-store"></div></div>
+        <div class="card"><h4 class="sec">By product</h4><div id="dh-sku"></div></div>
+      </div>
+      <div class="card"><h4 class="sec">By day</h4>
+        <div id="dh-day"></div>
+        <div class="legend" id="dh-day-legend" style="margin-top:10px"></div>
+      </div>
+      <div class="dash-grid">
+        <div class="card"><h4 class="sec">By action</h4><div id="dh-class"></div></div>
+        <div class="card"><h4 class="sec">Store detail</h4>
+          <table class="t"><thead><tr><th>Store</th><th class="n">To handle</th><th class="n">Surplus</th>
+          <th class="n">Loss avoided</th><th class="n">MAD at stake</th></tr></thead>
+          <tbody id="dh-table"></tbody></table></div>
+      </div>
+    </div>
+
     <!-- import -->
     <div id="v-import" class="pane" hidden>
-      <h2>Importer vos données</h2>
-      <p class="sub">Déposez les exports du Data Lab (CSV ou JSON). Le tri s’exécute dans votre
-      navigateur — aucune donnée n’est envoyée à un serveur.</p>
+      <h2>Import your data</h2>
+      <p class="sub">Drop Data Lab exports (CSV or JSON). Everything runs in your browser —
+      nothing is uploaded.</p>
 
       <div class="card">
         <div id="drop" class="drop">
-          <strong>Déposez vos fichiers ici</strong>
-          <span>ou <button class="btn" id="pick">choisir des fichiers</button></span>
+          <strong>Drop files here</strong>
+          <span>or <button class="btn" id="pick">browse</button></span>
           <input type="file" id="files" multiple accept=".csv,.json,.tsv" hidden>
-          <small><span class="mono">fresh_lots</span> ou les entrées d’évaluation sont requis ·
-          <span class="mono">inventory_daily</span> + <span class="mono">products</span> +
-          <span class="mono">stores</span> activent la prévision C2 et l’élasticité C3</small>
+          <small><span class="mono">fresh_lots</span> or the evaluation inputs are required ·
+          adding <span class="mono">inventory_daily</span> + <span class="mono">products</span> +
+          <span class="mono">stores</span> unlocks the C2 forecast and C3 elasticity</small>
         </div>
         <div id="imp-files"></div>
         <div id="imp-msg"></div>
         <div class="act" id="imp-actions" hidden>
-          <button class="btn primary" id="imp-run">▶ Lancer le tri</button>
-          <button class="btn" id="imp-clear">Vider</button>
-          <button class="btn" id="imp-reset" hidden>↩ Revenir au jeu de référence</button>
+          <button class="btn primary" id="imp-run">▶ Run triage</button>
+          <button class="btn" id="imp-clear">Clear</button>
+          <button class="btn" id="imp-reset" hidden>↩ Back to reference data</button>
         </div>
       </div>
 
+      <div class="card">
+        <h4 class="sec">Data sources</h4>
+        <table class="t"><thead><tr><th>Table</th><th class="n">Rows</th><th>Used for</th></tr></thead>
+        <tbody id="d-tables"></tbody></table>
+      </div>
+
       <div class="card" id="imp-result" hidden>
-        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Résultat</h4>
+        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Result</h4>
         <div class="tiles" id="imp-tiles"></div>
         <div class="act">
-          <button class="btn primary" id="imp-go">→ Ouvrir la file du matin</button>
+          <button class="btn primary" id="imp-go">→ Open the queue</button>
           <button class="btn" id="imp-dl">⭳ predictions.csv</button>
-          <button class="btn" id="imp-dl-plan">⭳ plan d’action</button>
+          <button class="btn" id="imp-dl-plan">⭳ action plan</button>
         </div>
         <div class="note" style="margin-top:12px" id="imp-note"></div>
       </div>
@@ -101,90 +128,62 @@
 
     <!-- model -->
     <div id="v-model" class="pane" hidden>
-      <h2>Modèle &amp; score</h2>
-      <p class="sub">Santé des trois couches. Le tri est exact ; la prévision et la remise sont estimées.</p>
+      <h2>Model</h2>
+      <p class="sub">C1 is a rule and is exact. C2 and C3 are learned and are estimates.</p>
       <div class="card">
         <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
-          C1 · Tri — scorer officiel <span class="mono">retail-bench-v1</span></h4>
+          C1 · Triage — official scorer <span class="mono">retail-bench-v1</span></h4>
         <div class="tiles" id="m-c1"></div>
         <table class="t" style="margin-top:14px"><thead><tr>
-          <th>Classe</th><th class="n">F1</th><th class="n">Précision</th><th class="n">Rappel</th><th class="n">Lots</th>
+          <th>Class</th><th class="n">F1</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Lots</th>
         </tr></thead><tbody id="m-perclass"></tbody></table>
       </div>
       <div class="card">
         <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
-          C2 · Prévision de demande &nbsp;·&nbsp; C3 · Élasticité</h4>
+          C2 · Demand forecast &nbsp;·&nbsp; C3 · Elasticity</h4>
         <div class="tiles" id="m-c2"></div>
       </div>
-      <div class="card">
-        <div class="note" id="m-note"></div>
-      </div>
-    </div>
-
-    <!-- training -->
-    <div id="v-training" class="pane" hidden>
-      <h2>Entraînement du modèle C2</h2>
-      <p class="sub">Comment la prévision de demande est apprise, et ce qu’elle vaut sur des données
-      qu’elle n’a jamais vues. C1 n’est pas entraînée : c’est une règle.</p>
 
       <div class="card">
-        <h4 class="sec">Protocole</h4>
+        <h4 class="sec">C2 · Training protocol</h4>
         <div class="tiles" id="tr-setup"></div>
-        <p class="sub" style="margin:12px 0 0">Split <strong>temporel</strong>, pas aléatoire : on
-        entraîne sur les jours antérieurs à la date de coupure et on mesure sur les jours suivants.
-        Un split aléatoire laisserait fuiter le futur dans l’entraînement et gonflerait le score.</p>
+        <p class="sub" style="margin:12px 0 0"><strong>Temporal</strong> split, not random: we train on
+        days before the cut-off and measure on the days after. A random split would leak the future
+        into training and inflate the score.</p>
       </div>
 
       <div class="card">
-        <h4 class="sec">Courbe d’apprentissage</h4>
-        <p class="sub">Erreur absolue moyenne selon la taille du jeu d’entraînement. L’écart entre
-        les deux courbes mesure le sur-apprentissage.</p>
+        <h4 class="sec">Learning curve</h4>
+        <p class="sub">Mean absolute error vs training-set size. The gap between the curves is overfitting.</p>
         <div id="tr-curve"></div>
         <div class="legend" style="margin-top:10px">
-          <span><i style="background:var(--cat-1)"></i>MAE entraînement</span>
-          <span><i style="background:var(--cat-2)"></i>MAE test (jours futurs)</span>
-          <span><i style="background:var(--ink-3)"></i>run-rate naïf</span>
+          <span><i style="background:var(--cat-1)"></i>Train MAE</span>
+          <span><i style="background:var(--cat-2)"></i>Test MAE (future days)</span>
+          <span><i style="background:var(--ink-3)"></i>naive run-rate</span>
         </div>
       </div>
 
       <div class="card">
-        <h4 class="sec">Coefficients appris</h4>
-        <p class="sub">Ridge, équations normales + pivot de Gauss, écrit à la main — aucune
-        bibliothèque. Les poids sont directement lisibles : c’est un modèle qu’on peut expliquer.</p>
+        <h4 class="sec">Learned coefficients</h4>
+        <p class="sub">Ridge via normal equations and Gaussian pivoting, hand-written, no library. The weights read directly.</p>
         <div id="tr-coef"></div>
       </div>
 
       <div class="card">
-        <h4 class="sec">Résidus sur le jeu de test</h4>
-        <p class="sub">Distribution de <span class="mono">prévu − réel</span>. Centrée = pas de biais
-        systématique.</p>
+        <h4 class="sec">Residuals on held-out days</h4>
+        <p class="sub"><span class="mono">predicted − actual</span>. Centred means no systematic bias.</p>
         <div id="tr-resid"></div>
       </div>
 
       <div class="card">
-        <h4 class="sec">C3 · d’où vient l’élasticité</h4>
+        <h4 class="sec">C3 · where the elasticity comes from</h4>
         <div class="tiles" id="tr-promo"></div>
         <div class="note" style="margin-top:12px" id="tr-note"></div>
+        <div class="card">
+        <div class="note" id="m-note"></div>
       </div>
     </div>
 
-    <!-- data -->
-    <div id="v-data" class="pane" hidden>
-      <h2>Données</h2>
-      <p class="sub">Sources, périmètre et répartition des décisions.</p>
-      <div class="card">
-        <div class="tiles" id="d-tiles"></div>
-      </div>
-      <div class="card">
-        <h4 style="margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Répartition</h4>
-        <div class="bar" id="d-bar"></div>
-        <div class="legend" id="d-legend"></div>
-      </div>
-      <div class="card">
-        <table class="t"><thead><tr><th>Table</th><th class="n">Lignes</th><th>Usage</th></tr></thead>
-        <tbody id="d-tables"></tbody></table>
-      </div>
-    </div>
   </main>
 </div>
 

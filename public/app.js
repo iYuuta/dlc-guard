@@ -4,10 +4,10 @@ const fmt = n => new Intl.NumberFormat('fr-FR').format(Math.round(n));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const CLS = {
-  withdraw: { label: 'RETIRER',   icon: '✖', color: 'var(--cat-1)', n: 'À retirer' },
-  priority: { label: 'DÉMARQUER', icon: '▼', color: 'var(--cat-2)', n: 'À démarquer' },
-  review:   { label: 'CONTRÔLER', icon: '⚠', color: 'var(--cat-3)', n: 'À contrôler' },
-  monitor:  { label: 'IGNORER',   icon: '✓', color: 'var(--cat-4)', n: 'Ignorés' },
+  withdraw: { label: 'WITHDRAW',  icon: '✖', color: 'var(--cat-1)', n: 'Withdraw' },
+  priority: { label: 'MARK DOWN', icon: '▼', color: 'var(--cat-2)', n: 'Mark down' },
+  review:   { label: 'CHECK',     icon: '⚠', color: 'var(--cat-3)', n: 'Check' },
+  monitor:  { label: 'IGNORE',    icon: '✓', color: 'var(--cat-4)', n: 'Ignore' },
 };
 const ORDER = ['withdraw', 'priority', 'review'];
 const KEY = 'dlcguard.done.v1';
@@ -23,9 +23,9 @@ let tab = 'all', openLot = null;
 
 const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
 const stores = [...new Set(ALL.map(a => a.store_id))].sort();
-$('#f-store').innerHTML = `<option value="">Tous les magasins</option>` +
+$('#f-store').innerHTML = `<option value="">All stores</option>` +
   stores.map(s => `<option value="${s}">${s}</option>`).join('');
-$('#store-label').textContent = res.imported ? 'Données importées' : 'One Retail · frais';
+$('#store-label').textContent = res.imported ? 'Imported data' : 'One Retail · fresh';
 $('#gen').textContent = new Date(res.generatedAt).toLocaleString('fr-MA', { timeZone: 'Africa/Casablanca' });
 
 // ---------- filtering ----------
@@ -58,27 +58,27 @@ function detail(a) {
   return `<div class="detail" data-stop="1">
     <div class="cols">
       <div>
-        <h4>Décision — couche C1</h4>
-        <div class="trace">${esc(a.reason)}${a.dlc_imputed ? ' · <em>DLC estimée, action humaine requise</em>' : ''}</div>
+        <h4>Decision — layer C1</h4>
+        <div class="trace">${esc(a.reason)}${a.dlc_imputed ? ' · <em>expiry imputed — human check required</em>' : ''}</div>
       </div>
       <div>
-        <h4>Écoulement prévu — C2</h4>
+        <h4>Forecast sell-off — C2</h4>
         ${forecast ? `
-          <div class="kv"><span>Run-rate naïf</span><b>${a.naive_selloff} u</b></div>
-          <div class="kv"><span>Prévision modèle</span><b>${a.forecast_selloff} u</b></div>
+          <div class="kv"><span>Naive run-rate</span><b>${a.naive_selloff} u</b></div>
+          <div class="kv"><span>Model forecast</span><b>${a.forecast_selloff} u</b></div>
           <div class="kv"><span>Surplus</span><b>${a.excess_units} u</b></div>`
-        : `<div class="trace">Non applicable : ce lot ne passe pas par la démarque.</div>`}
+        : `<div class="trace">Not applicable — this lot is not a markdown case.</div>`}
       </div>
       <div>
-        <h4>Valeur</h4>
+        <h4>Value</h4>
         <div class="kv"><span>Stock</span><b>${fmt(a.quantity)} u</b></div>
-        <div class="kv"><span>Remise retenue</span><b>${a.markdown_pct ? '−' + a.markdown_pct + ' %' : '—'}</b></div>
-        <div class="kv"><span>MAD en jeu</span><b>${fmt(a.value_at_stake_mad)}</b></div>
+        <div class="kv"><span>Markdown applied</span><b>${a.markdown_pct ? '−' + a.markdown_pct + ' %' : '—'}</b></div>
+        <div class="kv"><span>MAD at stake</span><b>${fmt(a.value_at_stake_mad)}</b></div>
       </div>
     </div>
     <div class="act">
-      <button class="btn primary" data-do="${esc(a.lot_id)}">${done.has(a.lot_id) ? '↺ Rouvrir' : '✓ Marquer traité'}</button>
-      <button class="btn" data-close="1">Fermer</button>
+      <button class="btn primary" data-do="${esc(a.lot_id)}">${done.has(a.lot_id) ? '↺ Reopen' : '✓ Mark done'}</button>
+      <button class="btn" data-close="1">Close</button>
     </div>
   </div>`;
 }
@@ -104,7 +104,7 @@ function renderTabs(rows) {
   const counts = { all: open.length };
   for (const k of ORDER) counts[k] = open.filter(a => a.cls === k).length;
   $('#tabs').innerHTML =
-    `<button class="tab ${tab === 'all' ? 'on' : ''}" data-tab="all">Tout <b>${counts.all}</b></button>` +
+    `<button class="tab ${tab === 'all' ? 'on' : ''}" data-tab="all">All <b>${counts.all}</b></button>` +
     ORDER.map(k => `<button class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">
       <i style="background:${CLS[k].color}"></i>${CLS[k].n} <b>${counts[k]}</b></button>`).join('');
 }
@@ -118,11 +118,11 @@ function render() {
   rows = sorted(rows);
 
   $('#rows').innerHTML = rows.length ? rows.map(row).join('')
-    : `<div class="empty">${showDone ? 'Aucun lot traité pour l’instant.'
-        : 'File vide — tous les lots de ce filtre sont traités. 🎉'}</div>`;
+    : `<div class="empty">${showDone ? 'Nothing marked done yet.'
+        : 'Queue clear — every lot in this filter is handled.'}</div>`;
 
   const total = ALL.length, d = ALL.filter(a => done.has(a.lot_id)).length;
-  $('#prog-text').textContent = `${d} / ${total} traités`;
+  $('#prog-text').textContent = `${d} / ${total} done`;
   $('#prog-bar').style.width = (total ? (d / total) * 100 : 0) + '%';
   $('#n-work').textContent = total - d;
   $('#n-done').textContent = d;
@@ -131,17 +131,18 @@ function render() {
 // ---------- views ----------
 function route() {
   const v = (location.hash.replace('#/', '') || 'worklist');
-  const view = ['model', 'data', 'done', 'import', 'training'].includes(v) ? v : 'worklist';
-  $('#v-worklist').hidden = ['model', 'data', 'import', 'training'].includes(view);
-  $('#v-training').hidden = view !== 'training';
+  const view = ['model','done','import','dash'].includes(v) ? v : 'worklist';
+  $('#v-worklist').hidden = ['model','import','dash'].includes(view);
+  $('#v-dash').hidden = view !== 'dash';
   $('#v-model').hidden = view !== 'model';
-  $('#v-data').hidden = view !== 'data';
   $('#v-import').hidden = view !== 'import';
   for (const a of document.querySelectorAll('nav.side a'))
     a.classList.toggle('on', a.dataset.v === view);
   if (view === 'model') renderModel();
   if (view === 'data') renderData();
-  if (view === 'training') renderTraining();
+  if (view === 'model') renderTraining();
+  if (view === 'dash') renderDash();
+  if (view === 'import') renderData();
   render();
 }
 
@@ -150,13 +151,13 @@ const tile = (l, v, e) => `<div class="tile"><small>${l}</small><strong>${v}</st
 async function renderModel() {
   $('#m-c1').innerHTML = [
     tile('Macro F1', M.macroF1 === null ? '—' : M.macroF1.toFixed(4),
-         M.macroF1 === null ? 'données importées · pas de labels' : 'sur ' + fmt(res.scope.lots) + ' lots'),
-    tile('Référence', M.baselineMacroF1.toFixed(4), 'contrôle systématique'),
-    tile('Contrôles supprimés', M.controlsRemovedPct + ' %', fmt(M.actionable) + ' lots à traiter'),
-    tile('Lots sans DLC', fmt(M.imputedLots), 'forcés en contrôle humain'),
+         M.macroF1 === null ? 'imported data · no labels' : 'across ' + fmt(res.scope.lots) + ' lots'),
+    tile('Baseline', M.baselineMacroF1.toFixed(4), 'systematic human check'),
+    tile('Checks eliminated', M.controlsRemovedPct + ' %', fmt(M.actionable) + ' lots to handle'),
+    tile('Lots with no expiry', fmt(M.imputedLots), 'forced to human check'),
   ].join('');
   if (res.imported) { $('#m-perclass').innerHTML =
-      `<tr><td colspan="5" style="color:var(--ink-3)">Jeu importé : aucune cible fournie, le score officiel ne s’applique pas.</td></tr>`;
+      `<tr><td colspan="5" style="color:var(--ink-3)">Imported data has no labels, so the official score does not apply.</td></tr>`;
   } else try {
     const rep = await fetch('/data/benchmark-report.json').then(r => r.json());
     $('#m-perclass').innerHTML = rep.metrics.perClass.map(c => `<tr>
@@ -165,51 +166,89 @@ async function renderModel() {
       <td class="n">${c.recall.toFixed(4)}</td><td class="n">${fmt(c.support)}</td></tr>`).join('');
   } catch { $('#m-perclass').innerHTML = ''; }
   $('#m-c2').innerHTML = [
-    tile('MAE run-rate naïf', M.demand ? M.demand.naive.toFixed(2) : '—', 'unités/jour · la règle seule'),
+    tile('MAE naive run-rate', M.demand ? M.demand.naive.toFixed(2) : '—', 'units/day · the rule alone'),
     tile('MAE modèle', M.demand ? M.demand.model.toFixed(2) : '—',
-         M.demand ? `unités/jour · <b>+${M.demand.gainPct} %</b>` : 'importez inventory_daily + products + stores'),
-    tile('Lift promo observé', '×' + M.promoLift.toFixed(2), 'promo vs hors promo'),
-    tile('Vendues sous le coût', fmt(M.belowCostUnits), 'coût engagé · vendre > jeter'),
+         M.demand ? `units/day · <b>+${M.demand.gainPct} %</b>` : 'import inventory_daily + products + stores'),
+    tile('Observed promo lift', '×' + M.promoLift.toFixed(2), 'promo vs non-promo'),
+    tile('Sold below cost', fmt(M.belowCostUnits), 'cost is sunk · selling beats wasting'),
   ].join('');
-  $('#m-note').innerHTML = `<strong>Le 1.0000 prouve une implémentation correcte, pas une percée prédictive.</strong>
-    Les étiquettes suivent une règle DLC de référence que C1 applique exactement.
-    La seule performance apprise est C2${M.demand ? ` (+${M.demand.gainPct} %)` : ''}, et c’est elle qui produit les dirhams.
-    <strong>${fmt(M.sunkMad)} MAD</strong> sont déjà perdus avant le tri : le levier est à la commande.`;
+  $('#m-note').innerHTML = `<strong>The 1.0000 proves a correct implementation, not a predictive breakthrough.</strong>
+    The labels follow a reference expiry rule that C1 applies exactly. The only learned performance is
+    C2${M.demand ? ` (+${M.demand.gainPct} %)` : ''}, and that is what produces the dirhams.
+    <strong>${fmt(M.sunkMad)} MAD</strong> is already lost before triage runs — that lever is ordering, not the shelf.`;
 }
 
 function renderData() {
-  $('#d-tiles').innerHTML = [
-    tile('Lots analysés', fmt(res.scope.lots), `${res.scope.from} → ${res.scope.to}`),
-    tile('Magasins', res.scope.stores, res.scope.skus + ' SKU frais'),
-    tile('Historique', fmt(res.scope.historyRows), 'observations · 84 jours'),
-    tile('Perte évitée', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' unités sauvées'),
+  const t = $('#d-tables'); if (!t) return;
+  t.innerHTML = (res.tables || []).map(([n, rows, use]) =>
+    `<tr><td class="mono">${esc(n)}</td><td class="n">${fmt(rows)}</td><td>${esc(use)}</td></tr>`).join('')
+    || `<tr><td colspan="3" style="color:var(--ink-3)">Imported dataset.</td></tr>`;
+}
+
+
+function renderDash() {
+  const A = res.analytics;
+  if (!A) { $('#dh-kpi').innerHTML = `<div class="tile"><small>Indisponible</small><strong>—</strong>
+    <em>Aggregates are not computed for imported data.</em></div>`;
+    for (const i of ['#dh-store','#dh-sku','#dh-day','#dh-class','#dh-table','#dh-day-legend']) $(i).innerHTML='';
+    return; }
+  const totalMad = A.byStore.reduce((s, r) => s + r.mad, 0);
+  $('#dh-kpi').innerHTML = [
+    tile('Total value at stake', fmt(totalMad) + ' MAD', fmt(M.actionable) + ' lots to handle'),
+    tile('Loss avoided', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' units saved'),
+    tile('Revenue recovered', fmt(M.recoveredMad) + ' MAD', 'after markdown'),
+    tile('Already lost', fmt(M.sunkMad) + ' MAD', 'expired · lever is ordering'),
   ].join('');
-  const total = res.scope.lots;
-  const keys = ['withdraw', 'priority', 'review', 'monitor'];
-  $('#d-bar').innerHTML = keys.map(k => {
-    const n = res.counts[k], pct = (n / total) * 100;
-    return `<div style="flex:${n};background:${CLS[k].color}" title="${CLS[k].label} — ${fmt(n)} (${pct.toFixed(1)} %)"></div>`;
-  }).join('');
-  $('#d-legend').innerHTML = keys.map(k =>
-    `<span><i style="background:${CLS[k].color}"></i>${CLS[k].label} — ${fmt(res.counts[k])} (${((res.counts[k] / total) * 100).toFixed(1)} %)</span>`).join('');
-  $('#d-tables').innerHTML = (res.tables || []).map(([t, n, u]) =>
-    `<tr><td class="mono">${esc(t)}</td><td class="n">${fmt(n)}</td><td>${esc(u)}</td></tr>`).join('')
-    || `<tr><td colspan="3" style="color:var(--ink-3)">Jeu importé.</td></tr>`;
+
+  const hbars = (rows, labelOf, valueOf, color = 'var(--cat-1)') => {
+    const mx = Math.max(...rows.map(valueOf)) || 1;
+    return `<div class="hbars">` + rows.map(r => `
+      <div class="hbar"><span class="lab">${esc(labelOf(r))}</span>
+        <span class="tr"><i style="width:${(valueOf(r)/mx)*100}%;background:${color}"
+          title="${esc(labelOf(r))} — ${fmt(valueOf(r))} MAD"></i></span>
+        <span class="vv">${fmt(valueOf(r))}</span></div>`).join('') + `</div>`;
+  };
+  $('#dh-store').innerHTML = hbars(A.byStore, r => r.store, r => r.mad);
+  $('#dh-sku').innerHTML   = hbars(A.bySku.slice(0, 10), r => `${r.name} · ${r.sku}`, r => r.mad, 'var(--cat-3)');
+
+  // stacked columns by day
+  const keys = ['withdraw','priority','review'];
+  const dayMax = Math.max(...A.byDay.map(d => d.mad)) || 1;
+  $('#dh-day').innerHTML = `<div class="cols-chart">` + A.byDay.map(d => {
+    const h = (d.mad / dayMax) * 100, tot = keys.reduce((s,k)=>s+d[k],0) || 1;
+    return `<div class="col" title="${d.day} — ${fmt(d.mad)} MAD · ${d.actionable} lots">` +
+      keys.map(k => `<i style="height:${h * (d[k]/tot)}%;background:${CLS[k].color}"></i>`).join('') + `</div>`;
+  }).join('') + `</div><div class="cols-x">${A.byDay.map(d => `<span>${d.day.slice(8)}</span>`).join('')}</div>`;
+  $('#dh-day-legend').innerHTML = keys.map(k =>
+    `<span><i style="background:${CLS[k].color}"></i>${CLS[k].label}</span>`).join('') +
+    `<span style="color:var(--ink-3)">height = MAD at stake · axis = day of November</span>`;
+
+  const cm = Math.max(...A.byClass.map(c => c.mad)) || 1;
+  $('#dh-class').innerHTML = `<div class="hbars">` + A.byClass.filter(c => c.cls !== 'monitor')
+    .sort((a,b) => b.mad - a.mad).map(c => `
+      <div class="hbar"><span class="lab"><span class="badge b-${c.cls}"><i>${CLS[c.cls].icon}</i>${CLS[c.cls].label}</span></span>
+        <span class="tr"><i style="width:${(c.mad/cm)*100}%;background:${CLS[c.cls].color}"
+          title="${CLS[c.cls].label} — ${fmt(c.mad)} MAD sur ${fmt(c.lots)} lots"></i></span>
+        <span class="vv">${fmt(c.mad)}</span></div>`).join('') + `</div>`;
+
+  $('#dh-table').innerHTML = A.byStore.map(r => `<tr><td>${esc(r.store)}</td>
+    <td class="n">${fmt(r.actionable)}</td><td class="n">${fmt(r.excess)} u</td>
+    <td class="n">${fmt(r.avoided)}</td><td class="n">${fmt(r.mad)}</td></tr>`).join('');
 }
 
 function renderTraining() {
   const T = M.training;
   if (!T) {
     $('#tr-setup').innerHTML = `<div class="tile"><small>Indisponible</small><strong>—</strong>
-      <em>Importez inventory_daily + products + stores pour entraîner C2.</em></div>`;
+      <em>Import inventory_daily + products + stores to train C2.</em></div>`;
     for (const id of ['#tr-curve', '#tr-coef', '#tr-resid', '#tr-promo']) $(id).innerHTML = '';
     $('#tr-note').innerHTML = ''; return;
   }
   $('#tr-setup').innerHTML = [
-    tile('Observations', fmt(T.rows), '84 jours · 6 magasins · 60 SKU'),
-    tile('Entraînement', fmt(T.trainRows), 'jours < ' + T.cutDate),
-    tile('Test', fmt(T.testRows), 'jours ≥ ' + T.cutDate + ' · jamais vus'),
-    tile('Variables', T.features.length, 'jour, promo, prix, demande, trafic'),
+    tile('Observations', fmt(T.rows), '84 days · 6 stores · 60 SKU'),
+    tile('Train', fmt(T.trainRows), 'days before ' + T.cutDate),
+    tile('Test', fmt(T.testRows), 'days from ' + T.cutDate + ' · never seen'),
+    tile('Features', T.features.length, 'weekday, promo, price, demand, traffic'),
   ].join('');
 
   // learning curve
@@ -260,14 +299,14 @@ function renderTraining() {
      <div class="hist-x">${T.residuals.map(b => `<span>${lbl(b)}</span>`).join('')}</div>`;
 
   $('#tr-promo').innerHTML = [
-    tile('Jours hors promo', fmt(T.promo.offDays), T.promo.offMean + ' unités/jour'),
-    tile('Jours en promo', fmt(T.promo.onDays), T.promo.onMean + ' unités/jour'),
-    tile('Lift mesuré', '×' + M.promoLift.toFixed(2), 'rapport des deux moyennes'),
+    tile('Non-promo days', fmt(T.promo.offDays), T.promo.offMean + ' units/day'),
+    tile('Promo days', fmt(T.promo.onDays), T.promo.onMean + ' units/day'),
+    tile('Measured lift', '×' + M.promoLift.toFixed(2), 'ratio of the two means'),
   ].join('');
-  $('#tr-note').innerHTML = `<strong>Limite assumée.</strong> Le flag
-    <span class="mono">promo</span> est binaire : l’historique ne dit pas de combien était la remise.
-    Nous attribuons le lift ×${M.promoLift.toFixed(2)} à une remise de référence de 20 % et
-    interpolons linéairement. C’est une hypothèse, pas une courbe d’élasticité mesurée.`;
+  $('#tr-note').innerHTML = `<strong>Stated assumption.</strong> The
+    <span class="mono">promo</span> flag is binary — the history never says how deep the discount was.
+    We attribute the ×${M.promoLift.toFixed(2)} lift to a 20 % reference discount and interpolate
+    linearly. That is an assumption, not a measured elasticity curve.`;
 }
 
 // ---------- events ----------
@@ -296,7 +335,7 @@ $('#tabs').addEventListener('click', e => {
 });
 for (const id of ['#f-store', '#f-sort', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
 $('#reset').onclick = () => {
-  if (confirm('Réinitialiser la journée ? Tous les lots repassent en « à traiter ».')) {
+  if (confirm('Reset the day? Every lot goes back to the queue.')) {
     done = new Set(); save(); render();
   }
 };
@@ -320,15 +359,15 @@ function toCsvRows(rows) {
 // ---------- import view ----------
 const staged = new Map();          // kind -> {name, rows}
 let lastRun = null;
-const KINDS = { evaluation_inputs: 'entrées d’évaluation', fresh_lots: 'fresh_lots',
+const KINDS = { evaluation_inputs: 'evaluation inputs', fresh_lots: 'fresh_lots',
   inventory_daily: 'inventory_daily', products: 'products', stores: 'stores',
-  predictions_template: 'modèle de prédictions (vide)', shelf_audits: 'shelf_audits', unknown: 'non reconnu' };
+  predictions_template: 'blank predictions template', shelf_audits: 'shelf_audits', unknown: 'unrecognised' };
 
 function drawStaged() {
   const out = [...staged.entries()].map(([kind, f]) => {
     const usable = !['unknown', 'predictions_template'].includes(kind);
     return `<div class="file"><span class="k ${usable ? 'ok' : 'no'}">${esc(KINDS[kind] || kind)}</span>
-      <span class="nm">${esc(f.name)}</span><span class="rc">${fmt(f.rows.length)} lignes</span></div>`;
+      <span class="nm">${esc(f.name)}</span><span class="rc">${fmt(f.rows.length)} rows</span></div>`;
   });
   $('#imp-files').innerHTML = out.length ? `<div class="filelist">${out.join('')}</div>` : '';
   $('#imp-actions').hidden = !out.length;
@@ -344,15 +383,15 @@ async function ingest(fileList) {
   for (const f of fileList) {
     try {
       const parsed = await readFile(f);
-      if (parsed.kind === 'unknown') errs.push(`${esc(f.name)} : format non reconnu.`);
+      if (parsed.kind === 'unknown') errs.push(`${esc(f.name)}: unrecognised format.`);
       else if (parsed.kind === 'predictions_template')
-        errs.push(`${esc(f.name)} : c’est le modèle de prédictions vide, pas une source de données.`);
+        errs.push(`${esc(f.name)}: that is the blank predictions template, not a data source.`);
       staged.set(parsed.kind, parsed);
     } catch (e) { errs.push(esc(e.message)); }
   }
   drawStaged();
   say(errs.length ? errs.join('<br>') : '', 'err');
-  if (!errs.length && staged.size) say(`${staged.size} table(s) prête(s).`, 'ok');
+  if (!errs.length && staged.size) say(`${staged.size} table(s) ready.`, 'ok');
 }
 
 const drop = $('#drop');
@@ -371,18 +410,18 @@ $('#imp-run').onclick = () => {
     $('#imp-result').hidden = false;
     $('#imp-reset').hidden = false;
     $('#imp-tiles').innerHTML = [
-      tile('Lots triés', fmt(lastRun.scope.lots), 'couches : ' + lastRun.layers.join(' + ')),
-      tile('À traiter', fmt(M.actionable), M.controlsRemovedPct + ' % de contrôles supprimés'),
-      tile('Perte évitée', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' unités sauvées'),
-      tile('Sans DLC', fmt(M.imputedLots), 'forcés en contrôle humain'),
+      tile('Lots triaged', fmt(lastRun.scope.lots), 'layers: ' + lastRun.layers.join(' + ')),
+      tile('To handle', fmt(M.actionable), M.controlsRemovedPct + ' % of checks eliminated'),
+      tile('Loss avoided', fmt(M.avoidedWasteMad) + ' MAD', fmt(M.savedUnits) + ' units saved'),
+      tile('No expiry', fmt(M.imputedLots), 'forced to human check'),
     ].join('');
     const full = lastRun.layers.includes('C2');
     $('#imp-note').innerHTML = full
-      ? `Les quatre couches ont tourné : prévision de demande et élasticité incluses.`
-      : `<strong>C2 non exécutée.</strong> Sans <span class="mono">inventory_daily</span> +
-         <span class="mono">products</span> + <span class="mono">stores</span>, l’écoulement retombe sur le
-         run-rate observé et l’élasticité utilise le lift de référence (×${REF.metrics.promoLift}). Le tri C1 reste exact.`;
-    say(`Tri terminé : ${fmt(lastRun.scope.lots)} lots.`, 'ok');
+      ? `All four layers ran, forecast and elasticity included.`
+      : `<strong>C2 did not run.</strong> Without <span class="mono">inventory_daily</span> +
+         <span class="mono">products</span> + <span class="mono">stores</span>, sell-off falls back to the
+         observed run-rate and elasticity uses the reference lift (×${REF.metrics.promoLift}). C1 stays exact.`;
+    say(`Triage complete: ${fmt(lastRun.scope.lots)} lots.`, 'ok');
   } catch (e) { say(esc(e.message), 'err'); $('#imp-result').hidden = true; }
 };
 $('#imp-go').onclick = () => { location.hash = '#/worklist'; };
@@ -390,7 +429,7 @@ $('#imp-dl').onclick = () => download(lastRun.predictionsCsv, 'hns-fresh-predict
 $('#imp-dl-plan').onclick = () => download(toCsvRows(lastRun.actions), 'dlc-guard-plan.csv');
 $('#imp-reset').onclick = () => {
   useDataset(REF); $('#imp-result').hidden = true; $('#imp-reset').hidden = true;
-  staged.clear(); drawStaged(); say('Jeu de référence rétabli.', 'ok'); route();
+  staged.clear(); drawStaged(); say('Reference dataset restored.', 'ok'); route();
 };
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
