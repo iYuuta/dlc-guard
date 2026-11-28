@@ -9,10 +9,11 @@ const evidence = reference.decisionEvidence;
 const lot = id => reference.actions.find(a => a.lot_id === id);
 const close = (actual, expected, tolerance = 0.01) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} ≠ ${expected}`);
 
-test('revenue-first pricing recommends 10% while retaining the 15% clearance comparison', () => {
+test('waste-first pricing recommends 15% to clear the real lot without a deeper discount', () => {
   const e = explainDiscount(lot('L1668'), evidence);
-  assert.equal(e.recommended.percent, 10);
-  close(e.recommended.revenue, 956.41);
+  assert.equal(e.recommended.percent, 15);
+  assert.equal(e.recommended.leftover, 0);
+  close(e.recommended.revenue, 927.24);
   assert.equal(e.minimumClearance.percent, 15);
   assert.equal(e.minimumClearance.sold, 12);
   assert.equal(e.stronger.percent, 30);
@@ -24,7 +25,7 @@ test('the revenue-first alternative can leave stock; marginal revenue reconciles
   const e = explainDiscount(lot('L1668'), evidence);
   assert.equal(e.bestRevenue.percent, 10);
   close(e.bestRevenue.leftover, 0.309409, 0.00001);
-  close(e.recommended.revenue - e.minimumClearance.revenue, 29.17);
+  close(e.bestRevenue.revenue - e.recommended.revenue, 29.17);
   assert.equal(e.revenueTradeoff.from, 10);
   assert.equal(e.revenueTradeoff.to, 15);
   close(e.revenueTradeoff.extraSalesRevenue - e.revenueTradeoff.priceReductionCost, e.revenueTradeoff.netRevenueChange, 1e-8);
@@ -34,12 +35,15 @@ test('the revenue-first alternative can leave stock; marginal revenue reconciles
 test('a 50% cap is never presented as guaranteed clearance', () => {
   const e = explainDiscount(lot('L2665'), evidence);
   assert.equal(e.minimumClearance, null);
-  assert.equal(e.recommended.percent, 30);
-  assert.ok(e.recommended.leftover > 9);
+  assert.equal(e.recommended.percent, 50);
+  assert.ok(e.recommended.leftover > 8);
   const cap = e.scenarios.find(s => s.percent === 50);
   assert.ok(cap.leftover > 8);
-  assert.ok(e.recommended.revenue > cap.revenue);
-  assert.match(e.tradeoff, /remaining stock/);
+  assert.equal(e.recommended.leftover, cap.leftover);
+  assert.ok(e.bestRevenue.revenue > e.recommended.revenue);
+  assert.ok(e.bestRevenue.leftover > e.recommended.leftover);
+  assert.match(e.summary, /not guaranteed/);
+  assert.match(e.tradeoff, /prioritises reducing waste/);
 });
 
 test('no discount sells no more than the available stock', () => {
@@ -93,11 +97,13 @@ test('discount scenarios preserve stock bounds and reconcile revenue for every p
   }
 });
 
-test('every published recommendation maximises scenario revenue and never undercuts no discount', () => {
+test('every published recommendation minimises leftovers and chooses the smallest equally effective discount', () => {
   for (const a of reference.actions.filter(a => a.cls === 'priority')) {
     const e = explainDiscount(a, evidence);
-    assert.equal(e.recommended.percent, e.bestRevenue?.percent ?? 0, a.lot_id);
-    for (const s of e.scenarios) assert.ok(e.recommended.revenue >= s.revenue - 1e-7, a.lot_id);
+    const minimumLeft = Math.min(...e.scenarios.map(s => s.leftover));
+    const firstMinimum = e.scenarios.find(s => s.leftover <= minimumLeft + 1e-7);
+    close(e.recommended.leftover, minimumLeft, 1e-7);
+    assert.equal(e.recommended.percent, firstMinimum.percent, a.lot_id);
     const rate = markdownPct(Math.max(0, a.quantity - a.forecast_base_units), a.forecast_base_units, evidence.lift, a.unit_price);
     close(rate * 100, a.markdown_pct, 1e-7);
   }
@@ -113,7 +119,7 @@ test('zero demand, missing price, and non-positive lift never trigger an unjusti
 test('dashboard gain is demand-capped incremental revenue, not all surplus valued as sold', () => {
   const summary = pricingSummary(reference.actions, evidence);
   close(summary.incrementalRevenue, summary.recommendedRevenue - summary.baselineRevenue, 1e-7);
-  close(summary.incrementalRevenue, 11015.59);
+  close(summary.incrementalRevenue, 8207.42);
   close(summary.extraUnits, summary.recommendedSold - summary.baselineSold, 1e-7);
   assert.equal(summary.comparedLots, 326);
   assert.notEqual(Math.round(summary.incrementalRevenue), reference.metrics.recoveredMad);
@@ -122,8 +128,8 @@ test('dashboard gain is demand-capped incremental revenue, not all surplus value
 test('stock-at-risk comparison values only projected leftovers at purchase cost', () => {
   const summary = pricingSummary(reference.actions, evidence);
   close(summary.baselineStockCost, 48880.46);
-  close(summary.recommendedStockCost, 27909.75);
-  close(summary.stockCostReduction, 20970.72);
+  close(summary.recommendedStockCost, 19833.21);
+  close(summary.stockCostReduction, 29047.25);
   close(summary.stockCostReduction, summary.baselineStockCost - summary.recommendedStockCost, 1e-7);
   assert.equal(summary.costedLots, 326);
   const e = explainDiscount(lot('L1668'), evidence);

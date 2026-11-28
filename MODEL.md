@@ -172,15 +172,16 @@ Lift = 8.46 / 5.53 = **×1.53**.
 ### From lift to a discount
 
 For each discount in 0%, 5%, …, 50%, estimate demand using the assumed lift,
-cap expected sold units at available stock, and multiply by the unit price rounded
-to cents. Choose the highest projected **whole-lot sales revenue**. Ties favour
-the smaller discount. Missing price, zero base demand or non-positive lift does
+cap expected sold units at available stock, and choose the **fewest projected
+leftovers**. Ties favour the smaller discount. Revenue is calculated at rounded
+unit prices, but is a secondary comparison rather than the primary objective. Missing price, zero base demand or non-positive lift does
 not justify a positive discount.
 
 The response attributes the aggregate ×1.53 promo lift to a notional 20%
 reference discount. It is an assumption, not measured product-specific elasticity.
-Revenue does not include disposal costs or a financial penalty for leftovers;
-the policy can therefore prefer leaving stock over a deeper discount.
+The waste objective does not invent a disposal fee. It prioritises clearing units,
+even when this earns less revenue than a smaller discount. The 50% cap can still
+leave stock; zero base demand cannot become sales through discounting.
 
 ### Explaining a recommendation in the app
 
@@ -207,8 +208,8 @@ unit_price   = original_price × (1 − d), rounded to cents
 revenue      = expected_sold × unit_price
 ```
 
-The page recommends the highest-revenue step and separately identifies the
-minimum clearance step. Expected fractional units remain in the financial math.
+The page recommends the smallest step that achieves the minimum projected
+leftovers, and separately identifies the highest-revenue alternative. Expected fractional units remain in the financial math.
 For display, sold units are rounded down and leftovers equal whole stock minus
 that count; this avoids falsely showing full clearance. For example, 1.4/10.6
 is displayed as 1 expected sold and 11 left. A short caption explains the rounding.
@@ -222,8 +223,8 @@ forecast demand is not presented as evidence that a discount will create sales.
 | Discount | Expected sold | Leftover | Unit price | Whole-lot revenue |
 |---|---:|---:|---:|---:|
 | 0% | 9.25 | 2.75 | 90.90 MAD | 840.42 MAD |
-| 10% — recommended | 11.69 | 0.31 | 81.81 MAD | 956.41 MAD |
-| 15% — clearance alternative | 12.00 | 0.00 | 77.27 MAD | 927.24 MAD |
+| 10% — revenue alternative | 11.69 | 0.31 | 81.81 MAD | 956.41 MAD |
+| 15% — recommended | 12.00 | 0.00 | 77.27 MAD | 927.24 MAD |
 | 30% | 12.00 | 0.00 | 63.63 MAD | 763.56 MAD |
 
 15% is the first step expected to clear all 12 units. 30% clears the same stock
@@ -234,29 +235,34 @@ but collects 163.68 MAD less. 10% leaves about 0.31 units on average but models
 
 That does not prove that keeping leftovers is the right business choice. This
 revenue comparison does not price disposal costs or the environmental cost of
-waste. A clearance objective can reasonably select 15%; a revenue-first objective
+waste. The current waste-first objective selects 15%; the revenue-first alternative
 selects 10% **under these assumptions**. Neither is a measured result.
 
-The dashboard now shows **11,015.59 MAD projected additional revenue**:
-94,567.63 MAD at recommended prices minus 83,552.04 MAD with no discount.
-Both scenarios cap sales at forecast demand and stock and include the lower
-price on units that would sell anyway. These are sums of independent scenarios;
-shared store/SKU demand is not reconciled across lots.
+The overview shows **projected expiry loss at purchase cost**, not a revenue
+headline: 48,880.46 MAD without discounts versus 19,833.21 MAD with the waste-first
+recommendations, a reduction of 29,047.25 MAD (about 59%). Whole-MAD display values
+are 48,880, 19,833 and 29,047, so the visible subtraction balances.
+These sum independent scenarios; shared store/SKU demand is not reconciled.
 
 ### The resulting spread
 
 | Discount | Lots |
 |---|---:|
-| 0% — Keep price | 85 |
-| 5% | 21 |
-| 10% | 16 |
-| 15% | 18 |
-| 20% | 18 |
-| 25% | 12 |
-| 30% | 156 |
+| 0% — Keep price | 81 |
+| 5% | 15 |
+| 10% | 17 |
+| 15% | 16 |
+| 20% | 17 |
+| 25% | 13 |
+| 30% | 12 |
+| 35% | 11 |
+| 40% | 12 |
+| 45% | 13 |
+| 50% | 119 |
 
-The 50% cap remains available for previews; none of the current revenue-optimal
-recommendations uses it. The official priority class still has 326 records.
+The official priority class still has 326 records; 245 receive a positive discount.
+The cap is used when a smaller step would leave more stock. It does not guarantee
+full clearance. A no-demand lot receives no price cut and requires staff review.
 
 ---
 
@@ -273,7 +279,7 @@ recommendations uses it. The official priority class still has 326 records.
 
 ## 6. How every money figure is computed
 
-### Projected additional revenue — 11,015.59 MAD
+### Secondary revenue comparison — 8,207.42 MAD
 
 ```text
 baseline revenue = sum(min(stock, base forecast) x original unit price)
@@ -282,7 +288,7 @@ additional revenue = recommended revenue - baseline revenue
 ```
 
 Across the 326 independent priority snapshots: baseline **83,552.04 MAD**;
-recommended **94,567.63 MAD**; additional **11,015.59 MAD**. Purchase cost is
+recommended **91,759.46 MAD**; additional **8,207.42 MAD**. Purchase cost is
 already committed in both scenarios. This is projected sales revenue, not profit.
 Disposal, extra handling, cannibalisation and tax are not modelled. A real pilot
 must establish actual sales; these totals reuse store/SKU forecasts per lot.
@@ -290,7 +296,7 @@ must establish actual sales; these totals reuse store/SKU forecasts per lot.
 ### Legacy stock valuations — not revenue gains
 
 The payload retains 1,084 modelled surplus units at 48,880 MAD purchase cost.
-`recoveredMad` is now 51,559 MAD, the value of **all** surplus at the new prices
+`recoveredMad` is now 39,924 MAD, the value of **all** surplus at the new prices
 assuming it all sells. It is not demand-capped revenue and is not used for the
 headline gain. `belowCostUnits` is a stock valuation count, not actual units sold.
 Expired stock cost remains 50,309 MAD. Do not add these quantities to the

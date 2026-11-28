@@ -11,7 +11,7 @@
 ## Where this is going
 
 The app today runs the **v0 prototype**: fixed expiry rules, a ridge forecast and a
-revenue-first discount, all in JavaScript. **v1** replaces the decision layer with a Python
+waste-first discount, all in JavaScript. **v1** replaces the decision layer with a Python
 pipeline that runs every night at 00:00 after stores close. It validates the day's data,
 forecasts demand per store and product, plans each lot's discount over its remaining days
 to maximise expected profit (below cost only on the final day), and keeps itself honest
@@ -33,7 +33,7 @@ The principle: **exact where auditability matters, learned where accuracy matter
 |---|---|---|---|
 | **C1** Triage | `core/triage.mjs` | Deterministic expiry rule → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** |
 | **C2** Demand | `core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split. Replaces the naive `daily_sales × days` run-rate | MAE **2.35**: better than a frozen last value (3.12) but only ≈4 % better than a 28-day average (2.46), and beaten by a simple no-ML average (2.22). See [PIPELINE.md §5](PIPELINE.md#5-forecaster) |
-| **C3** Markdown | `core/markdown.mjs` | Highest projected revenue over 0–50% discounts in 5% steps | lift **×1.53** |
+| **C3** Markdown | `core/markdown.mjs` | Minimum projected leftovers over 0–50% discounts; smallest discount wins ties | lift **×1.53** |
 | **C4** Guardrails | `core/triage.mjs` | Missing expiry imputed from `shelf_life_days` but **always** routed to human review | 82 lots |
 
 ### Why a rule, not a model, for C1
@@ -43,23 +43,28 @@ same data — it scores worse. Extracting the rule is the correct engineering ca
 learning it would be a mistake. The learned model is used where it genuinely adds
 something: forecasting sell-through.
 
-### Why revenue can favour leaving stock
+### Minimise waste first, then preserve the price
 
-The recommendation now maximises projected whole-lot sales revenue, rather than
-trying to clear everything. For lot L1668, **10% projects 956.41 MAD**, while
-15% clears all stock but projects **29.17 MAD less**. The page keeps both options
-visible. Revenue is not profit; disposal costs and cannibalisation are not modelled.
+The recommendation minimises projected unsold units. When several rates clear
+the same stock, it chooses the smallest discount. L1668 now recommends **15%**,
+projecting all 12 units sold. The 10% revenue alternative earns 29.17 MAD more
+but leaves stock; 30% clears no more than 15% and earns 163.68 MAD less.
+If no step clears the lot, choose the fewest leftovers within the 50% cap.
+Zero demand, missing price or unsupported response requires review, not an
+invented selling benefit.
 
 ## Results
 
 | Evidence | Value |
 |---|---|
 | Reference rule workload | 600 non-monitor records out of 3,288; not measured staff time |
-| Pricing decisions | 241 positive discounts; 85 Keep price |
+| Pricing decisions | 245 positive discounts; 81 Keep price |
 | No-discount scenario revenue | 83,552.04 MAD |
-| Recommended-price scenario revenue | 94,567.63 MAD |
-| **Projected additional revenue** | **11,015.59 MAD** |
-| Extra projected units sold | 484.76 (unrounded model average) |
+| Recommended-price scenario revenue | 91,759.46 MAD |
+| Projected additional revenue (secondary) | 8,207.42 MAD |
+| **Projected expiry loss: without / with discounts** | **48,880.46 / 19,833.21 MAD** |
+| **Projected expiry loss avoided** | **29,047.25 MAD (about 59%)** |
+| Extra projected units sold | 674.87 (unrounded model average) |
 
 These sum independent lot scenarios under an assumed promotion response. Shared
 store/SKU demand is not allocated across lots; this is not a validated network
@@ -91,8 +96,8 @@ two cannot drift.
 
 Hover or focus a price for the reason behind it. Click a product to open its
 lot page: prior store/SKU sales, the forecast before expiry, and a 0–50% discount
-comparison. The **highest projected revenue** is recommended; the clearance
-option and its revenue cost remain visible. Sold counts are rounded down for
+comparison. The **lowest projected waste** is recommended; a revenue-first
+alternative and its extra leftovers remain visible. Sold counts are rounded down for
 whole-unit planning, and leftovers are the remaining stock. Monetary forecasts
 retain the unrounded expected sales. Column headings toggle ascending/descending
 sort, with unknown values kept last. The response curve is an assumption, not a

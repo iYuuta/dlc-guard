@@ -1,4 +1,4 @@
-// Revenue-first recommendations, clearance comparisons and historical evidence.
+// Waste-first recommendations, revenue comparisons and historical evidence.
 import { EXPIRY_DAY_FRACTION } from './demand.mjs';
 import { REFERENCE_DISCOUNT, MAX_MARKDOWN } from './markdown.mjs';
 export { REFERENCE_DISCOUNT };
@@ -71,22 +71,24 @@ export function explainDiscount(a, evidence) {
   const stronger = scenarios.find(s => s.percent >= Math.max(30, a.markdown_pct + 15));
   let summary;
   if (a.forecast_base_units === 0) summary = 'No sales are forecast before expiry. A discount cannot create modelled demand; a staff review is needed.';
-  else if (!bestRevenue) summary = 'Add a valid unit price to compare projected revenue. Review this recommendation manually.';
-  else if (recommended.percent === 0 && recommended.clears) summary = `The forecast already covers the stock. Keeping the current price gives the highest projected revenue.`;
-  else summary = `${n(recommended.percent)}% gives the highest projected sales revenue among 0–50% discounts in 5% steps.`;
-  const clearanceAlternative = minimumClearance && minimumClearance.percent > recommended.percent ? minimumClearance : null;
-  const comparison = clearanceAlternative || stronger;
-  const tradeoff = clearanceAlternative && recommended.revenue !== null
-    ? `Clearing the whole lot at ${n(clearanceAlternative.percent)}% would bring ${mad(recommended.revenue - clearanceAlternative.revenue)} MAD less. The recommendation favours revenue and may leave stock.`
-    : bestRevenue ? 'Deeper discounts do not improve projected revenue. Any remaining stock still needs a staff decision.'
-    : 'A revenue comparison needs a positive sales forecast and a supplied unit price.';
-  const revenueTradeoff = comparison && bestRevenue && comparison.percent > recommended.percent
-      && comparison.revenue < recommended.revenue - 0.01
-    ? { from: recommended.percent, to: comparison.percent,
-        addedUnits: comparison.sold - recommended.sold,
-        extraSalesRevenue: (comparison.sold - recommended.sold) * comparison.unitPrice,
-        priceReductionCost: recommended.sold * (recommended.unitPrice - comparison.unitPrice),
-        netRevenueChange: comparison.revenue - recommended.revenue } : null;
+  else if (!bestRevenue) summary = 'Add a valid unit price before applying a discount. Review this recommendation manually.';
+  else if (recommended.percent === 0 && recommended.clears) summary = 'Forecast demand already clears the stock. No discount is needed to avoid projected waste.';
+  else if (recommended.clears) {
+    summary = `${n(recommended.percent)}% is the smallest 5% discount step expected to clear the lot before expiry.`;
+    if (stronger?.clears && recommended.revenue !== null)
+      summary += ` At ${n(stronger.percent)}%, the same stock sells for ${mad(recommended.revenue - stronger.revenue)} MAD less.`;
+  } else summary = `${n(recommended.percent)}% minimises projected leftovers within the 50% discount cap. Some stock is still expected to remain; clearance is not guaranteed.`;
+  const tradeoff = bestRevenue && bestRevenue.revenue > recommended.revenue + 0.01
+    ? `${n(bestRevenue.percent)}% projects ${mad(bestRevenue.revenue - recommended.revenue)} MAD more revenue, but leaves more stock. The recommendation prioritises reducing waste.`
+    : bestRevenue ? 'This discount minimises projected leftovers and also gives the highest projected revenue on the tested grid.'
+    : 'A price comparison needs a positive sales forecast and a supplied unit price.';
+  const revenueTradeoff = bestRevenue && bestRevenue.percent < recommended.percent
+      && bestRevenue.revenue > recommended.revenue + 0.01
+    ? { from: bestRevenue.percent, to: recommended.percent,
+        addedUnits: recommended.sold - bestRevenue.sold,
+        extraSalesRevenue: (recommended.sold - bestRevenue.sold) * recommended.unitPrice,
+        priceReductionCost: bestRevenue.sold * (bestRevenue.unitPrice - recommended.unitPrice),
+        netRevenueChange: recommended.revenue - bestRevenue.revenue } : null;
   return { available: true, scenarios, recommended, minimumClearance, bestRevenue, stronger, summary, tradeoff, revenueTradeoff };
 }
 

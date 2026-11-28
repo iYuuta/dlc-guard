@@ -104,7 +104,7 @@ function detail(a) {
   const action = {
     withdraw: ['Withdraw from sale', 'This lot is past its expiry date.'],
     priority: [discounted ? `Apply a ${a.markdown_pct}% discount` : 'Keep the current price',
-      discounted ? 'Price with the highest projected sales revenue' : 'A discount does not improve projected revenue.'],
+      discounted ? 'Price chosen to minimise projected waste' : 'No stock-clearing benefit is forecast from a discount.'],
     review: ['Check this lot', 'Confirm the expiry and stock details before taking action.'],
     monitor: ['Keep on sale', 'No action required.'],
   }[a.cls];

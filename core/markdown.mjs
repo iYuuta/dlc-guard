@@ -1,6 +1,6 @@
-// C3 — maximise projected whole-lot revenue under the assumed promo response.
+// C3 — minimise projected unsold units under the assumed promo response.
 // Evaluate 0–50% in 5% steps, using stock-capped demand and rounded unit prices.
-// Equal revenues favour the smaller discount. Leftovers have no invented penalty.
+// Equal leftovers favour the smaller discount, preserving price after clearance.
 // Purchase cost is sunk; below-cost prices are surfaced rather than forbidden.
 const num = (v, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d; };
 const isTrue = v => v === true || v === 'true' || v === '1' || v === 'True';
@@ -20,13 +20,11 @@ export function markdownPct(excess, selloff, lift, price) {
   if (![excess, selloff, lift, price].every(Number.isFinite)
       || excess <= 0 || selloff <= 0 || lift <= 1 || price <= 0) return 0;
   const quantity = excess + selloff;
-  let bestRate = 0, bestRevenue = selloff * Number(price.toFixed(2));
+  let bestRate = 0, bestSold = selloff;
   for (let percent = 5; percent <= MAX_MARKDOWN * 100; percent += 5) {
     const rate = percent / 100;
     const sold = Math.min(quantity, selloff * (1 + (lift - 1) * rate / REFERENCE_DISCOUNT));
-    const unitPrice = Number((price * (1 - rate)).toFixed(2));
-    const revenue = sold * unitPrice;
-    if (revenue > bestRevenue + 1e-7) { bestRevenue = revenue; bestRate = rate; }
+    if (sold > bestSold + 1e-7) { bestSold = sold; bestRate = rate; }
   }
   return bestRate;
 }
