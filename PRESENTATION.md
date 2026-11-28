@@ -104,10 +104,10 @@ it if the jury asks about technical depth.
 2. **Action queue** — "This is the work the manager can act on." Click a row
    to see its recommended action, expiry and stock value. Forecast details
    appear when available for discount lots. Mark a lot done; progress moves.
-3. **Model** — "The score, and the training behind it." Per-class F1 all at 1,
-   then the learning curve, the 11 learned coefficients, the residual histogram.
-   Point at the temporal split: *we train on the past and measure on the future;
-   a random split would leak the future and inflate the score.*
+3. **Model** — Follow the visual flow: past sales → demand forecast → discount
+   policy. The learned model predicts sales, not a discount percentage. Point at
+   MAE 3.12 → 2.35 (+24.7%) on later dates. Open the example lot from this page.
+   Training counts and the assumed price response are under the expandable details.
 4. **Import** — "And it works on your data, not just ours." Drop in the Data Lab
    CSVs; it runs in the browser and exports `predictions.csv` in submission format.
 

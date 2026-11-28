@@ -8,13 +8,19 @@ const CLS = {
   priority: { label: 'DISCOUNT',  icon: 'tag', color: 'var(--cat-2)', n: 'Discount' },
   review:   { label: 'CHECK',     icon: 'date', color: 'var(--cat-3)', n: 'Check' },
   monitor:  { label: 'IGNORE',    icon: 'check', color: 'var(--cat-4)', n: 'Ignore' },
+  keep:     { label: 'KEEP PRICE', icon: 'check', color: 'var(--cat-4)', n: 'Keep price' },
 };
-const ORDER = ['withdraw', 'priority', 'review'];
+const ORDER = ['priority', 'keep', 'withdraw', 'review'];
+const matchesTab = (a, key) => key === 'priority' ? a.cls === 'priority' && a.markdown_pct > 0
+  : key === 'keep' ? a.cls === 'priority' && !a.markdown_pct : a.cls === key;
 const KEY = 'dlcguard.done.v1';
+const pendingCompletions = new Set(), completionTimers = new Map();
+let toastTimer = null, undoAction = null;
 
 import { readFile, run as runPipeline } from '/import.mjs';
 import { explainDiscount } from '/core/explanation.mjs';
 import { lotPage, simulationResult } from '/lot.mjs';
+import { modelPage } from '/model.mjs';
 
 const REF = await fetch('/data/results.json').then(r => r.json());
 let res = REF;
@@ -26,14 +32,17 @@ const explanationFor = a => {
 };
 const useDataset = d => {
   explanationCache = new Map();
-  res = d; M = d.metrics; ALL = d.actions; done = new Set(); openLot = null; tab = 'all'; save();
+  for (const timer of completionTimers.values()) clearTimeout(timer);
+  completionTimers.clear(); pendingCompletions.clear();
+  clearTimeout(toastTimer); undoAction = null; $('#action-toast').hidden = true;
+  res = d; M = d.metrics; ALL = d.actions; done = new Set(); openLot = null; tab = 'priority'; save();
   $('#q').value = '';
   $('#f-store').innerHTML = '<option value="">All stores</option>' + [...new Set(ALL.map(a => a.store_id))].sort()
     .map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   $('#store-label').textContent = res.imported ? 'Imported dataset' : 'Reference dataset';
 };
 let done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
-let tab = 'all', openLot = null;
+let tab = 'priority', openLot = null;
 
 const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
 const stores = [...new Set(ALL.map(a => a.store_id))].sort();
@@ -119,10 +128,12 @@ function priceCell(a) {
 }
 
 function row(a) {
-  const c = CLS[a.cls], isDone = done.has(a.lot_id), isOpen = openLot === a.lot_id;
-  return `<div class="row ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}" data-lot="${esc(a.lot_id)}">
+  const status = a.cls === 'priority' && !a.markdown_pct ? 'keep' : a.cls;
+  const c = CLS[status], isDone = done.has(a.lot_id), isOpen = openLot === a.lot_id;
+  const completing = pendingCompletions.has(a.lot_id);
+  return `<div class="row ${isDone ? 'done' : ''} ${completing ? 'just-completed' : ''} ${isOpen ? 'open' : ''}" data-lot="${esc(a.lot_id)}">
     <button class="chk" aria-label="${isDone ? 'Reopen' : 'Mark done:'} ${esc(a.name)} lot ${esc(a.lot_id)}" aria-pressed="${isDone}">${isDone ? '✓' : ''}</button>
-    <span class="badge b-${a.cls}"><svg class="icon"><use href="#i-${c.icon}"/></svg>${c.label}</span>
+    <span class="badge b-${completing ? 'completed' : status}"><svg class="icon"><use href="#i-${completing ? 'check' : c.icon}"/></svg>${completing ? 'COMPLETED' : c.label}</span>
     <span class="title"><a class="product-link" data-lot-link href="#/lot/${encodeURIComponent(a.lot_id)}">${esc(a.name)}</a><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
@@ -137,11 +148,10 @@ function row(a) {
 function renderTabs(rows) {
   const open = rows.filter(a => !done.has(a.lot_id));
   const counts = { all: open.length };
-  for (const k of ORDER) counts[k] = open.filter(a => a.cls === k).length;
-  $('#tabs').innerHTML =
-    `<button class="tab ${tab === 'all' ? 'on' : ''}" data-tab="all">All <b>${counts.all}</b></button>` +
-    ORDER.map(k => `<button class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">
-      <i style="background:${CLS[k].color}"></i>${CLS[k].n} <b>${counts[k]}</b></button>`).join('');
+  for (const k of ORDER) counts[k] = open.filter(a => matchesTab(a, k)).length;
+  $('#tabs').innerHTML = ORDER.map(k => `<button class="tab ${tab === k ? 'on' : ''}" data-tab="${k}">
+      <i style="background:${CLS[k].color}"></i>${CLS[k].n} <b>${counts[k]}</b></button>`).join('') +
+    `<button class="tab ${tab === 'all' ? 'on' : ''}" data-tab="all">All <b>${counts.all}</b></button>`;
 }
 
 function render() {
@@ -150,10 +160,10 @@ function render() {
   const showDone = location.hash === '#/done';
   $('#tabs').hidden = showDone;
   $('#donebar').hidden = !showDone;
-  $('#queue-title').textContent = showDone ? 'Completed lots' : 'Action queue';
+  $('#queue-title').textContent = showDone ? 'Completed lots' : tab === 'priority' ? 'Discount queue' : tab === 'keep' ? 'Keep-price reviews' : 'Action queue';
   $('#queue-subtitle').textContent = showDone ? 'Review completed actions or reopen a lot.' : 'Review the recommendation, then mark each lot done.';
-  let rows = p.filter(a => showDone ? done.has(a.lot_id) : !done.has(a.lot_id));
-  if (!showDone && tab !== 'all') rows = rows.filter(a => a.cls === tab);
+  let rows = p.filter(a => showDone ? done.has(a.lot_id) : !done.has(a.lot_id) || pendingCompletions.has(a.lot_id));
+  if (!showDone && tab !== 'all') rows = rows.filter(a => matchesTab(a, tab));
   rows = sorted(rows);
 
   $('#rows').innerHTML = rows.length ? rows.map(row).join('')
@@ -162,12 +172,37 @@ function render() {
 
   const total = ALL.length, d = ALL.filter(a => done.has(a.lot_id)).length;
   $('#done-n').textContent = fmt(d);
-  $('#queue-count').textContent = `${fmt(rows.length)} ${showDone ? 'completed' : 'to handle'}`;
+  $('#queue-count').textContent = `${fmt(showDone ? rows.length : rows.filter(a => !done.has(a.lot_id)).length)} ${showDone ? 'completed' : 'to handle'}`;
   $('#prog-text').innerHTML = `${d} / ${total}<span class="completion-word"> completed</span>`;
   $('#prog-text').setAttribute('aria-label', `${d} of ${total} actions completed`);
   $('#prog-bar').style.width = (total ? (d / total) * 100 : 0) + '%';
   $('#n-work').textContent = total - d;
   $('#n-done').textContent = d;
+}
+
+function setCompletion(id, completed, announce = true) {
+  const a = ALL.find(a => a.lot_id === id);
+  if (!a) return;
+  if (completionTimers.has(id)) clearTimeout(completionTimers.get(id));
+  completionTimers.delete(id);
+  completed ? done.add(id) : done.delete(id);
+  pendingCompletions.delete(id);
+  if (completed && location.hash === '#/worklist') {
+    pendingCompletions.add(id);
+    completionTimers.set(id, setTimeout(() => {
+      pendingCompletions.delete(id); completionTimers.delete(id); render();
+    }, 1500));
+  }
+  save(); openLot = null; render();
+  const lotButton = $('#v-lot [data-lot-done]');
+  if (lotButton?.dataset.lotDone === id) lotButton.textContent = completed ? 'Reopen this lot' : '✓ Mark completed';
+  if (announce) {
+    clearTimeout(toastTimer);
+    undoAction = () => setCompletion(id, !completed, false);
+    $('#action-toast').innerHTML = `<svg class="icon"><use href="#i-check"/></svg><div><strong>${esc(a.name)} ${completed ? 'completed' : 'reopened'}</strong><span>Lot ${esc(id)} · ${completed ? 'Saved in Completed' : 'Returned to the queue'}</span></div><button data-undo>Undo</button><button data-dismiss-toast aria-label="Dismiss notification">×</button>`;
+    $('#action-toast').hidden = false;
+    toastTimer = setTimeout(() => { $('#action-toast').hidden = true; }, 8000);
+  } else $('#action-toast').hidden = true;
 }
 
 // ---------- views ----------
@@ -188,7 +223,6 @@ function route() {
   }
   if (view === 'model') renderModel();
   if (view === 'data') renderData();
-  if (view === 'model') renderTraining();
   if (view === 'dash') renderDash();
   if (view === 'import') renderData();
   if (view === 'lot') {
@@ -204,41 +238,7 @@ function route() {
 
 const tile = (l, v, e) => `<div class="tile"><small>${l}</small><strong>${v}</strong>${e ? `<em>${e}</em>` : ''}</div>`;
 
-async function renderModel() {
-  const exact = M.macroF1 === 1;
-  $('#m-c1').innerHTML = [
-    tile('Lots classified exactly', exact ? `${fmt(res.scope.lots)} / ${fmt(res.scope.lots)}`
-         : (M.macroF1 === null ? '—' : '—'),
-         M.macroF1 === null ? 'imported data has no labels' : 'every class, no error'),
-    tile('Macro F1', M.macroF1 === null ? '—' : M.macroF1.toFixed(4), 'rule conformance, not prediction'),
-    tile('Baseline', M.baselineMacroF1.toFixed(4), 'systematic human check'),
-    tile('Lots with no expiry', fmt(M.imputedLots), 'forced to human check'),
-  ].join('');
-  const pc = $('#m-perclass');
-  if (res.imported) {
-    pc.innerHTML = `<p class="sub" style="margin:0">Imported data has no labels, so the official score does not apply.</p>`;
-  } else try {
-    const rep = await fetch('/data/benchmark-report.json').then(r => r.json());
-    const worst = Math.min(...rep.metrics.perClass.map(c => Math.min(c.f1, c.precision, c.recall)));
-    pc.innerHTML = `<div class="classrow">` + rep.metrics.perClass.map(c =>
-      `<span><i style="background:${CLS[c.label].color}"></i>${CLS[c.label].label}
-         <b>${fmt(c.support)}</b></span>`).join('') +
-      `</div><p class="sub" style="margin:8px 0 0">F1, precision and recall are
-       ${worst === 1 ? '<strong>1.0000 on every class</strong>' : `as low as ${worst.toFixed(4)}`} —
-       full report at <a href="/data/benchmark-report.json">/data/benchmark-report.json</a>.</p>`;
-  } catch { pc.innerHTML = ''; }
-  $('#m-c2').innerHTML = [
-    tile('MAE naive run-rate', M.demand ? M.demand.naive.toFixed(2) : '—', 'units/day · the rule alone'),
-    tile('MAE model', M.demand ? M.demand.model.toFixed(2) : '—',
-         M.demand ? `units/day · <b>+${M.demand.gainPct} %</b>` : 'import inventory_daily + products + stores'),
-    tile('Observed promo lift', '×' + M.promoLift.toFixed(2), 'promo vs non-promo'),
-    tile('Sold below cost', fmt(M.belowCostUnits), 'cost is sunk · selling beats wasting'),
-  ].join('');
-  $('#m-note').innerHTML = `<strong>Read this before quoting the score.</strong> The benchmark labels
-    are generated by a reference expiry rule, and C1 implements that rule exactly — so a perfect score
-    is conformance, not prediction. The only genuinely learned number here is C2's
-    ${M.demand ? `+${M.demand.gainPct} %` : 'forecast gain'}.`;
-}
+function renderModel() { $('#v-model').innerHTML = modelPage(res); }
 
 function renderData() {
   const t = $('#d-tables'); if (!t) return;
@@ -281,7 +281,7 @@ function renderDash() {
   $('#dh-action-count').textContent = `${fmt(actionable)} lots need attention`;
   $('#dh-decisions').innerHTML = paths.map((p, i) => `<article class="decision-path ${p.cls === 'priority' ? 'decision-opportunity' : ''}">
     <div class="decision-top"><svg class="icon"><use href="#i-${p.icon}"/></svg><span>${String(i + 1).padStart(2, '0')}</span></div>
-    <h3>${p.title}</h3><p class="decision-count">${fmt(res.counts[p.cls] || 0)} lots</p>
+    <h3>${p.title}</h3><p class="decision-count">${fmt(p.cls === 'priority' ? priority.filter(a => a.markdown_pct > 0).length : res.counts[p.cls] || 0)} lots</p>
     <p class="decision-value">${priced ? fmt(p.value) : '—'} <span>MAD</span></p><span class="decision-value-label">${p.label}</span>
     <p class="decision-description">${p.text}</p><button class="text-link" data-queue="${p.cls}">${p.link}<svg class="icon"><use href="#i-arrow"/></svg></button>
   </article>`).join('');
@@ -318,82 +318,23 @@ function renderDash() {
   $('#dh-trend').innerHTML = `<div class="trend-bars">` + days.map(d => `<div class="trend-day"><span>${fmt(d.avoided)}</span><div class="trend-column"><i style="height:${d.avoided / peak * 100}%"></i></div><small>${esc(date(d.day))}</small></div>`).join('') + '</div><p class="scope">Estimated surplus stock value in MAD. Each date is an independent snapshot.</p>';
 }
 
-function renderTraining() {
-  const T = M.training;
-  if (!T) {
-    $('#tr-setup').innerHTML = `<div class="tile"><small>Indisponible</small><strong>—</strong>
-      <em>Import inventory_daily + products + stores to train C2.</em></div>`;
-    for (const id of ['#tr-curve', '#tr-coef', '#tr-resid', '#tr-promo']) $(id).innerHTML = '';
-    $('#tr-note').innerHTML = ''; return;
-  }
-  $('#tr-setup').innerHTML = [
-    tile('Observations', fmt(T.rows), '84 days · 6 stores · 60 SKU'),
-    tile('Train', fmt(T.trainRows), 'days before ' + T.cutDate),
-    tile('Test', fmt(T.testRows), 'days from ' + T.cutDate + ' · never seen'),
-    tile('Features', T.features.length, 'weekday, promo, price, demand, traffic'),
-  ].join('');
-
-  // learning curve
-  const c = T.curve, naive = M.demand.naive;
-  const W = 640, H = 170;
-  const maxY = Math.max(naive, ...c.flatMap(p => [p.trainMae, p.testMae])) * 1.12;
-  const x = i => (i / (c.length - 1)) * W;
-  const y = v => H - (v / maxY) * H;
-  const line = (key, col) => `<polyline fill="none" stroke="${col}" stroke-width="2"
-     vector-effect="non-scaling-stroke" stroke-linejoin="round" points="${c.map((p, i) => `${x(i)},${y(p[key])}`).join(' ')}"/>` +
-     c.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[key])}" r="4" fill="${col}"
-       vector-effect="non-scaling-size"><title>n=${fmt(p.n)} obs · MAE ${p[key]}</title></circle>`).join('');
-  const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
-    const v = maxY * (1 - f);
-    return `<div class="gl" style="top:${f * H}px"><span>${v.toFixed(1)}</span></div>`;
-  }).join('');
-  $('#tr-curve').innerHTML = `
-    <div class="chart" style="height:${H}px">${grid}
-      <div class="plot">
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-          <line x1="0" y1="${y(naive)}" x2="${W}" y2="${y(naive)}" stroke="var(--ink-3)"
-                stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
-          ${line('trainMae', 'var(--cat-1)')}${line('testMae', 'var(--cat-2)')}
-        </svg>
-      </div>
-    </div>
-    <div class="chart-x">${c.map(p => `<span>${fmt(p.n)}</span>`).join('')}</div>`;
-
-  // coefficients
-  const co = T.coefficients.filter(k => k.name !== 'intercept');
-  const mx = Math.max(...co.map(k => Math.abs(k.w))) || 1;
-  $('#tr-coef').innerHTML = `<div class="coef">` + co.map(k => {
-    const pct = (Math.abs(k.w) / mx) * 50, pos = k.w >= 0;
-    return `<div class="r"><span>${esc(k.name)}</span>
-      <span class="track"><span class="zero" style="left:50%"></span>
-        <i style="${pos ? `left:50%;width:${pct}%` : `right:50%;width:${pct}%`};
-           background:${pos ? 'var(--cat-3)' : 'var(--cat-2)'}"></i></span>
-      <span class="v">${k.w > 0 ? '+' : ''}${k.w.toFixed(3)}</span></div>`;
-  }).join('') + `</div>`;
-
-  // residuals
-  const hmax = Math.max(...T.residuals.map(b => b.n)) || 1;
-  const lbl = b => (b.lo === null || b.lo === -Infinity || b.lo === undefined) ? `< ${b.hi}`
-    : (b.hi === null || b.hi === Infinity || b.hi === undefined) ? `≥ ${b.lo}` : `${b.lo} à ${b.hi}`;
-  $('#tr-resid').innerHTML =
-    `<div class="hist">${T.residuals.map(b =>
-      `<div style="height:${(b.n / hmax) * 100}%" title="${lbl(b)} : ${fmt(b.n)}"><b>${b.n ? fmt(b.n) : ''}</b></div>`).join('')}</div>
-     <div class="hist-x">${T.residuals.map(b => `<span>${lbl(b)}</span>`).join('')}</div>`;
-
-  $('#tr-promo').innerHTML = [
-    tile('Non-promo days', fmt(T.promo.offDays), T.promo.offMean + ' units/day'),
-    tile('Promo days', fmt(T.promo.onDays), T.promo.onMean + ' units/day'),
-    tile('Measured lift', '×' + M.promoLift.toFixed(2), 'ratio of the two means'),
-  ].join('');
-  $('#tr-note').innerHTML = `<strong>Assumption.</strong> The <span class="mono">promo</span> flag is
-    binary — the history never says how deep the discount was. We attribute the lift to a 20 %
-    reference discount and interpolate linearly.`;
-}
-
 // Dashboard links open the relevant work, with the same filters as the queue.
 document.addEventListener('click', e => {
+  const lotLink = e.target.closest('[data-lot-link], [data-open-lot], [data-focus-lot]');
+  if (lotLink) {
+    e.preventDefault();
+    const encoded = lotLink.getAttribute('href')?.split('#/lot/')[1];
+    let id = lotLink.dataset.openLot || lotLink.dataset.focusLot;
+    if (!id && encoded) { try { id = decodeURIComponent(encoded); } catch { id = null; } }
+    if (id) {
+      const hash = '#/lot/' + encodeURIComponent(id);
+      if (location.hash === hash) route(); else location.hash = hash;
+    }
+    return;
+  }
   const link = e.target.closest('[data-queue]');
   if (!link) return;
+  e.preventDefault();
   tab = link.dataset.queue;
   $('#f-store').value = link.dataset.store || '';
   $('#q').value = link.dataset.focusLot || '';
@@ -410,7 +351,7 @@ const showDiscountHelp = trigger => {
   const a = ALL.find(a => a.lot_id === trigger.dataset.discountHelp);
   if (!a) return;
   const e = explanationFor(a), tooltip = $('#discount-tooltip');
-  tooltip.textContent = e.summary + (e.available && e.bestRevenue && e.bestRevenue.revenue > e.recommended.revenue + 0.01 ? ' ' + e.tradeoff : '') + ' Click to explore the forecast and scenarios.';
+  tooltip.textContent = e.summary + ' Open the lot to compare discounts.';
   tooltip.hidden = false;
   const rect = trigger.getBoundingClientRect(), box = tooltip.getBoundingClientRect();
   tooltip.style.left = Math.max(12, Math.min(rect.right - box.width, innerWidth - box.width - 12)) + 'px';
@@ -463,8 +404,7 @@ $('#v-lot').addEventListener('click', e => {
   const completion = e.target.closest('[data-lot-done]');
   if (completion) {
     const id = completion.dataset.lotDone;
-    done.has(id) ? done.delete(id) : done.add(id);
-    save(); route();
+    setCompletion(id, !done.has(id));
   }
 });
 $('#rows').addEventListener('click', e => {
@@ -472,17 +412,15 @@ $('#rows').addEventListener('click', e => {
   const doBtn = e.target.closest('[data-do]');
   if (doBtn) {
     const id = doBtn.dataset.do;
-    done.has(id) ? done.delete(id) : done.add(id);
-    save(); openLot = null; render(); return;
+    setCompletion(id, !done.has(id)); return;
   }
   if (e.target.closest('[data-close]')) { openLot = null; render(); return; }
   if (e.target.closest('[data-stop]')) return;
   const r = e.target.closest('.row');
   if (!r) return;
-  if (e.target.classList.contains('chk')) {
+  if (e.target.closest('.chk')) {
     const id = r.dataset.lot;
-    done.has(id) ? done.delete(id) : done.add(id);
-    save(); render(); return;
+    setCompletion(id, !done.has(id)); return;
   }
   openLot = openLot === r.dataset.lot ? null : r.dataset.lot;
   render();
@@ -492,10 +430,20 @@ $('#tabs').addEventListener('click', e => {
   if (t) { tab = t.dataset.tab; openLot = null; render(); }
 });
 for (const id of ['#f-store', '#f-sort', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
-$('#done-reset').onclick = () => { done = new Set(); save(); render(); };
+function clearCompletedActions() {
+  for (const timer of completionTimers.values()) clearTimeout(timer);
+  completionTimers.clear(); pendingCompletions.clear();
+  clearTimeout(toastTimer); $('#action-toast').hidden = true; undoAction = null;
+  done = new Set(); save(); render();
+}
+$('#done-reset').onclick = clearCompletedActions;
+$('#action-toast').addEventListener('click', e => {
+  if (e.target.closest('[data-undo]')) { clearTimeout(toastTimer); undoAction?.(); }
+  if (e.target.closest('[data-dismiss-toast]')) { clearTimeout(toastTimer); $('#action-toast').hidden = true; }
+});
 $('#reset').onclick = () => {
   if (confirm('Clear completed actions? All marked lots return to the queue.')) {
-    done = new Set(); save(); render();
+    clearCompletedActions();
   }
 };
 function download(content, name, type = 'text/csv;charset=utf-8') {

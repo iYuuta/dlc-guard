@@ -140,6 +140,8 @@ export function run(tables, fallbackLift = 1.53) {
       avoidedWasteMad: Math.round(avoidedWaste), belowCostUnits: Math.round(belowCost),
       sunkMad: Math.round(sunk), imputedLots: imputed,
       demand: demand ? demand.mae : null, promoLift: +lift.toFixed(2),
+      training: demand ? { rows: inventory.length, trainRows: demand.trainRows, testRows: demand.testRows,
+        cutDate: demand.cutDate } : null,
     },
     actions, actionsTotal: actions.length,
     decisionEvidence: buildDecisionEvidence(inventory, actions, { lift, source: inventory ? 'observed_promo_means' : 'reference_lift', cutDate: demand?.cutDate, predict: demand?.predict }),

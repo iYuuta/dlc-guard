@@ -119,8 +119,9 @@ it will be scored on; the measured gain would be inflated and meaningless.
 | Ridge forecast | **2.350** |
 | Improvement | **24.7 %** |
 
-The learning curve, the 11 signed coefficients and the residual histogram are on
-the **Model** page of the app. Residuals are centred, so there is no systematic
+The **Model** page highlights forecast error and the path from sales history to
+a discount. The learning curve, coefficients and residuals remain available in
+`public/data/results.json`. Residuals are centred, so there is no systematic
 over- or under-forecasting bias.
 
 ### Expected sell-off

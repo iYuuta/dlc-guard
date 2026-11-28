@@ -39,7 +39,7 @@
   <nav class="side" aria-label="Main navigation">
     <div class="grp">Workspace</div>
     <a href="#/dash" data-v="dash" class="on"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
-    <a href="#/worklist" data-v="worklist"><svg class="icon"><use href="#i-list"/></svg>Action queue <span class="cnt" id="n-work"></span></a>
+    <a href="#/worklist" data-v="worklist" data-queue="priority"><svg class="icon"><use href="#i-list"/></svg>Action queue <span class="cnt" id="n-work"></span></a>
     <a href="#/done" data-v="done"><svg class="icon"><use href="#i-check"/></svg>Completed <span class="cnt" id="n-done"></span></a>
     <div class="grp">Manage</div>
     <a href="#/import" data-v="import"><svg class="icon"><use href="#i-upload"/></svg>Import data <span class="cnt" id="n-imp"></span></a>
@@ -88,7 +88,7 @@
       <div class="overview-content">
         <div class="overview-heading">
           <div><p class="eyebrow">Freshness overview</p><h1>Recover value before expiry.</h1><p class="scope" id="dh-scope"></p></div>
-          <button class="btn primary" data-queue="all">Open action queue <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="btn primary" data-queue="priority">Open discount queue <svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="impact-layout">
           <section class="recovery-panel" aria-labelledby="recovery-heading">
@@ -165,63 +165,12 @@
       </div>
     </div>
 
-    <!-- model -->
-    <div id="v-model" class="pane" hidden>
-      <h2>Model</h2>
-      <p class="sub">Expiry rules guide triage. Demand forecasts support discount recommendations.</p>
-      <div class="card">
-        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
-          C1 · Triage — official scorer <span class="mono">retail-bench-v1</span></h4>
-        <div class="tiles" id="m-c1"></div>
-        <div id="m-perclass" style="margin-top:14px"></div>
-        <div class="note" id="m-note" style="margin-top:14px"></div>
-      </div>
-      <div class="card">
-        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
-          C2 · Demand forecast &nbsp;·&nbsp; C3 · Elasticity</h4>
-        <div class="tiles" id="m-c2"></div>
-      </div>
+    <div id="v-model" class="pane" hidden></div>
 
-      <div class="card">
-        <h4 class="sec">C2 · Training protocol</h4>
-        <div class="tiles" id="tr-setup"></div>
-        <p class="sub" style="margin:12px 0 0"><strong>Temporal</strong> split, not random — a random
-        one would leak the future into training and inflate the result.</p>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">Learning curve</h4>
-        <p class="sub">Error vs training-set size. The gap between the curves is overfitting.</p>
-        <div id="tr-curve"></div>
-        <div class="legend" style="margin-top:10px">
-          <span><i style="background:var(--cat-1)"></i>Train MAE</span>
-          <span><i style="background:var(--cat-2)"></i>Test MAE (future days)</span>
-          <span><i style="background:var(--ink-3)"></i>naive run-rate</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">Learned coefficients</h4>
-        <p class="sub">Ridge, hand-written — no library. The weights read directly.</p>
-        <div id="tr-coef"></div>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">Residuals on held-out days</h4>
-        <p class="sub"><span class="mono">predicted − actual</span>. Centred means no systematic bias.</p>
-        <div id="tr-resid"></div>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">C3 · where the elasticity comes from</h4>
-        <div class="tiles" id="tr-promo"></div>
-        <div class="note" style="margin-top:12px" id="tr-note"></div>
-      </div>
-
-    </div>
   </main>
 </div>
 
+<div id="action-toast" class="action-toast" role="status" aria-live="polite" hidden></div>
 <div id="discount-tooltip" class="discount-tooltip" role="tooltip" hidden></div>
 <script type="module" src="/app.js"></script>
 </body>
