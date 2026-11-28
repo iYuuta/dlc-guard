@@ -89,8 +89,8 @@ function detail(a) {
 function priceCell(a) {
   if (!a.unit_price) return '<span class="flat">—</span>';
   if (!a.markdown_pct) return `<span class="flat">${a.unit_price.toFixed(2)}</span>`;
-  return `<s>${a.unit_price.toFixed(2)}</s><b>${a.price_after.toFixed(2)}</b>` +
-         `<span class="cut">−${a.markdown_pct}%</span>`;
+  return `<s>${a.unit_price.toFixed(2)}</s><span class="arw">→</span>` +
+         `<b>${a.price_after.toFixed(2)}</b><span class="cut">−${a.markdown_pct}%</span>`;
 }
 
 function row(a) {
@@ -210,7 +210,9 @@ function renderDash() {
     $('#dh-split-lede').textContent = '';
     return;
   }
-  const total = res.scope.lots, atStake = A.byStore.reduce((s, r) => s + r.mad, 0);
+  const total = res.scope.lots;
+  const byCls0 = Object.fromEntries(A.byClass.map(c => [c.cls, c]));
+  const atStake = ['priority', 'withdraw', 'review'].reduce((s, k) => s + byCls0[k].mad, 0);
   const months = { '11': 'November', '10': 'October', '12': 'December' };
   const d = x => `${+x.slice(8)} ${months[x.slice(5, 7)] || x.slice(5, 7)}`;
   $('#dh-scope').textContent =
@@ -225,10 +227,9 @@ function renderDash() {
   ].join('');
 
   // one split, three parts — they sum to the value at stake
-  const byCls = Object.fromEntries(A.byClass.map(c => [c.cls, c]));
-  const parts = ['priority', 'withdraw', 'review'].map(k => ({ k, ...byCls[k] }));
+  const parts = ['priority', 'withdraw', 'review'].map(k => ({ k, ...byCls0[k] }));
   const sum = parts.reduce((s, p) => s + p.mad, 0) || 1;
-  const WORD = { priority: 'recoverable by marking down', withdraw: 'already expired',
+  const WORD = { priority: 'recoverable by discounting', withdraw: 'already expired',
                  review: 'waiting on a manual check' };
   $('#dh-split-lede').innerHTML =
     `Of the <strong>${fmt(sum)} MAD</strong> at stake, ` +

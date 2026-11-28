@@ -257,7 +257,8 @@ h4.sec { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform:
 /* price before -> after */
 .price { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12.5px; }
 .price s { color: var(--ink-3); text-decoration: none; }
-.price b { font-weight: 700; margin-left: 4px; }
+.price b { font-weight: 700; }
+.price .arw { color: var(--ink-3); margin: 0 4px; }
 .price .cut { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 20px;
   background: #d9592622; color: #f0a079; font-size: 11px; font-weight: 700; }
 .price .flat { color: var(--ink-3); }
