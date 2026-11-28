@@ -1,5 +1,11 @@
 # DLC Guard — presentation notes
 
+> **Scope:** demo notes for the **v0 app**. For the full story (problem, the nightly
+> pipeline, the profit-based planner, MLOps, Morocco specifics, roadmap) use
+> [SOLUTION.md](SOLUTION.md). **Do not quote "+24.7 %"** as a model result: it was
+> measured against a weak baseline. The corrected figures are in
+> [SOLUTION.md §12](SOLUTION.md#12-what-we-can-honestly-claim).
+
 **Live:** https://dlc-guard.vercel.app · **Repo:** https://github.com/iYuuta/dlc-guard
 Challenge: One Retail **02 · Fraîcheur & démarque** (`fresh`)
 
@@ -27,7 +33,7 @@ Challenge: One Retail **02 · Fraîcheur & démarque** (`fresh`)
 | **39 770 MAD** | revenue recovered after markdown | Dashboard |
 | **50 309 MAD** | already lost before triage runs | Dashboard |
 | **1 084** | units saved from waste | Dashboard |
-| **+24.7 %** | forecast beats the naive run-rate (MAE 3.12 → 2.35) | Model |
+| **2.35 vs 2.46** | v0 forecast MAE vs a 28-day average (≈4 % better); a no-ML average reaches 2.22, the v1 bar | Model |
 | **×1.53** | measured promo lift | Model |
 | **82** | lots with no expiry date — forced to human check | Model, Queue |
 
@@ -48,7 +54,7 @@ human check; else ignore. Fifteen lines, auditable line by line.
 **C2 — Demand forecast (genuinely learned).** The rule assumes tomorrow sells
 like today. We forecast sell-off from 30 240 observations over 84 days —
 weekday, promo flag, price, base demand, store traffic — using ridge regression
-written by hand. **MAE 3.12 → 2.35, 24.7 % better.**
+written by hand. **MAE 2.35**, a modest gain over a 28-day average (2.46). v1 replaces it.
 
 > *The honest point, say it unprompted:* C2 **does not touch the graded metric**.
 > The benchmark label is defined using the supplied `daily_sales`, so C1 alone
@@ -106,7 +112,7 @@ it if the jury asks about technical depth.
    appear when available for discount lots. Mark a lot done; progress moves.
 3. **Model** — Follow the visual flow: past sales → demand forecast → discount
    policy. The learned model predicts sales, not a discount percentage. Point at
-   MAE 3.12 → 2.35 (+24.7%) on later dates. Open the example lot from this page.
+   the forecast error on later dates, and say plainly that v1 is held to a stronger baseline (2.22). Open the example lot from this page.
    Training counts and the assumed price response are under the expandable details.
 4. **Import** — "And it works on your data, not just ours." Drop in the Data Lab
    CSVs; it runs in the browser and exports `predictions.csv` in submission format.
@@ -118,8 +124,8 @@ it if the jury asks about technical depth.
 > "The 1.0000 proves a **correct and robust implementation, not a predictive
 > breakthrough.** The benchmark labels follow a reference expiry rule that C1
 > applies exactly, so the score is exact by construction. The only genuinely
-> learned performance is the demand forecast, +24.7 %, and that is what produces
-> the dirhams."
+> learned part is the demand forecast. Against a fair baseline its gain is small,
+> which is exactly why our v1 pipeline holds the forecaster to a stronger bar."
 
 The *Demonstration* criterion explicitly rewards "honnêteté des résultats", and
 the organisers' own `benchmark.js` calls this challenge *"conformité à une règle
@@ -149,9 +155,9 @@ regression test: if anyone changes the rule, the build fails. The report is
 served publicly at `/data/benchmark-report.json` — a jury member can check it
 from their phone.
 
-There is also an independent **Python reference** (`reference/fresh_triage.py`,
-238 lines, stdlib only) implementing the same four layers, so the logic can be
-reviewed without reading JavaScript.
+There is also an older **Python reference** (`reference/fresh_triage.py`, stdlib
+only). Its expiry classification matches; its money figures come from an earlier
+iteration and should not be quoted.
 
 ---
 
@@ -164,9 +170,9 @@ guardrails and edge-case handling, is the task. We added a learned model exactly
 where the rule is weak — forecasting sell-through — and measured it honestly.
 
 **"Where is the real AI?"**
-C2. 30 240 observations, temporal split, ridge regression written from scratch,
-24.7 % better than the heuristic the rule relies on. The learning curve and all
-11 coefficients are on the Model page.
+The forecaster and the planner. In v0: 30 240 observations, temporal split, ridge
+regression written from scratch. In v1: LightGBM held to strong baselines, plus an
+optimisation planner and an MLOps loop (SOLUTION.md §7–9).
 
 **"What would you do with another day?"**
 Gradient boosting on the same features would likely beat MAE 2.35. But the bigger

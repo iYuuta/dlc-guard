@@ -2,11 +2,21 @@
 
 **H&S AI Talent Challenge 2026** · One Retail, challenge 02 *Fraîcheur & démarque*.
 
-**Live: https://dlc-guard.vercel.app** · **[ONBOARDING.md](ONBOARDING.md)** · **[MODEL.md](MODEL.md)** — how the model works, in depth
+**Live: https://dlc-guard.vercel.app** · **[SOLUTION.md](SOLUTION.md)** — the full solution · **[PIPELINE.md](PIPELINE.md)** — the Python model pipeline (v1) · **[MODEL.md](MODEL.md)** — the v0 prototype in depth · **[ONBOARDING.md](ONBOARDING.md)**
 
 > **Macro F1 = 1.0000** across all 3 288 lots, against **0.0122** for the
 > "systematic human check" reference. Verified with the organisers' own
 > `retail-bench-v1` scorer, unmodified — run `npm run verify`.
+
+## Where this is going
+
+The app today runs the **v0 prototype**: fixed expiry rules, a ridge forecast and a
+clearance discount, all in JavaScript. **v1** replaces the decision layer with a Python
+pipeline that runs every night at 00:00 after stores close. It validates the day's data,
+forecasts demand per store and product, plans each lot's discount over its remaining days
+to maximise expected profit (below cost only on the final day), and keeps itself honest
+with a quality gate, rollback and a weekly money report. Start with
+[SOLUTION.md](SOLUTION.md).
 
 ## The problem
 
@@ -22,7 +32,7 @@ The principle: **exact where auditability matters, learned where accuracy matter
 | Layer | File | Role | Measured |
 |---|---|---|---|
 | **C1** Triage | `core/triage.mjs` | Deterministic expiry rule → `withdraw` / `priority` / `review` / `monitor` | **macro F1 1.0000** |
-| **C2** Demand | `core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split. Replaces the naive `daily_sales × days` run-rate | MAE **3.12 → 2.35**, **+24.7 %** |
+| **C2** Demand | `core/demand.mjs` | Ridge over 30 240 obs × 84 days, temporal split. Replaces the naive `daily_sales × days` run-rate | MAE **2.35**: better than a frozen last value (3.12) but only ≈4 % better than a 28-day average (2.46), and beaten by a simple no-ML average (2.22). See [PIPELINE.md §5](PIPELINE.md#5-forecaster) |
 | **C3** Markdown | `core/markdown.mjs` | Minimum discount derived from the observed promo lift | lift **×1.53** |
 | **C4** Guardrails | `core/triage.mjs` | Missing expiry imputed from `shelf_life_days` but **always** routed to human review | 82 lots |
 
@@ -57,8 +67,9 @@ dashboard shows that number rather than hiding it.
 The **1.0000 proves a correct, robust implementation, not a predictive
 breakthrough.** The benchmark labels follow a reference expiry rule that C1
 applies exactly, so the score is exact by construction. The only genuinely
-*learned* performance is C2 (+24.7 % on demand forecasting), and that is what
-produces the dirhams. All data is synthetic and supplied by the H&S Data Lab — no
+*learned* part is C2, and its gain is modest against a fair baseline (MAE 2.35 vs
+2.46 for a 28-day average; a no-ML multiplicative average reaches 2.22). The v1
+pipeline's forecaster has to beat 2.22. All data is synthetic and supplied by the H&S Data Lab — no
 real-world business performance is demonstrated here.
 
 ## Importing your own data
@@ -113,6 +124,8 @@ reference/    fresh_triage.py — Python reference, stdlib only
               benchmark.js · retail-data.js · verticals.js — H&S scorer, unmodified
 data/         Data Lab CSV exports (fresh_lots, inventory_daily, products, stores)
 public/       static dashboard + precomputed outputs
+tests/        node --test suite for the discount explanations
+pipeline/     v1 Python pipeline (planned, see PIPELINE.md §3)
 ```
 
 ## Red Team

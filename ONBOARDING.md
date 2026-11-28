@@ -1,12 +1,18 @@
 # DLC Guard — Project Onboarding
 
+> **Scope:** this onboarding covers the **v0 prototype** (JavaScript, `core/`) behind the
+> current app. The v1 design is in [SOLUTION.md](SOLUTION.md) (the full idea) and
+> [PIPELINE.md](PIPELINE.md) (the Python training and decision pipeline). The forecast gain
+> below was measured against a weak baseline; see the corrected table in
+> [SOLUTION.md §12](SOLUTION.md#12-what-we-can-honestly-claim).
+
 Everything needed to understand, run, verify, extend or defend this project,
 assuming zero prior context.
 
 - **Live dashboard:** https://dlc-guard.vercel.app
 - **Event:** H&S AI Talent Challenge 2026, Casablanca, 28 November 2026
 - **Challenge chosen:** One Retail, card **02 · Fraîcheur & démarque** (internal id `fresh`)
-- **UI language:** French (the jury's language). Code comments and docs: English.
+- **UI language:** English. Code comments and docs: English.
 
 ---
 
@@ -94,7 +100,7 @@ dataset**, not just the lots table — that is what makes layer C2 possible.
 | `shelf_audits` | 1 440 | 12 days | not used (that is the `inspection` challenge) |
 
 All nine are committed under `data/` so the pipeline is reproducible offline, and
-the full catalogue is listed in the app's **Données** view.
+the full catalogue is listed in the app's **Import data** view.
 
 ### The official I/O contract
 
@@ -147,7 +153,7 @@ inventory_daily.csv ──► C2 ridge demand forecast ──┐
 | Layer | File | What it does | Measured |
 |---|---|---|---|
 | **C1** | `core/triage.mjs` | The expiry rule → 4 classes. 15 lines, auditable line by line. Also rejects negative/out-of-domain values to `review`. | **macro F1 1.0000** |
-| **C2** | `core/demand.mjs` | Ridge regression (normal equations + Gaussian pivot, hand-written) on 30 240 obs × 84 days. Features: day-of-week one-hot, promo flag, price, `base_demand`, `traffic_index`. Temporal 80/20 split. | MAE **3.12 → 2.35** = **+24.7 %** |
+| **C2** | `core/demand.mjs` | Ridge regression (normal equations + Gaussian pivot, hand-written) on 30 240 obs × 84 days. Features: day-of-week one-hot, promo flag, price, `base_demand`, `traffic_index`. Temporal 80/20 split. | MAE **2.35** (3.12 for a frozen last value, 2.46 for a 28-day average, 2.22 for a no-ML average) |
 | **C3** | `core/markdown.mjs` | Promo lift measured from `inventory_daily` (5 328 promo days vs 24 912 normal), then the minimum discount that clears the surplus before expiry. | lift **×1.53** |
 | **C4** | `core/triage.mjs` | Missing expiry imputed from `products.shelf_life_days`, but the class is **forced to `review`** — never an automatic action on a guessed date. | 82 lots |
 
@@ -203,15 +209,15 @@ corrected, with the numbers from both versions.
 | Revenue recovered | **39 770 MAD** |
 | Sold below cost | 919 units — sunk cost, still better than waste |
 | Already lost before we arrive | 50 309 MAD — unrecoverable; the lever is **ordering**, not the shelf |
-| Demand forecast | MAE 2.35 vs 3.12 naive = **+24.7 %** |
+| Demand forecast | MAE 2.35: ≈4 % better than a 28-day average (2.46); a no-ML average reaches 2.22 |
 
 ### The honesty statement — do not omit it
 
 > The 1.0000 proves a **correct and robust implementation, not a predictive
 > breakthrough.** The benchmark labels follow a reference expiry rule which C1
 > applies exactly, so the score is exact by construction. The only genuinely
-> *learned* performance is C2 (+24.7 % on demand forecasting), and that is what
-> produces the dirhams.
+> *learned* part is C2, and its gain over a fair baseline is small (MAE 2.35 vs
+> 2.46). The v1 pipeline is held to a stronger bar (2.22).
 
 The *Démonstration* criterion explicitly rewards "honnêteté des résultats". This
 paragraph earns those points instead of costing them. `benchmark.js` itself
@@ -250,12 +256,11 @@ PASS: macro F1 = 1.0000 on all four classes.
 
 ### The Python reference
 
-`reference/fresh_triage.py` is an independent 238-line stdlib-only implementation
-of the same four layers. It exists so a reviewer can confirm the logic without
-reading JavaScript, and as a cross-check on the port. Classification is identical;
-the monetary totals differ by ~2 units (1 084 vs 1 818) from floating-point
-ordering in the day-by-day forecast loop. **Quote the dashboard's figures** —
-those are the ones on screen.
+`reference/fresh_triage.py` is a stdlib-only Python version from an earlier
+iteration. Its expiry classification matches the JS exactly. Its money figures
+do **not**: it trains on all days (no temporal split), counts no half-day on the
+expiry date and does not round discounts to 5 % steps. **Quote the dashboard's
+figures**, not the Python output.
 
 ---
 
@@ -307,7 +312,7 @@ data/
   fresh_lots.csv · inventory_daily.csv · products.csv · stores.csv
 public/
   index.html · style.css · app.js
-  data/results.json          62 KB precomputed payload the dashboard reads
+  data/results.json          ~480 KB precomputed payload the dashboard reads
   data/predictions.csv       3 288 rows, the benchmark submission
   data/action_list.csv       600 rows, the business deliverable
   data/benchmark-report.json the official scorer's output, served publicly
@@ -317,7 +322,7 @@ public/
 
 Zero dependencies, no framework, no build step — chosen deliberately for
 deploy reliability under time pressure. The browser never parses the 2.1 MB
-history; `precompute.mjs` reduces it to a 62 KB JSON.
+history; `precompute.mjs` reduces it to a ~480 KB JSON.
 
 Colours are not arbitrary. The four classes use **validated categorical palette
 slots** (dark steps on surface `#1a1a19`, all six accessibility checks pass).
@@ -362,7 +367,8 @@ the reference run exactly (48 880 MAD, 82 lots without expiry, C1+C2+C3+C4).
 
 ## 12. The training page
 
-**Entraînement** shows how C2 is learned and what it is worth:
+The **Model & validation** page now shows the simplified flow (past sales → forecast →
+discount); the training details below remain in `public/data/results.json`:
 
 - **Protocol** — 30 240 observations, 24 120 train / 6 120 test, cut at
   2026-11-05. The split is **temporal, not random**: a random split would leak
@@ -378,7 +384,7 @@ the reference run exactly (48 880 MAD, 82 lots without expiry, C1+C2+C3+C4).
 ## 13. Extending it
 
 - **Better forecaster.** Ridge is a floor, not a ceiling. Gradient boosting on
-  the same features would likely beat MAE 2.35. The honest metric to report is
+  the same features should beat MAE 2.35; the bar is the no-ML average at 2.22 (PIPELINE.md §5). The honest metric to report is
   MAE on the temporal split, never on a random split.
 - **Real price elasticity.** C3 attributes the ×1.53 lift to a notional 20 %
   reference discount. The data has a binary `promo` flag, not a discount
