@@ -1,0 +1,7 @@
+store_id,city,format,traffic_index
+"S1","Casablanca","Proximité","1.2"
+"S2","Casablanca","Proximité","0.8"
+"S3","Rabat","Proximité","1.05"
+"S4","Fès","Supermarché","0.9"
+"S5","Tanger","Supermarché","1.15"
+"S6","Marrakech","Supermarché","1.3"

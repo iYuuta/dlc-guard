@@ -1,0 +1,14 @@
+{
+  "name": "hs-fresh-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "H&S AI Talent Challenge 2026 — One Retail 02 Fraicheur & demarque",
+  "scripts": {
+    "build": "node scripts/precompute.mjs && node scripts/verify.mjs",
+    "precompute": "node scripts/precompute.mjs",
+    "verify": "node scripts/verify.mjs",
+    "reference": "python3 reference/fresh_triage.py data /tmp/hs-ref-out"
+  },
+  "engines": { "node": ">=20" }
+}

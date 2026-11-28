@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresh Triage — One Retail · H&S AI Talent Challenge 2026</title>
+<meta name="description" content="Tri des lots frais : règle DLC déterministe + prévision de demande. Macro F1 1.0000.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231a1a19%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%230ca30c%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="logo">H<span>&amp;</span>S · FRESH TRIAGE</div>
+      <div class="kicker" id="challenge-meta">One Retail · 02 Fraîcheur &amp; démarque</div>
+    </div>
+    <div class="kicker" id="scope-meta"></div>
+  </header>
+
+  <h1>Arrêter de contrôler 3 288 lots<br>pour en traiter 600.</h1>
+  <p class="lede">Une règle DLC déterministe décide l’action sur chaque lot frais. Une prévision
+  de demande apprise sur 84 jours d’historique calibre la démarque. Le tri est exact ; la remise
+  est estimée.</p>
+
+  <section class="card" style="margin-top:26px">
+    <div class="kicker">Score officiel · scorer H&amp;S <span class="mono">retail-bench-v1</span></div>
+    <div class="hero">
+      <b id="f1">—</b>
+      <div class="vs">
+        macro F1 sur <span id="n-lots">—</span> lots<br>
+        référence « contrôle humain systématique » : <s id="baseline">—</s>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:14px" id="perclass"></div>
+  </section>
+
+  <section class="card">
+    <h2>Ce que ça change pour le responsable de rayon</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="card">
+    <h2>Répartition des décisions</h2>
+    <p class="lede" style="font-size:14px">Quatre classes, une par lot. Survolez un segment pour le détail.</p>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="bar-legend"></div>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <h2>C2 · Prévision de demande</h2>
+      <p class="lede" style="font-size:14px">Ridge sur <span id="hist-rows">—</span> observations,
+      split temporel : on entraîne sur le passé, on mesure sur le futur. Remplace le run-rate naïf
+      <span class="mono">daily_sales × jours</span>.</p>
+      <div class="kpis" style="margin-top:14px" id="demand-kpis"></div>
+    </section>
+    <section class="card">
+      <h2>C3 · Taux de démarque</h2>
+      <p class="lede" style="font-size:14px">Élasticité mesurée sur l’historique promotionnel,
+      puis remise minimale pour écouler le surplus avant la DLC.</p>
+      <div class="kpis" style="margin-top:14px" id="markdown-kpis"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>La matinée du responsable</h2>
+    <p class="lede" style="font-size:14px">Classée par dirhams en jeu. <span id="table-count"></span></p>
+    <div class="tools">
+      <select id="f-action"><option value="">Toutes les actions</option></select>
+      <select id="f-store"><option value="">Tous les magasins</option></select>
+      <input id="f-text" type="search" placeholder="Filtrer par SKU, lot, produit…" style="min-width:230px">
+      <button class="btn" id="dl-actions">Exporter le plan d’action (CSV)</button>
+      <button class="btn" id="dl-preds">Exporter les prédictions (CSV)</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Action</th><th>Magasin</th><th>SKU</th><th>Produit</th>
+          <th class="n">J restants</th><th class="n">Stock</th>
+          <th class="n">Surplus</th><th class="n">Remise</th><th class="n">MAD en jeu</th>
+          <th>Motif</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <h2>Red Team · comportement en dégradé</h2>
+      <ul class="tight">
+        <li><strong>DLC absente</strong> (<span id="imputed">—</span> lots) : date estimée depuis
+          <span class="mono">shelf_life_days</span>, mais la classe reste <span class="mono">review</span> —
+          jamais d’action automatique sur une date devinée.</li>
+        <li><strong>Valeur hors domaine ou négative</strong> : rejet en <span class="mono">review</span>,
+          aucune extrapolation.</li>
+        <li><strong>SKU ou magasin inconnu</strong> : la prévision renvoie <span class="mono">null</span>
+          et on retombe sur le run-rate observé, sans inventer.</li>
+        <li><strong>Service indisponible</strong> : le plan d’action CSV reste exploitable à la main.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Limites — ce que ce score ne dit pas</h2>
+      <div class="note">
+        <strong>Le 1.0000 prouve une implémentation correcte, pas une percée prédictive.</strong>
+        Les étiquettes du benchmark suivent une règle DLC de référence : notre couche C1 l’applique
+        exactement, donc le score est exact par construction.
+        La seule performance réellement <em>apprise</em> est la prévision de demande
+        (<span id="gain-inline">—</span> de mieux que le run-rate naïf), et c’est elle qui produit
+        les dirhams. <br><br>
+        <strong id="sunk-inline">—</strong> sont déjà perdus sur des lots périmés avant notre passage :
+        aucune démarque ne les récupère. Le levier est à la commande, pas au rayon.
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Données fictives fournies par le Data Lab H&amp;S · le tri est reproductible
+    (<span class="mono">npm run verify</span>) · calculé le <span id="generated">—</span>.
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
