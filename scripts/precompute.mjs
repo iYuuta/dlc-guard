@@ -90,7 +90,7 @@ const out = {
     demand: demand.mae, promoLift: +lift.toFixed(2),
     trainRows: demand.trainRows, testRows: demand.testRows,
   },
-  actions: actions.slice(0, 200),
+  actions,
   actionsTotal: actions.length,
 };
 

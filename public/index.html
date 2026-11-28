@@ -3,115 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresh Triage — One Retail · H&S AI Talent Challenge 2026</title>
-<meta name="description" content="Tri des lots frais : règle DLC déterministe + prévision de demande. Macro F1 1.0000.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231a1a19%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%230ca30c%27/%3E%3C/svg%3E">
+<title>DLC Guard — tri des lots frais</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e0e0d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%230ca30c%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <div>
-      <div class="logo">H<span>&amp;</span>S · FRESH TRIAGE</div>
-      <div class="kicker" id="challenge-meta">One Retail · 02 Fraîcheur &amp; démarque</div>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot">◍</span>
+    <span>DLC Guard<small id="store-label">One Retail · frais</small></span>
+  </div>
+  <select class="ctl" id="f-store" aria-label="Magasin"></select>
+  <select class="ctl" id="f-sort" aria-label="Tri">
+    <option value="mad">Trier : MAD en jeu</option>
+    <option value="urgency">Trier : urgence DLC</option>
+    <option value="qty">Trier : quantité</option>
+  </select>
+  <div class="spacer"></div>
+  <div class="progress-wrap">
+    <span id="prog-text">0 / 0 traités</span>
+    <span class="progress"><i id="prog-bar" style="width:0"></i></span>
+    <button class="ctl" id="reset" title="Réinitialiser la journée">↺</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side">
+    <div class="grp">Opérations</div>
+    <a href="#/worklist" data-v="worklist" class="on">📋 File du matin <span class="cnt" id="n-work"></span></a>
+    <a href="#/done" data-v="done">✓ Traités <span class="cnt" id="n-done"></span></a>
+    <div class="grp">Système</div>
+    <a href="#/model" data-v="model">◍ Modèle &amp; score</a>
+    <a href="#/data" data-v="data">⛁ Données</a>
+    <div class="foot">
+      Données fictives · H&amp;S Data Lab<br>
+      Calcul : <span id="gen"></span>
     </div>
-    <div class="kicker" id="scope-meta"></div>
-  </header>
+  </nav>
 
-  <h1>Arrêter de contrôler 3 288 lots<br>pour en traiter 600.</h1>
-  <p class="lede">Règle DLC exacte pour le tri. Prévision de demande apprise pour la démarque.</p>
-
-  <section class="card" style="margin-top:26px">
-    <div class="kicker">Score officiel · scorer H&amp;S <span class="mono">retail-bench-v1</span></div>
-    <div class="hero">
-      <b id="f1">—</b>
-      <div class="vs">
-        macro F1 · <span id="n-lots">—</span> lots<br>
-        contrôle systématique : <s id="baseline">—</s>
+  <main class="work">
+    <!-- worklist -->
+    <div id="v-worklist">
+      <div class="toolbar">
+        <div class="tabs" id="tabs"></div>
+        <div class="spacer"></div>
+        <input class="search" id="q" type="search" placeholder="SKU, lot, produit…  (/)">
+        <button class="ctl" id="dl">⭳ CSV</button>
+      </div>
+      <div class="list">
+        <div class="head">
+          <span></span><span>Action</span><span>Lot</span><span class="hide">DLC</span>
+          <span class="hide right">Stock</span><span class="hide right">Surplus</span>
+          <span class="hide right">Remise</span><span class="right">MAD</span><span></span>
+        </div>
+        <div id="rows"></div>
       </div>
     </div>
-    <div class="legend" style="margin-top:14px" id="perclass"></div>
-  </section>
 
-  <section class="card">
-    <h2>Impact</h2>
-    <div class="kpis" id="kpis"></div>
-  </section>
-
-  <section class="card">
-    <h2>Répartition des décisions</h2>
-    <div class="bar" id="bar"></div>
-    <div class="legend" id="bar-legend"></div>
-  </section>
-
-  <div class="grid two">
-    <section class="card">
-      <h2>C2 · Prévision de demande</h2>
-      <p class="lede" style="font-size:14px">Ridge sur <span id="hist-rows">—</span> observations,
-      split temporel. Remplace le run-rate naïf <span class="mono">daily_sales × jours</span>.</p>
-      <div class="kpis" style="margin-top:14px" id="demand-kpis"></div>
-    </section>
-    <section class="card">
-      <h2>C3 · Taux de démarque</h2>
-      <p class="lede" style="font-size:14px">Élasticité mesurée sur l’historique promo
-      → remise minimale pour écouler avant la DLC.</p>
-      <div class="kpis" style="margin-top:14px" id="markdown-kpis"></div>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2>La matinée du responsable</h2>
-    <p class="lede" style="font-size:14px">Classée par dirhams en jeu. <span id="table-count"></span></p>
-    <div class="tools">
-      <select id="f-action"><option value="">Toutes les actions</option></select>
-      <select id="f-store"><option value="">Tous les magasins</option></select>
-      <input id="f-text" type="search" placeholder="Filtrer par SKU, lot, produit…" style="min-width:230px">
-      <button class="btn" id="dl-actions">Exporter le plan d’action (CSV)</button>
-      <button class="btn" id="dl-preds">Exporter les prédictions (CSV)</button>
-    </div>
-    <div class="scroll">
-      <table>
-        <thead><tr>
-          <th>Action</th><th>Magasin</th><th>SKU</th><th>Produit</th>
-          <th class="n">J restants</th><th class="n">Stock</th>
-          <th class="n">Surplus</th><th class="n">Remise</th><th class="n">MAD en jeu</th>
-          <th>Motif</th>
-        </tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="grid two">
-    <section class="card">
-      <h2>Red Team · comportement en dégradé</h2>
-      <ul class="tight">
-        <li><strong>DLC absente</strong> (<span id="imputed">—</span> lots) : estimée, mais classée
-          <span class="mono">review</span> — jamais d’action automatique.</li>
-        <li><strong>Valeur négative ou hors domaine</strong> : rejet en <span class="mono">review</span>.</li>
-        <li><strong>SKU ou magasin inconnu</strong> : repli sur le run-rate observé.</li>
-        <li><strong>Service indisponible</strong> : le CSV reste exploitable à la main.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Limites — ce que ce score ne dit pas</h2>
-      <div class="note">
-        <strong>Le 1.0000 prouve une implémentation correcte, pas une percée prédictive.</strong>
-        Les étiquettes suivent une règle DLC de référence que C1 applique exactement.
-        La seule performance <em>apprise</em> est la prévision de demande
-        (<span id="gain-inline">—</span>), et c’est elle qui produit les dirhams.<br><br>
-        <strong id="sunk-inline">—</strong> déjà perdus avant notre passage : le levier est
-        à la commande, pas au rayon.
+    <!-- model -->
+    <div id="v-model" class="pane" hidden>
+      <h2>Modèle &amp; score</h2>
+      <p class="sub">Santé des trois couches. Le tri est exact ; la prévision et la remise sont estimées.</p>
+      <div class="card">
+        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
+          C1 · Tri — scorer officiel <span class="mono">retail-bench-v1</span></h4>
+        <div class="tiles" id="m-c1"></div>
+        <table class="t" style="margin-top:14px"><thead><tr>
+          <th>Classe</th><th class="n">F1</th><th class="n">Précision</th><th class="n">Rappel</th><th class="n">Lots</th>
+        </tr></thead><tbody id="m-perclass"></tbody></table>
       </div>
-    </section>
-  </div>
+      <div class="card">
+        <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
+          C2 · Prévision de demande &nbsp;·&nbsp; C3 · Élasticité</h4>
+        <div class="tiles" id="m-c2"></div>
+      </div>
+      <div class="card">
+        <div class="note" id="m-note"></div>
+      </div>
+    </div>
 
-  <footer>
-    Données fictives · reproductible via <span class="mono">npm run verify</span> ·
-    calculé le <span id="generated">—</span>.
-  </footer>
+    <!-- data -->
+    <div id="v-data" class="pane" hidden>
+      <h2>Données</h2>
+      <p class="sub">Sources, périmètre et répartition des décisions.</p>
+      <div class="card">
+        <div class="tiles" id="d-tiles"></div>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Répartition</h4>
+        <div class="bar" id="d-bar"></div>
+        <div class="legend" id="d-legend"></div>
+      </div>
+      <div class="card">
+        <table class="t"><thead><tr><th>Table</th><th class="n">Lignes</th><th>Usage</th></tr></thead>
+        <tbody id="d-tables"></tbody></table>
+      </div>
+    </div>
+  </main>
 </div>
+
 <script type="module" src="/app.js"></script>
 </body>
 </html>
