@@ -6,6 +6,7 @@ import { parseCsv, toCsv } from '../core/csv.mjs';
 import { triage, LABELS } from '../core/triage.mjs';
 import { fitDemand, expectedSelloff } from '../core/demand.mjs';
 import { promoLift, markdownPct } from '../core/markdown.mjs';
+import { buildDecisionEvidence } from '../core/explanation.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = f => parseCsv(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
@@ -52,6 +53,10 @@ for (const lot of lots) {
   if (cls !== 'monitor') {
     actions.push({
       lot_id: lot.lot_id, store_id: lot.store_id, sku: lot.sku,
+      snapshot_date: lot.snapshot_date, expiry_date: lot.expiry_date,
+      daily_sales: num(lot.daily_sales),
+      forecast_base_units: cls === 'priority' ? (forecast ?? naive) : null,
+      selloff_basis: cls === 'priority' ? (forecast === null ? 'run_rate' : 'model') : null,
       name: products[lot.sku]?.name ?? lot.sku,
       action: { withdraw: 'RETIRER', priority: 'DÉMARQUER', review: 'CONTRÔLER' }[cls],
       cls, days_left: daysLeft, quantity: qty,
@@ -114,6 +119,7 @@ const out = {
     trainRows: demand.trainRows, testRows: demand.testRows,
   },
   actions,
+  decisionEvidence: buildDecisionEvidence(inventory, actions, { lift, source: 'observed_promo_means', cutDate: demand.cutDate, predict: demand.predict }),
   actionsTotal: actions.length,
   analytics: (() => {
     const key = (map, k) => (map[k] ||= { lots:0, actionable:0, mad:0, excess:0, recovered:0, avoided:0,

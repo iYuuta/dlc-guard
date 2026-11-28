@@ -72,11 +72,21 @@ format (keyed on `sample_id`, per `reference/starter.py`).
 The browser imports the same `core/*.mjs` modules as the Node pipeline, so the
 two cannot drift.
 
+## Understanding a discount
+
+Hover or focus a price for the reason behind it. Click a product to open its
+lot page: prior store/SKU sales, the forecast before expiry, and a 0–50% discount
+comparison. The page distinguishes the **clearance recommendation** from the
+**highest estimated revenue**, including the revenue cost of deeper discounts
+and the stock they might leave. The response curve is an assumption, not a
+measured product-specific elasticity. See [MODEL.md](MODEL.md#explaining-a-recommendation-in-the-app).
+
 ## Running it
 
 ```sh
 npm run precompute   # full pipeline → public/data/*.{json,csv}
 npm run verify       # scores with the official H&S scorer; exits non-zero if F1 != 1.0
+npm test             # discount economics, cap behaviour and historical date filtering
 npm run build        # both
 npm run reference    # the Python reference implementation (stdlib only)
 ```

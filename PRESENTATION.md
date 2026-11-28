@@ -96,7 +96,11 @@ it if the jury asks about technical depth.
    already expired stock (50,309 MAD), and stock awaiting checks (23,136 MAD).
    Click a store to open its discount queue. Rankings use surplus stock value,
    rather than combining it with expired stock. Open the featured lot to show
-   how a forecast becomes a recommended price.
+   how a forecast becomes a recommended price. On lot **L1668**, demonstrate:
+   15% is the first step expected to clear 12 units; 30% sells the same quantity
+   but collects 163.68 MAD less. At 10%, the model collects 29.17 MAD more than
+   at 15%, with 0.31 units left on average. The page shows the explicit trade-off
+   between clearance and revenue, plus the assumption behind the response curve.
 2. **Action queue** — "This is the work the manager can act on." Click a row
    to see its recommended action, expiry and stock value. Forecast details
    appear when available for discount lots. Mark a lot done; progress moves.

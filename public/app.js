@@ -13,11 +13,19 @@ const ORDER = ['withdraw', 'priority', 'review'];
 const KEY = 'dlcguard.done.v1';
 
 import { readFile, run as runPipeline } from '/import.mjs';
+import { explainDiscount } from '/core/explanation.mjs';
+import { lotPage, simulationResult } from '/lot.mjs';
 
 const REF = await fetch('/data/results.json').then(r => r.json());
 let res = REF;
 let M = res.metrics, ALL = res.actions;
+let explanationCache = new Map();
+const explanationFor = a => {
+  if (!explanationCache.has(a.lot_id)) explanationCache.set(a.lot_id, explainDiscount(a, res.decisionEvidence));
+  return explanationCache.get(a.lot_id);
+};
 const useDataset = d => {
+  explanationCache = new Map();
   res = d; M = d.metrics; ALL = d.actions; done = new Set(); openLot = null; tab = 'all'; save();
   $('#q').value = '';
   $('#f-store').innerHTML = '<option value="">All stores</option>' + [...new Set(ALL.map(a => a.store_id))].sort()
@@ -97,6 +105,7 @@ function detail(a) {
     </div>
     <div class="act detail-actions">
       <button class="btn primary" data-do="${esc(a.lot_id)}">${done.has(a.lot_id) ? '↺ Reopen' : '✓ Mark done'}</button>
+      <a class="btn" href="#/lot/${encodeURIComponent(a.lot_id)}" data-lot-link>View sales &amp; decision</a>
       <button class="btn" data-close="1">Close</button>
     </div>
   </div>`;
@@ -104,8 +113,9 @@ function detail(a) {
 
 function priceCell(a) {
   if (a.cls !== 'priority' || !Number.isFinite(a.unit_price)) return '<span class="flat">—</span>';
-  if (!a.markdown_pct) return `<b>${money(a.unit_price)}</b><span class="price-note">No discount</span>`;
-  return `<b>${money(a.price_after)}</b><span class="price-note"><s>${a.unit_price.toFixed(2)}</s><span class="cut">−${a.markdown_pct}%</span></span>`;
+  const price = !a.markdown_pct ? `<b>${money(a.unit_price)}</b><span class="price-note">No discount</span>`
+    : `<b>${money(a.price_after)}</b><span class="price-note"><s>${a.unit_price.toFixed(2)}</s><span class="cut">−${a.markdown_pct}%</span></span>`;
+  return `<a class="discount-link" href="#/lot/${encodeURIComponent(a.lot_id)}" data-lot-link data-discount-help="${esc(a.lot_id)}" aria-describedby="discount-tooltip">${price}<span class="discount-help-label">${a.markdown_pct ? 'Why ' + a.markdown_pct + '%' : 'Why no discount'}?</span></a>`;
 }
 
 function row(a) {
@@ -113,7 +123,7 @@ function row(a) {
   return `<div class="row ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}" data-lot="${esc(a.lot_id)}">
     <button class="chk" aria-label="${isDone ? 'Reopen' : 'Mark done:'} ${esc(a.name)} lot ${esc(a.lot_id)}" aria-pressed="${isDone}">${isDone ? '✓' : ''}</button>
     <span class="badge b-${a.cls}"><svg class="icon"><use href="#i-${c.icon}"/></svg>${c.label}</span>
-    <span class="title"><b>${esc(a.name)}</b><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
+    <span class="title"><a class="product-link" data-lot-link href="#/lot/${encodeURIComponent(a.lot_id)}">${esc(a.name)}</a><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
     <span class="hide right">${a.cls === 'priority' && Number.isFinite(a.excess_units) ? a.excess_units.toFixed(0) : '—'}</span>
@@ -163,14 +173,17 @@ function render() {
 // ---------- views ----------
 function route() {
   const v = (location.hash.replace('#/', '') || 'dash');
-  const view = ['model','done','import','dash'].includes(v) ? v : 'worklist';
-  $('#v-worklist').hidden = ['model','import','dash'].includes(view);
+  const view = v.startsWith('lot/') ? 'lot' : ['model','done','import','dash'].includes(v) ? v : 'worklist';
+  $('#discount-tooltip').hidden = true;
+  $('#v-worklist').hidden = ['model','import','dash','lot'].includes(view);
+  $('#v-lot').hidden = view !== 'lot';
   $('#v-dash').hidden = view !== 'dash';
   $('#v-model').hidden = view !== 'model';
   $('#v-import').hidden = view !== 'import';
   for (const a of document.querySelectorAll('nav.side a')) {
-    a.classList.toggle('on', a.dataset.v === view);
-    if (a.dataset.v === view) a.setAttribute('aria-current', 'page');
+    const active = a.dataset.v === (view === 'lot' ? 'worklist' : view);
+    a.classList.toggle('on', active);
+    if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   if (view === 'model') renderModel();
@@ -178,6 +191,14 @@ function route() {
   if (view === 'model') renderTraining();
   if (view === 'dash') renderDash();
   if (view === 'import') renderData();
+  if (view === 'lot') {
+    let id;
+    try { id = decodeURIComponent(v.slice(4)); } catch { id = null; }
+    const a = ALL.find(a => a.lot_id === id);
+    $('#v-lot').innerHTML = a ? lotPage(a, res, done.has(a.lot_id))
+      : '<div class="lot-content"><h1>Lot not found</h1><p>This lot is not in the selected dataset.</p><a href="#/worklist">Back to action queue</a></div>';
+    $('#v-lot').scrollTop = 0;
+  }
   render();
 }
 
@@ -242,7 +263,7 @@ function renderDash() {
   $('#dh-revenue').innerHTML = !priority.length ? 'No surplus flagged'
     : priced ? `${fmt(M.recoveredMad)} <span>MAD</span>` : 'Add your prices';
   $('#dh-revenue-caption').textContent = !priority.length ? 'No lots need a discount review in this dataset.'
-    : priced ? 'Potential sales from surplus, after recommended discounts.'
+    : priced ? 'Surplus valued at recommended prices, assuming it all sells.'
     : 'Import unit prices to estimate the value of the opportunity.';
   $('#dh-units').innerHTML = `<strong>${fmt(M.savedUnits)}</strong> surplus units to prioritise`;
   $('#dh-estimate').textContent = 'Scenario estimates for the selected dataset. Revenue and waste reduction are not confirmed sales.';
@@ -278,17 +299,17 @@ function renderDash() {
     <span class="store-measure"><b>${priced ? fmt(r.value) : '—'}</b><span class="store-track"><i style="width:${Math.max(0, r.value / max * 100)}%"></i></span></span>
     <svg class="icon"><use href="#i-arrow"/></svg></button>`).join('') || '<p class="empty">No discount lots in this dataset.</p>';
 
-  const sample = priority.find(a => a.markdown_pct > 0 && a.unit_price > 0) || priority[0];
+  const sample = priority.find(a => a.markdown_pct === 15 && a.unit_price > 0) || priority.find(a => a.markdown_pct > 0 && a.unit_price > 0) || priority[0];
   $('#dh-spotlight').innerHTML = sample ? `
     <div class="section-heading"><div><p class="eyebrow">From insight to shelf</p><h2>A recommendation in practice</h2></div><svg class="icon"><use href="#i-tag"/></svg></div>
     <div class="spotlight-product"><div><h3>${esc(sample.name)}</h3><p>${esc(sample.sku)} · Store ${esc(sample.store_id)} · Lot ${esc(sample.lot_id)}</p></div>${dlcPill(sample)}</div>
     <div class="spotlight-price"><div><small>Recommended unit price</small><strong>${sample.unit_price > 0 ? money(sample.price_after) : 'Price not supplied'}</strong></div>
-      ${sample.markdown_pct > 0 && sample.unit_price > 0 ? `<span class="spotlight-discount">−${sample.markdown_pct}%<s>${sample.unit_price.toFixed(2)} MAD</s></span>` : ''}</div>
+      ${sample.markdown_pct > 0 && sample.unit_price > 0 ? `<a class="spotlight-discount" data-lot-link data-discount-help="${esc(sample.lot_id)}" aria-describedby="discount-tooltip" href="#/lot/${encodeURIComponent(sample.lot_id)}">−${sample.markdown_pct}%<s>${sample.unit_price.toFixed(2)} MAD</s><small>Why this discount?</small></a>` : ''}</div>
     <div class="spotlight-facts"><div><strong>${fmt(sample.quantity)}</strong><span>in stock</span></div>
       ${Number.isFinite(sample.forecast_selloff) ? `<div><strong>${sample.forecast_selloff}</strong><span>forecast sales*</span></div>` : ''}
       <div><strong>${sample.excess_units}</strong><span>surplus units</span></div></div>
     <p class="spotlight-note">${Number.isFinite(sample.forecast_selloff) ? '*Before expiry, without the discount.' : 'Based on the current sales rate.'} Recommendation awaits staff action.</p>
-    <button class="text-link" data-queue="priority" data-focus-lot="${esc(sample.lot_id)}">Open this lot<svg class="icon"><use href="#i-arrow"/></svg></button>`
+    <a class="text-link" href="#/lot/${encodeURIComponent(sample.lot_id)}" data-lot-link>See forecast &amp; discount reasoning<svg class="icon"><use href="#i-arrow"/></svg></a>`
     : `<h2>No discounts to review.</h2><p class="sub">Open the action queue for withdrawals and checks.</p><button class="text-link" data-queue="all">Open action queue<svg class="icon"><use href="#i-arrow"/></svg></button>`;
 
   const days = res.analytics?.byDay || [];
@@ -382,7 +403,72 @@ document.addEventListener('click', e => {
 });
 
 // ---------- events ----------
+let helpTrigger = null;
+const hideDiscountHelp = () => { $('#discount-tooltip').hidden = true; helpTrigger = null; };
+const showDiscountHelp = trigger => {
+  if (helpTrigger === trigger) return;
+  const a = ALL.find(a => a.lot_id === trigger.dataset.discountHelp);
+  if (!a) return;
+  const e = explanationFor(a), tooltip = $('#discount-tooltip');
+  tooltip.textContent = e.summary + (e.available && e.bestRevenue && e.bestRevenue.revenue > e.recommended.revenue + 0.01 ? ' ' + e.tradeoff : '') + ' Click to explore the forecast and scenarios.';
+  tooltip.hidden = false;
+  const rect = trigger.getBoundingClientRect(), box = tooltip.getBoundingClientRect();
+  tooltip.style.left = Math.max(12, Math.min(rect.right - box.width, innerWidth - box.width - 12)) + 'px';
+  const top = rect.bottom + 10 + box.height <= innerHeight - 12 ? rect.bottom + 10 : rect.top - box.height - 10;
+  tooltip.style.top = Math.max(12, top) + 'px';
+  helpTrigger = trigger;
+};
+document.addEventListener('pointerover', e => {
+  const trigger = e.target.closest('[data-discount-help]');
+  if (trigger) showDiscountHelp(trigger);
+});
+document.addEventListener('pointerout', e => {
+  const trigger = e.target.closest('[data-discount-help]');
+  if (trigger && !trigger.contains(e.relatedTarget)) hideDiscountHelp();
+});
+document.addEventListener('focusin', e => {
+  const trigger = e.target.closest('[data-discount-help]');
+  if (trigger) showDiscountHelp(trigger); else hideDiscountHelp();
+});
+window.addEventListener('scroll', () => {
+  if (!helpTrigger) return;
+  const trigger = helpTrigger, rect = trigger.getBoundingClientRect();
+  if (!trigger.isConnected || !rect.width || rect.bottom < 72 || rect.top > innerHeight) return hideDiscountHelp();
+  helpTrigger = null;
+  showDiscountHelp(trigger);
+}, true);
+window.addEventListener('resize', hideDiscountHelp);
+
+function updateDiscountScenario(percent) {
+  const id = decodeURIComponent(location.hash.slice('#/lot/'.length));
+  const a = ALL.find(a => a.lot_id === id);
+  if (!a) return;
+  $('#discount-slider').value = percent;
+  $('#discount-output').textContent = percent + '%';
+  $('#discount-result').innerHTML = simulationResult(a, res.decisionEvidence, percent);
+  for (const b of document.querySelectorAll('[data-scenario]')) {
+    const active = Number(b.dataset.scenario) === percent;
+    b.classList.toggle('selected', active); b.setAttribute('aria-pressed', active);
+  }
+}
+$('#v-lot').addEventListener('input', e => {
+  if (e.target.id === 'discount-slider') updateDiscountScenario(Number(e.target.value));
+});
+$('#v-lot').addEventListener('change', e => {
+  if (e.target.id === 'lot-selector') location.hash = '#/lot/' + encodeURIComponent(e.target.value);
+});
+$('#v-lot').addEventListener('click', e => {
+  const scenario = e.target.closest('[data-scenario]');
+  if (scenario) updateDiscountScenario(Number(scenario.dataset.scenario));
+  const completion = e.target.closest('[data-lot-done]');
+  if (completion) {
+    const id = completion.dataset.lotDone;
+    done.has(id) ? done.delete(id) : done.add(id);
+    save(); route();
+  }
+});
 $('#rows').addEventListener('click', e => {
+  if (e.target.closest('[data-lot-link]')) return;
   const doBtn = e.target.closest('[data-do]');
   if (doBtn) {
     const id = doBtn.dataset.do;
@@ -506,7 +592,10 @@ $('#imp-reset').onclick = () => {
 };
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
-  if (e.key === 'Escape') { openLot = null; render(); }
+  if (e.key === 'Escape') {
+    hideDiscountHelp();
+    if (openLot !== null) { openLot = null; render(); }
+  }
 });
 window.addEventListener('hashchange', route);
 route();

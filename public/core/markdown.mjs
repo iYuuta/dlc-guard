@@ -1,12 +1,12 @@
 // C3 — markdown rate from the observed promo elasticity.
 //
-// Objective: maximise RECOVERED REVENUE, not margin. On a lot already in stock
-// the purchase cost is sunk; the only alternative to a discounted sale is a total
-// write-off. Selling below cost is therefore still better than wasting the unit —
-// we surface it rather than forbid it.
+// Policy: smallest 5% discount step projected to clear stock, capped at 50%.
+// This prioritises clearance, not maximum revenue. The explanation layer compares
+// it with a revenue-first alternative without changing this recommendation.
+// Purchase cost is sunk; below-cost prices are surfaced rather than forbidden.
 const num = (v, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d; };
 const isTrue = v => v === true || v === 'true' || v === '1' || v === 'True';
-const REFERENCE_DISCOUNT = 0.20; // the observed lift is attributed to a ~20 % promo
+export const REFERENCE_DISCOUNT = 0.20; // assumed depth of the observed promo flag
 export const MAX_MARKDOWN = 0.50;
 
 export function promoLift(inventory) {

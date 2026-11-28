@@ -5,6 +5,7 @@
   "type": "module",
   "description": "H&S AI Talent Challenge 2026 — One Retail 02 Fraicheur & demarque",
   "scripts": {
+    "test": "node --test",
     "build": "node scripts/precompute.mjs && node scripts/verify.mjs",
     "precompute": "node scripts/precompute.mjs",
     "verify": "node scripts/verify.mjs",

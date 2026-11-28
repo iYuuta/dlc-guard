@@ -3,6 +3,7 @@ import { parseCsv, toCsv } from '/core/csv.mjs';
 import { triage } from '/core/triage.mjs';
 import { fitDemand, expectedSelloff } from '/core/demand.mjs';
 import { promoLift, markdownPct } from '/core/markdown.mjs';
+import { buildDecisionEvidence } from '/core/explanation.mjs';
 
 const num = (v, d = 0) => { const x = Number(v); return Number.isFinite(x) ? x : d; };
 
@@ -99,6 +100,10 @@ export function run(tables, fallbackLift = 1.53) {
     }
     if (cls !== 'monitor') actions.push({
       lot_id: id, store_id: lot.store_id || '—', sku: lot.sku || '—',
+      snapshot_date: lot.snapshot_date || null, expiry_date: lot.expiry_date || null,
+      daily_sales: num(lot.daily_sales),
+      forecast_base_units: cls === 'priority' ? (forecast ?? naive) : null,
+      selloff_basis: cls === 'priority' ? (forecast === null ? 'run_rate' : 'model') : null,
       name: products[lot.sku]?.name || lot.sku || id,
       action: { withdraw: 'RETIRER', priority: 'DISCOUNT', review: 'CONTRÔLER' }[cls],
       cls, days_left: daysLeft, quantity: qty,
@@ -137,6 +142,7 @@ export function run(tables, fallbackLift = 1.53) {
       demand: demand ? demand.mae : null, promoLift: +lift.toFixed(2),
     },
     actions, actionsTotal: actions.length,
+    decisionEvidence: buildDecisionEvidence(inventory, actions, { lift, source: inventory ? 'observed_promo_means' : 'reference_lift', cutDate: demand?.cutDate, predict: demand?.predict }),
     predictionsCsv: toCsv(predictions),
   };
 }
