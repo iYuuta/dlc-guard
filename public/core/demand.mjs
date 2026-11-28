@@ -93,14 +93,25 @@ export function fitDemand(inventory, products, stores) {
                   gainPct: +((1 - model / naive) * 100).toFixed(1) } };
 }
 
-/** Cumulative expected sell-off over the remaining shelf life, day by day. */
+/**
+ * Cumulative expected sell-off over the remaining shelf life, day by day.
+ *
+ * The lot is sellable ON its expiry date too, so we count days
+ * snapshot..expiry inclusive. Triage happens in the morning, so the expiry day
+ * itself is worth only part of a trading day -- EXPIRY_DAY_FRACTION. Without
+ * this, a lot expiring today forecasts zero sell-off, its whole stock counts as
+ * surplus, and the discount pins to the cap for every such lot.
+ */
+export const EXPIRY_DAY_FRACTION = 0.5;
+
 export function expectedSelloff(predict, lot, daysLeft) {
   const start = Date.parse(lot.snapshot_date);
+  const days = Math.max(0, daysLeft);
   let total = 0;
-  for (let k = 0; k < Math.max(0, daysLeft); k++) {
+  for (let k = 0; k <= days; k++) {
     const q = predict(new Date(start + k * 86400000).getUTCDay(), 0, num(lot.price_mad), lot.sku, lot.store_id);
     if (q === null) return null;
-    total += q;
+    total += (k === days ? EXPIRY_DAY_FRACTION : 1) * q;
   }
   return total;
 }

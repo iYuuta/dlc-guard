@@ -14,12 +14,6 @@
     <span class="dot">◍</span>
     <span>DLC Guard<small id="store-label">One Retail · fresh</small></span>
   </div>
-  <select class="ctl" id="f-store" aria-label="Store"></select>
-  <select class="ctl" id="f-sort" aria-label="Sort">
-    <option value="mad">Sort: MAD at stake</option>
-    <option value="urgency">Sort: expiry urgency</option>
-    <option value="qty">Sort: quantity</option>
-  </select>
   <div class="spacer"></div>
   <div class="progress-wrap">
     <span id="prog-text">0 / 0 done</span>
@@ -50,14 +44,25 @@
       <div class="toolbar">
         <div class="tabs" id="tabs"></div>
         <div class="spacer"></div>
+        <select class="ctl" id="f-store" aria-label="Store"></select>
+        <select class="ctl" id="f-sort" aria-label="Sort by">
+          <option value="mad">MAD at stake</option>
+          <option value="urgency">Expiry urgency</option>
+          <option value="qty">Quantity</option>
+        </select>
         <input class="search" id="q" type="search" placeholder="SKU, lot, product…  (/)">
         <button class="ctl" id="dl">⭳ CSV</button>
+      </div>
+      <div class="donebar" id="donebar" hidden>
+        <span><b id="done-n">0</b> lots handled this morning</span>
+        <div class="spacer"></div>
+        <button class="ctl" id="done-reset">Reopen all</button>
       </div>
       <div class="list">
         <div class="head">
           <span></span><span>Action</span><span>Lot</span><span class="hide">Expiry</span>
           <span class="hide right">Stock</span><span class="hide right">Surplus</span>
-          <span class="hide right">Markdown</span><span class="right">MAD</span><span></span>
+          <span class="hide right">Price / after</span><span class="right">MAD</span><span></span>
         </div>
         <div id="rows"></div>
       </div>

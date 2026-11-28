@@ -5,7 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 const CLS = {
   withdraw: { label: 'WITHDRAW',  icon: '✖', color: 'var(--cat-1)', n: 'Withdraw' },
-  priority: { label: 'MARK DOWN', icon: '▼', color: 'var(--cat-2)', n: 'Mark down' },
+  priority: { label: 'DISCOUNT',  icon: '▼', color: 'var(--cat-2)', n: 'Discount' },
   review:   { label: 'CHECK',     icon: '⚠', color: 'var(--cat-3)', n: 'Check' },
   monitor:  { label: 'IGNORE',    icon: '✓', color: 'var(--cat-4)', n: 'Ignore' },
 };
@@ -72,7 +72,10 @@ function detail(a) {
       <div>
         <h4>Value</h4>
         <div class="kv"><span>Stock</span><b>${fmt(a.quantity)} u</b></div>
-        <div class="kv"><span>Markdown applied</span><b>${a.markdown_pct ? '−' + a.markdown_pct + ' %' : '—'}</b></div>
+        <div class="kv"><span>Unit price</span><b>${a.unit_price ? a.unit_price.toFixed(2) : '—'}</b></div>
+        ${a.markdown_pct ? `<div class="kv"><span>Discount</span><b>−${a.markdown_pct} %</b></div>
+        <div class="kv"><span>Price after discount</span><b>${a.price_after.toFixed(2)} MAD</b></div>` : ''}
+        <div class="kv"><span>Unit cost</span><b>${a.unit_cost ? a.unit_cost.toFixed(2) : '—'}</b></div>
         <div class="kv"><span>MAD at stake</span><b>${fmt(a.value_at_stake_mad)}</b></div>
       </div>
     </div>
@@ -81,6 +84,13 @@ function detail(a) {
       <button class="btn" data-close="1">Close</button>
     </div>
   </div>`;
+}
+
+function priceCell(a) {
+  if (!a.unit_price) return '<span class="flat">—</span>';
+  if (!a.markdown_pct) return `<span class="flat">${a.unit_price.toFixed(2)}</span>`;
+  return `<s>${a.unit_price.toFixed(2)}</s><b>${a.price_after.toFixed(2)}</b>` +
+         `<span class="cut">−${a.markdown_pct}%</span>`;
 }
 
 function row(a) {
@@ -92,7 +102,7 @@ function row(a) {
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
     <span class="hide right">${a.excess_units ? a.excess_units.toFixed(0) : '—'}</span>
-    <span class="hide right">${a.markdown_pct ? '−' + a.markdown_pct + '%' : '—'}</span>
+    <span class="hide price">${priceCell(a)}</span>
     <span class="mad">${fmt(a.value_at_stake_mad)}</span>
     <span class="chev">${isOpen ? '▾' : '›'}</span>
     ${isOpen ? detail(a) : ''}
@@ -113,6 +123,9 @@ function render() {
   const p = pool();
   renderTabs(p);
   const showDone = location.hash === '#/done';
+  $('#tabs').hidden = showDone;
+  $('#donebar').hidden = !showDone;
+  for (const el of ['#f-store', '#f-sort', '#q', '#dl']) $(el).closest('.toolbar').hidden = showDone;
   let rows = p.filter(a => showDone ? done.has(a.lot_id) : !done.has(a.lot_id));
   if (!showDone && tab !== 'all') rows = rows.filter(a => a.cls === tab);
   rows = sorted(rows);
@@ -122,6 +135,7 @@ function render() {
         : 'Queue clear — every lot in this filter is handled.'}</div>`;
 
   const total = ALL.length, d = ALL.filter(a => done.has(a.lot_id)).length;
+  $('#done-n').textContent = fmt(d);
   $('#prog-text').textContent = `${d} / ${total} done`;
   $('#prog-bar').style.width = (total ? (d / total) * 100 : 0) + '%';
   $('#n-work').textContent = total - d;
@@ -366,6 +380,7 @@ $('#tabs').addEventListener('click', e => {
   if (t) { tab = t.dataset.tab; openLot = null; render(); }
 });
 for (const id of ['#f-store', '#f-sort', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
+$('#done-reset').onclick = () => { done = new Set(); save(); render(); };
 $('#reset').onclick = () => {
   if (confirm('Reset the day? Every lot goes back to the queue.')) {
     done = new Set(); save(); render();

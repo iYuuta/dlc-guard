@@ -18,11 +18,15 @@ export function promoLift(inventory) {
   return (on / nOn) / (off / nOff);
 }
 
+/** Retailers price in round steps, not basis points. */
+const STEP = 0.05;
+
 export function markdownPct(excess, selloff, lift) {
   if (excess <= 0) return 0;
-  if (selloff <= 0 || lift <= 1) return MAX_MARKDOWN; // expires today: clearance
-  const needed = (excess + selloff) / selloff;
+  if (selloff <= 0 || lift <= 1) return MAX_MARKDOWN;   // nothing will move at full price
+  const needed = (excess + selloff) / selloff;          // demand multiplier required
   if (needed <= 1) return 0;
   const pct = REFERENCE_DISCOUNT * (needed - 1) / (lift - 1);
-  return Math.min(MAX_MARKDOWN, Math.round(pct * 100) / 100);
+  const snapped = Math.ceil(pct / STEP) * STEP;         // round UP to the next retail step
+  return Math.min(MAX_MARKDOWN, Math.round(snapped * 100) / 100);
 }

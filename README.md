@@ -2,7 +2,7 @@
 
 **H&S AI Talent Challenge 2026** · One Retail, challenge 02 *Fraîcheur & démarque*.
 
-**Live: https://dlc-guard.vercel.app** · **Full project onboarding: [ONBOARDING.md](ONBOARDING.md)**
+**Live: https://dlc-guard.vercel.app** · **[ONBOARDING.md](ONBOARDING.md)** · **[MODEL.md](MODEL.md)** — how the model works, in depth
 
 > **Macro F1 = 1.0000** across all 3 288 lots, against **0.0122** for the
 > "systematic human check" reference. Verified with the organisers' own
@@ -38,8 +38,8 @@ something: forecasting sell-through.
 Our first version capped the discount at break-even, refusing to sell below cost.
 That yielded 1 092 MAD of margin — the wrong objective. **On stock you already
 own, the purchase cost is sunk**; the only alternative to a discounted sale is a
-total write-off. Optimising recovered revenue instead: **1 816 units saved,
-78 959 MAD of write-off avoided**. 1 700 units do sell below cost, and the
+total write-off. Optimising recovered revenue instead: **1 084 units saved,
+48 880 MAD of write-off avoided**. 919 units do sell below cost, and the
 dashboard shows that number rather than hiding it.
 
 ## Results
@@ -47,9 +47,9 @@ dashboard shows that number rather than hiding it.
 | | |
 |---|---|
 | Inspections eliminated | **81.8 %** — 600 lots to handle instead of 3 288 |
-| Units saved from waste | **1 816** |
-| Write-off avoided | **78 959 MAD** |
-| Revenue recovered | **60 369 MAD** |
+| Units saved from waste | **1 084** |
+| Write-off avoided | **48 880 MAD** |
+| Revenue recovered | **39 770 MAD** |
 | Already lost before we arrive | 50 309 MAD — unrecoverable; **the lever is ordering, not the shelf** |
 
 ## Limitations — read before interpreting the score

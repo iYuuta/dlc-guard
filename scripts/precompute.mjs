@@ -59,6 +59,9 @@ for (const lot of lots) {
       naive_selloff: naive === null ? null : +naive.toFixed(1),
       forecast_selloff: forecast === null ? null : +forecast.toFixed(1),
       markdown_pct: Math.round(md * 100),
+      unit_price: +price.toFixed(2),
+      price_after: +(price * (1 - md)).toFixed(2),
+      unit_cost: +cost.toFixed(2),
       value_at_stake_mad: +((cls === 'priority' ? excess : qty) * cost).toFixed(2),
       dlc_imputed: imputed, reason,
     });

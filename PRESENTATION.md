@@ -9,7 +9,7 @@ Challenge: One Retail **02 · Fraîcheur & démarque** (`fresh`)
 
 > Six stores. 39 fresh lots triaged by hand every morning. **82 % of them needed
 > no action.** We replaced the blanket check with an exact expiry rule plus a
-> learned demand forecast: **600 lots to handle instead of 3 288, 78 959 MAD of
+> learned demand forecast: **600 lots to handle instead of 3 288, 48 880 MAD of
 > write-off avoided**, and a macro F1 of **1.0000** against a 0.0122 baseline.
 
 ---
@@ -22,11 +22,11 @@ Challenge: One Retail **02 · Fraîcheur & démarque** (`fresh`)
 | **0.0122** | the provided baseline | Model page |
 | **81.8 %** | checks eliminated (2 688 of 3 288 need nothing) | Dashboard, Model |
 | **600** | lots actually to handle | Queue |
-| **152 404 MAD** | total value at stake | Dashboard |
-| **78 959 MAD** | write-off avoided | Dashboard |
-| **60 369 MAD** | revenue recovered after markdown | Dashboard |
+| **122 326 MAD** | total value at stake | Dashboard |
+| **48 880 MAD** | write-off avoided | Dashboard |
+| **39 770 MAD** | revenue recovered after markdown | Dashboard |
 | **50 309 MAD** | already lost before triage runs | Dashboard |
-| **1 816** | units saved from waste | Dashboard |
+| **1 084** | units saved from waste | Dashboard |
 | **+24.7 %** | forecast beats the naive run-rate (MAE 3.12 → 2.35) | Model |
 | **×1.53** | measured promo lift | Model |
 | **82** | lots with no expiry date — forced to human check | Model, Queue |
@@ -78,7 +78,7 @@ Covered above. Have the number ready: the trained classifier scores ≈0.225.
 > wrong objective. On a lot you already own the purchase cost is **sunk** — the
 > only alternative to a discounted sale is a total write-off. Selling a unit at
 > 45.95 when it cost 55.10 recovers 45.95 instead of zero. Optimising recovered
-> revenue instead: **1 816 units saved, 78 959 MAD avoided**. 1 700 units do sell
+> revenue instead: **1 084 units saved, 48 880 MAD avoided**. 919 units do sell
 > below cost, and we show that number rather than hiding it."
 
 This is a real error, found and corrected, with both sets of numbers. Lead with
@@ -89,8 +89,8 @@ it if the jury asks about technical depth.
 ## 5. Demo path through the site — four clicks
 
 1. **Dashboard** (the landing page) — "81.8 % of the morning check is wasted
-   effort." Then the one line that frames everything: *of the 152 404 MAD at
-   stake, 78 959 is recoverable by marking down, 50 309 is already expired, and
+   effort." Then the one line that frames everything: *of the 122 326 MAD at
+   stake, 48 880 is recoverable by marking down, 50 309 is already expired, and
    23 136 is waiting on a manual check.* Point at the split bar — those three
    sum exactly to the total. Then where it concentrates: store S5, product
    Œufs/SKU030, and the per-day workload.

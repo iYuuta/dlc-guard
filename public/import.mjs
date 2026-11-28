@@ -100,12 +100,15 @@ export function run(tables, fallbackLift = 1.53) {
     if (cls !== 'monitor') actions.push({
       lot_id: id, store_id: lot.store_id || '—', sku: lot.sku || '—',
       name: products[lot.sku]?.name || lot.sku || id,
-      action: { withdraw: 'RETIRER', priority: 'DÉMARQUER', review: 'CONTRÔLER' }[cls],
+      action: { withdraw: 'RETIRER', priority: 'DISCOUNT', review: 'CONTRÔLER' }[cls],
       cls, days_left: daysLeft, quantity: qty,
       excess_units: +excess.toFixed(1),
       naive_selloff: naive === null ? null : +naive.toFixed(1),
       forecast_selloff: forecast === null ? null : +forecast.toFixed(1),
       markdown_pct: Math.round(md * 100),
+      unit_price: +price.toFixed(2),
+      price_after: +(price * (1 - md)).toFixed(2),
+      unit_cost: +cost.toFixed(2),
       value_at_stake_mad: +((cls === 'priority' ? excess : qty) * cost).toFixed(2),
       dlc_imputed: imp, reason,
     });

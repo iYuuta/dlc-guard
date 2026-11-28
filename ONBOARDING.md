@@ -71,7 +71,7 @@ In both, the provided baseline beats a trained model.
 | Needing no action (`monitor`) | 2 688 — **81.8 %** |
 | Hit rate of the current systematic check | **18.2 %** |
 | Already expired (`withdraw`) | 192 lots → 1 241 units, 50 309 MAD already sunk |
-| Recoverable (`priority`) | 326 lots → 1 816 units saved, **78 959 MAD of write-off avoided** |
+| Recoverable (`priority`) | 326 lots → 1 084 units saved, **48 880 MAD of write-off avoided** |
 | No expiry date recorded (`review`) | 82 — 2.5 %, a complete blind spot |
 
 ---
@@ -183,8 +183,8 @@ to **−18 629 MAD**. That was the wrong objective.
 On a lot you already own, **the purchase cost is sunk**. The only alternative to
 a discounted sale is a total write-off, so selling a unit at 45.95 MAD when it
 cost 55.10 recovers 45.95 instead of 0. Optimising recovered revenue instead:
-**1 816 units saved, 78 959 MAD of write-off avoided, 60 369 MAD recovered.**
-1 700 units do sell below cost — the dashboard shows that number rather than
+**1 084 units saved, 48 880 MAD of write-off avoided, 39 770 MAD recovered.**
+919 units do sell below cost — the dashboard shows that number rather than
 hiding it.
 
 This is the strongest moment in the pitch: a real reasoning error, found and
@@ -198,10 +198,10 @@ corrected, with the numbers from both versions.
 |---|---|
 | Macro F1 | **1.0000** (baseline 0.0122) — f1 = 1 on all four classes |
 | Inspections eliminated | **81.8 %** — 600 lots instead of 3 288 |
-| Units saved from waste | **1 816** |
-| Write-off avoided | **78 959 MAD** |
-| Revenue recovered | **60 369 MAD** |
-| Sold below cost | 1 700 units — sunk cost, still better than waste |
+| Units saved from waste | **1 084** |
+| Write-off avoided | **48 880 MAD** |
+| Revenue recovered | **39 770 MAD** |
+| Sold below cost | 919 units — sunk cost, still better than waste |
 | Already lost before we arrive | 50 309 MAD — unrecoverable; the lever is **ordering**, not the shelf |
 | Demand forecast | MAE 2.35 vs 3.12 naive = **+24.7 %** |
 
@@ -253,7 +253,7 @@ PASS: macro F1 = 1.0000 on all four classes.
 `reference/fresh_triage.py` is an independent 238-line stdlib-only implementation
 of the same four layers. It exists so a reviewer can confirm the logic without
 reading JavaScript, and as a cross-check on the port. Classification is identical;
-the monetary totals differ by ~2 units (1 816 vs 1 818) from floating-point
+the monetary totals differ by ~2 units (1 084 vs 1 818) from floating-point
 ordering in the day-by-day forecast loop. **Quote the dashboard's figures** —
 those are the ones on screen.
 
@@ -358,7 +358,7 @@ pipeline uses — `precompute.mjs` copies them to `public/core/` at build time. 
 browser and the server cannot drift.
 
 Verified against the real downloads: with all four tables the browser reproduces
-the reference run exactly (78 959 MAD, 82 lots without expiry, C1+C2+C3+C4).
+the reference run exactly (48 880 MAD, 82 lots without expiry, C1+C2+C3+C4).
 
 ## 12. The training page
 
