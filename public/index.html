@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#640705">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23640705%27/%3E%3Cpath d=%27M10 8h6a8 8 0 010 16h-6z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/libre-franklin.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=expiry-loss-restore-1">
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -92,20 +92,22 @@
     <div id="v-dash" class="pane" hidden>
       <div class="overview-content">
         <div class="overview-heading">
-          <div><p class="eyebrow">Freshness overview</p><h1>Recover value before expiry.</h1><p class="scope" id="dh-scope"></p></div>
+          <div><p class="eyebrow">Freshness overview</p><h1>Reduce losses before expiry.</h1><p class="scope" id="dh-scope"></p></div>
           <button class="btn primary" data-queue="priority">Open discount queue <svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="impact-layout">
           <section class="recovery-panel" aria-labelledby="recovery-heading">
-            <div class="recovery-top"><span class="eyebrow" id="recovery-heading">Projected revenue gain</span><svg class="icon"><use href="#i-leaf"/></svg></div>
-            <p class="recovery-amount" id="dh-revenue"></p>
-            <p class="recovery-caption" id="dh-revenue-caption"></p>
+            <div class="recovery-top"><span class="eyebrow" id="recovery-heading">Projected expiry loss · without discounts</span><svg class="icon"><use href="#i-leaf"/></svg></div>
+            <p class="recovery-amount" id="dh-loss"></p>
+            <p class="recovery-caption" id="dh-loss-caption"></p>
             <div class="recovery-footer"><span id="dh-units"></span><button class="light-link" data-queue="priority">Review discounts <svg class="icon"><use href="#i-arrow"/></svg></button></div>
           </section>
-          <section class="focus-panel" aria-labelledby="focus-heading">
-            <h2 id="focus-heading">Focus checks on the right lots.</h2>
-            <p>Bring the lots that need a decision to the front.</p>
-            <div id="dh-focus"></div>
+          <section class="risk-panel" aria-labelledby="risk-heading">
+            <p class="eyebrow">What discounts could prevent</p>
+            <h2 id="risk-heading">Projected expiry loss avoided.</h2>
+            <p class="risk-caption">With the recommended discounts.</p>
+            <div id="dh-risk"></div>
+            <p class="risk-note">This values the projected reduction in expired stock at purchase cost. It is not profit or confirmed cash savings.</p>
           </section>
         </div>
         <p class="estimate-caption" id="dh-estimate"></p>
@@ -121,6 +123,10 @@
           </section>
           <section class="spotlight-panel" id="dh-spotlight"></section>
         </div>
+        <details class="history-panel workload-panel">
+          <summary><span>How triage reduces the review queue</span><span class="history-summary" id="dh-workload-summary"></span></summary>
+          <div class="focus-panel"><h2>Focus checks on the right lots.</h2><p>Reference-rule workload, not measured staff time.</p><div id="dh-focus"></div></div>
+        </details>
         <details class="history-panel" id="dh-history">
           <summary><span>How the opportunity changes over time</span><span class="history-summary">Surplus stock value <span aria-hidden="true">+</span></span></summary>
           <div id="dh-trend"></div>
@@ -177,6 +183,6 @@
 
 <div id="action-toast" class="action-toast" role="status" aria-live="polite" hidden></div>
 <div id="discount-tooltip" class="discount-tooltip" role="tooltip" hidden></div>
-<script type="module" src="/app.js"></script>
+<script type="module" src="/app.js?v=expiry-loss-restore-1"></script>
 </body>
 </html>

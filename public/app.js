@@ -271,7 +271,7 @@ function renderData() {
 
 function renderDash() {
   const total = res.scope.lots;
-  const pricing = M.pricing || pricingSummary(ALL, res.decisionEvidence);
+  const pricing = M.pricing?.baselineStockCost !== undefined ? M.pricing : pricingSummary(ALL, res.decisionEvidence);
   const priority = ALL.filter(a => a.cls === 'priority');
   const priced = ALL.some(a => a.unit_price > 0 || a.unit_cost > 0);
   const date = value => {
@@ -282,21 +282,31 @@ function renderDash() {
   const from = date(res.scope.from), to = date(res.scope.to);
   $('#dh-scope').textContent = [from && to ? `${from} – ${to}` : 'Selected dataset',
     `${res.scope.stores} stores`, `${fmt(total)} lots reviewed`].join(' · ');
-  $('#dh-revenue').innerHTML = !priority.length ? 'No surplus flagged'
-    : priced ? `+${fmt(pricing.incrementalRevenue)} <span>MAD</span>` : 'Add your prices';
-  $('#dh-revenue-caption').textContent = !priority.length ? 'No lots need a discount review in this dataset.'
-    : priced ? 'Compared with no discount, using demand-capped sales at each recommended price.'
-    : 'Import unit prices to estimate the value of the opportunity.';
-  $('#dh-units').innerHTML = `<strong>${fmt(Math.floor(pricing.extraUnits))}</strong> additional units projected sold`;
-  $('#dh-estimate').textContent = 'Sum of independent lot scenarios under an assumed price response. Shared store/product demand is not reconciled; these are not confirmed sales.';
+  $('#dh-loss').innerHTML = !priority.length ? 'No surplus flagged'
+    : pricing.costedLots ? `${pricing.baselineStockCost > 0 ? '−' : ''}${fmt(pricing.baselineStockCost)} <span>MAD</span>` : 'Add unit costs';
+  $('#dh-loss-caption').textContent = !priority.length ? 'No near-expiry surplus is flagged in this dataset.'
+    : pricing.costedLots ? 'Purchase cost of stock expected to expire unsold if prices stay unchanged.'
+    : 'Import purchase costs to estimate the projected expiry loss.';
+  $('#dh-units').innerHTML = `<strong>${fmt(M.savedUnits)}</strong> units expected to remain unsold without discounts`;
+  $('#dh-estimate').textContent = 'Illustrative scenario. Demand is estimated per lot and may overlap across lots; actual expiry losses may differ.';
+  const riskMax = Math.max(pricing.baselineStockCost, pricing.recommendedStockCost, 1);
+  const displayedLossReduction = Math.round(pricing.baselineStockCost) - Math.round(pricing.recommendedStockCost);
+  const reductionPct = pricing.baselineStockCost > 0 ? Math.round(pricing.stockCostReduction / pricing.baselineStockCost * 100) : 0;
+  $('#dh-risk').innerHTML = pricing.costedLots ? `
+    <p class="risk-gain ${displayedLossReduction < 0 ? 'worse' : ''}">${displayedLossReduction >= 0 ? '+' : '−'}${fmt(Math.abs(displayedLossReduction))} <span>MAD</span></p>
+    <p class="risk-gain-caption">${Math.abs(reductionPct)}% ${reductionPct >= 0 ? 'lower' : 'higher'} projected expiry loss</p>
+    <div class="loss-breakdown" role="img" aria-label="${Math.max(0, reductionPct)}% of the original projected loss avoided; ${Math.max(0, 100-reductionPct)}% remains"><i style="width:${Math.max(0, Math.min(100, pricing.stockCostReduction / riskMax * 100))}%"></i></div>
+    <div class="risk-remaining"><span>Remaining projected loss</span><strong>${pricing.recommendedStockCost > 0 ? '−' : ''}${fmt(pricing.recommendedStockCost)} <small>MAD</small></strong></div>`
+    : '<p class="scope">Add unit costs and a valid forecast to compare projected expiry loss.</p>';
   const actionable = M.actionable;
+  $('#dh-workload-summary').textContent = `${fmt(actionable)} of ${fmt(total)} reference lots flagged`;
   $('#dh-focus').innerHTML = `
     <div class="focus-comparison"><div><span>Without triage</span><b>${fmt(total)} <small>lots</small></b></div><div class="focus-track"><i style="width:100%"></i></div></div>
     <div class="focus-comparison focused"><div><span>With DLC Guard</span><b>${fmt(actionable)} <small>to act on</small></b></div><div class="focus-track"><i style="width:${total ? actionable / total * 100 : 0}%"></i></div></div>
     <div class="focus-result"><strong>${M.controlsRemovedPct}%</strong><span>fewer lots in the action queue</span></div>`;
   const sumFor = cls => ALL.filter(a => a.cls === cls).reduce((sum, a) => sum + (a.value_at_stake_mad || 0), 0);
   const paths = [
-    { cls: 'priority', icon: 'tag', title: 'Choose a better price', value: pricing.incrementalRevenue, label: 'projected additional revenue', text: 'Prefer the discount that earns more, even if some stock remains.', link: 'Review discounts' },
+    { cls: 'priority', icon: 'tag', title: 'Reduce expiry losses', value: displayedLossReduction, label: 'projected expiry loss reduction', text: 'Review discounts for stock expected to remain unsold.', link: 'Review discounts' },
     { cls: 'withdraw', icon: 'stop', title: 'Withdraw expired lots', value: M.sunkMad, label: 'stock already expired', text: 'Remove from sale. This value cannot be recovered.', link: 'Review withdrawals' },
     { cls: 'review', icon: 'date', title: 'Check uncertain lots', value: sumFor('review'), label: 'stock awaiting a check', text: 'Verify dates and data before making a decision.', link: 'Check these lots' },
   ];
@@ -304,7 +314,7 @@ function renderDash() {
   $('#dh-decisions').innerHTML = paths.map((p, i) => `<article class="decision-path ${p.cls === 'priority' ? 'decision-opportunity' : ''}">
     <div class="decision-top"><svg class="icon"><use href="#i-${p.icon}"/></svg><span>${String(i + 1).padStart(2, '0')}</span></div>
     <h3>${p.title}</h3><p class="decision-count">${fmt(p.cls === 'priority' ? priority.filter(a => a.markdown_pct > 0).length : res.counts[p.cls] || 0)} lots</p>
-    <p class="decision-value">${priced ? fmt(p.value) : '—'} <span>MAD</span></p><span class="decision-value-label">${p.label}</span>
+    <p class="decision-value">${(p.cls === 'priority' ? pricing.costedLots : priced) ? fmt(p.value) : '—'} <span>MAD</span></p><span class="decision-value-label">${p.label}</span>
     <p class="decision-description">${p.text}</p><button class="text-link" data-queue="${p.cls}">${p.link}<svg class="icon"><use href="#i-arrow"/></svg></button>
   </article>`).join('');
 

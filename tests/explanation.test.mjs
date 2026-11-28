@@ -118,3 +118,29 @@ test('dashboard gain is demand-capped incremental revenue, not all surplus value
   assert.equal(summary.comparedLots, 326);
   assert.notEqual(Math.round(summary.incrementalRevenue), reference.metrics.recoveredMad);
 });
+
+test('stock-at-risk comparison values only projected leftovers at purchase cost', () => {
+  const summary = pricingSummary(reference.actions, evidence);
+  close(summary.baselineStockCost, 48880.46);
+  close(summary.recommendedStockCost, 27909.75);
+  close(summary.stockCostReduction, 20970.72);
+  close(summary.stockCostReduction, summary.baselineStockCost - summary.recommendedStockCost, 1e-7);
+  assert.equal(summary.costedLots, 326);
+  const e = explainDiscount(lot('L1668'), evidence);
+  const one = pricingSummary([lot('L1668')], evidence);
+  close(one.recommendedStockCost, e.recommended.leftover * lot('L1668').unit_cost, 1e-7);
+});
+
+test('unknown unit costs and unrelated actions do not invent a stock-risk valuation', () => {
+  const summary = pricingSummary([
+    { ...lot('L1668'), unit_cost: null },
+    { ...lot('L1668'), unit_cost: undefined },
+    { ...lot('L1668'), unit_cost: -1 },
+    reference.actions.find(a => a.cls === 'withdraw'),
+    reference.actions.find(a => a.cls === 'review'),
+  ], evidence);
+  assert.equal(summary.costedLots, 0);
+  assert.equal(summary.baselineStockCost, 0);
+  assert.equal(summary.recommendedStockCost, 0);
+  assert.equal(summary.stockCostReduction, 0);
+});

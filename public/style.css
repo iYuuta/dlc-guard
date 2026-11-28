@@ -350,6 +350,32 @@ h4.sec { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform:
 .focus-result { display: flex; align-items: center; gap: 14px; padding-top: 2px; }
 .focus-result strong { font-size: 28px; letter-spacing: -.04em; font-weight: 600; color: var(--brand); }
 .focus-result span { color: var(--ink-2); font-size: 12px; max-width: 18ch; }
+.risk-panel { padding: 26px 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
+.risk-panel > .eyebrow { font-size: 10px; margin: 0 0 8px; }
+.risk-panel h2 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+.risk-caption { margin: 0 0 22px; font-size: 12px; color: var(--ink-2); }
+.risk-comparison { margin-bottom: 17px; }
+.risk-comparison > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.risk-comparison span { font-size: 12px; color: var(--ink-2); }
+.risk-comparison strong { font-size: 21px; font-weight: 550; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.risk-comparison small, .risk-reduction small { font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.risk-track { height: 8px; border-radius: 2px; background: var(--line-soft); overflow: hidden; }
+.risk-track i { display: block; height: 100%; background: #c9cbd0; }
+.risk-comparison.recommended .risk-track i { background: var(--brand); }
+.risk-reduction { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 12px; padding-top: 3px; color: var(--good); }
+.risk-reduction strong { font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
+.risk-reduction span { font-size: 11px; }
+.risk-gain { margin: 20px 0 4px; font-size: clamp(36px, 3.4vw, 52px); line-height: 1.15; letter-spacing: -.045em; font-weight: 550; color: var(--good); font-variant-numeric: tabular-nums; }
+.risk-gain.worse { color: var(--critical); }
+.risk-gain > span { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.risk-gain-caption { margin: 0 0 22px; font-size: 12px; color: var(--good); }
+.loss-breakdown { height: 8px; border-radius: 2px; overflow: hidden; background: #d8dadf; }
+.loss-breakdown i { display: block; height: 100%; background: var(--good); }
+.risk-remaining { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--ink-2); }
+.risk-remaining strong { font-size: 19px; font-weight: 550; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+.risk-remaining small { font-size: 11px; font-weight: 400; }
+.risk-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 10px; line-height: 1.5; color: var(--ink-2); }
+.workload-panel .focus-panel { max-width: 560px; margin: 0 0 20px; }
 .estimate-caption { font-size: 11px; line-height: 1.5; color: var(--ink-3); margin: 10px 0 28px; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
 .section-heading h2 { font-size: 18px; line-height: 1.4; letter-spacing: -.025em; font-weight: 600; margin: 0; }
@@ -415,7 +441,7 @@ h4.sec { margin: 0 0 8px; font-size: 11px; letter-spacing: .1em; text-transform:
   .overview-heading { align-items: flex-start; }
   .overview-heading > .btn { font-size: 12px; padding: 10px 12px; }
   .impact-layout { grid-template-columns: 1.2fr 1fr; gap: 16px; }
-  .recovery-panel, .focus-panel { padding: 22px; }
+  .recovery-panel, .focus-panel, .risk-panel { padding: 22px; }
   .recovery-footer { flex-wrap: wrap; gap: 12px; }
   .decision-path { padding: 20px; }
   .operations-layout { grid-template-columns: 1fr; }

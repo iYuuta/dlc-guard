@@ -93,11 +93,18 @@ export function explainDiscount(a, evidence) {
 /** Sum independent lot scenarios; shared store/SKU demand is not reconciled. */
 export function pricingSummary(actions, evidence) {
   const totals = { baselineRevenue: 0, recommendedRevenue: 0, incrementalRevenue: 0,
-    baselineSold: 0, recommendedSold: 0, extraUnits: 0, leftoverUnits: 0, comparedLots: 0 };
+    baselineSold: 0, recommendedSold: 0, extraUnits: 0, leftoverUnits: 0, comparedLots: 0,
+    baselineStockCost: 0, recommendedStockCost: 0, stockCostReduction: 0, costedLots: 0 };
   for (const a of actions) {
     const e = explainDiscount(a, evidence);
-    if (!e.available || e.recommended.revenue === null) continue;
+    if (!e.available) continue;
     const baseline = e.scenarios.find(s => s.percent === 0), recommended = e.recommended;
+    if (Number.isFinite(a.unit_cost) && a.unit_cost > 0) {
+      totals.baselineStockCost += baseline.leftover * a.unit_cost;
+      totals.recommendedStockCost += recommended.leftover * a.unit_cost;
+      totals.costedLots++;
+    }
+    if (recommended.revenue === null) continue;
     totals.comparedLots++;
     totals.baselineRevenue += baseline.revenue;
     totals.recommendedRevenue += recommended.revenue;
@@ -107,5 +114,6 @@ export function pricingSummary(actions, evidence) {
   }
   totals.incrementalRevenue = totals.recommendedRevenue - totals.baselineRevenue;
   totals.extraUnits = totals.recommendedSold - totals.baselineSold;
+  totals.stockCostReduction = totals.baselineStockCost - totals.recommendedStockCost;
   return totals;
 }
