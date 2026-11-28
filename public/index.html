@@ -4,41 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DLC Guard — fresh lot triage</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e0e0d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%230ca30c%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#640705">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23640705%27/%3E%3Cpath d=%27M10 8h6a8 8 0 010 16h-6z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/libre-franklin.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></symbol>
+  <symbol id="i-model" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 15l4-5 4 3 5-8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-9-2-17 2-15 10 1 5 8 6 11 1 2-3 2-7 4-11ZM4 21l10-12"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="m3 9 2-6h14l2 6M3 9c0 4 5 4 6 0 1 4 5 4 6 0 1 4 6 4 6 0M5 13v8h14v-8M9 21v-6h6v6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="m8 3-5 5v8l5 5h8l5-5V8l-5-5ZM9 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-9 3v3m0 2v.1"/></symbol>
+</defs></svg>
 
 <header class="topbar">
-  <div class="brand">
-    <span class="dot">◍</span>
-    <span>DLC Guard<small id="store-label">One Retail · fresh</small></span>
-  </div>
+  <a class="brand" href="#/dash" aria-label="DLC Guard overview"><span class="retail-wordmark">One Retail<span>H&amp;S GROUP</span></span><span class="brand-divider"></span><span class="product-wordmark">DLC Guard<small>Fresh stock operations</small></span></a>
   <div class="spacer"></div>
+  <span class="dataset-label" id="store-label">Reference dataset</span>
   <div class="progress-wrap">
     <span id="prog-text">0 / 0 done</span>
     <span class="progress"><i id="prog-bar" style="width:0"></i></span>
-    <button class="ctl" id="reset" title="Reset the day">↺</button>
+    <button class="ctl reset-button" id="reset" title="Reset completed actions" aria-label="Reset completed actions">↺</button>
   </div>
 </header>
 
 <div class="shell">
-  <nav class="side">
-    <div class="grp">Overview</div>
-    <a href="#/dash" data-v="dash" class="on">▦ Dashboard</a>
-    <div class="grp">Operations</div>
-    <a href="#/worklist" data-v="worklist">📋 Morning queue <span class="cnt" id="n-work"></span></a>
-    <a href="#/done" data-v="done">✓ Done <span class="cnt" id="n-done"></span></a>
-    <a href="#/import" data-v="import">⭱ Import <span class="cnt" id="n-imp"></span></a>
-    <div class="grp">System</div>
-    <a href="#/model" data-v="model">◍ Model</a>
+  <nav class="side" aria-label="Main navigation">
+    <div class="grp">Workspace</div>
+    <a href="#/dash" data-v="dash" class="on"><svg class="icon"><use href="#i-grid"/></svg>Overview</a>
+    <a href="#/worklist" data-v="worklist"><svg class="icon"><use href="#i-list"/></svg>Action queue <span class="cnt" id="n-work"></span></a>
+    <a href="#/done" data-v="done"><svg class="icon"><use href="#i-check"/></svg>Completed <span class="cnt" id="n-done"></span></a>
+    <div class="grp">Manage</div>
+    <a href="#/import" data-v="import"><svg class="icon"><use href="#i-upload"/></svg>Import data <span class="cnt" id="n-imp"></span></a>
+    <a href="#/model" data-v="model"><svg class="icon"><use href="#i-model"/></svg>Model &amp; validation</a>
   </nav>
 
   <main class="work">
     <!-- worklist -->
     <div id="v-worklist">
       <div class="queue-heading">
-        <div><h2 id="queue-title">Morning queue</h2><p id="queue-subtitle">Review the recommendation, then mark each lot done.</p></div>
+        <div><h2 id="queue-title">Action queue</h2><p id="queue-subtitle">Review the recommendation, then mark each lot done.</p></div>
         <span id="queue-count" class="queue-count"></span>
       </div>
       <div class="toolbar">
@@ -55,7 +67,7 @@
         </div>
       </div>
       <div class="donebar" id="donebar" hidden>
-        <span><b id="done-n">0</b> lots handled this morning</span>
+        <span><b id="done-n">0</b> completed actions</span>
         <div class="spacer"></div>
         <button class="ctl" id="done-reset">Reopen all</button>
       </div>
@@ -71,40 +83,41 @@
 
     <!-- dashboard -->
     <div id="v-dash" class="pane" hidden>
-      <div class="pane-head">
-        <div>
-          <h2>Fresh lot triage</h2>
-          <p class="sub" id="dh-scope"></p>
+      <div class="overview-content">
+        <div class="overview-heading">
+          <div><p class="eyebrow">Freshness overview</p><h1>Recover value before expiry.</h1><p class="scope" id="dh-scope"></p></div>
+          <button class="btn primary" data-queue="all">Open action queue <svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
-        <a class="btn primary" href="#/worklist">Open the queue →</a>
-      </div>
+        <div class="impact-layout">
+          <section class="recovery-panel" aria-labelledby="recovery-heading">
+            <div class="recovery-top"><span class="eyebrow" id="recovery-heading">The opportunity before expiry</span><svg class="icon"><use href="#i-leaf"/></svg></div>
+            <p class="recovery-amount" id="dh-revenue"></p>
+            <p class="recovery-caption" id="dh-revenue-caption"></p>
+            <div class="recovery-footer"><span id="dh-units"></span><button class="light-link" data-queue="priority">Review discounts <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          </section>
+          <section class="focus-panel" aria-labelledby="focus-heading">
+            <h2 id="focus-heading">Focus checks on the right lots.</h2>
+            <p>Bring the lots that need a decision to the front.</p>
+            <div id="dh-focus"></div>
+          </section>
+        </div>
+        <p class="estimate-caption" id="dh-estimate"></p>
 
-      <div class="tiles" id="dh-kpi"></div>
+        <div class="section-heading"><h2>What needs attention</h2><span id="dh-action-count"></span></div>
+        <div id="dh-decisions" class="decision-paths"></div>
 
-      <div class="card">
-        <h4 class="sec">Where the value sits</h4>
-        <p class="sub" id="dh-split-lede"></p>
-        <div class="bar" id="dh-split"></div>
-        <div class="legend" id="dh-split-legend"></div>
-      </div>
-
-      <div class="dash-grid">
-        <div class="card"><h4 class="sec">By store</h4><div id="dh-store"></div></div>
-        <div class="card"><h4 class="sec">By product</h4><div id="dh-sku"></div></div>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">Value at stake per day</h4>
-        <p class="sub">Each column is one morning's workload, stacked by action.</p>
-        <div id="dh-day"></div>
-        <div class="legend" id="dh-day-legend" style="margin-top:10px"></div>
-      </div>
-
-      <div class="card">
-        <h4 class="sec">Store detail</h4>
-        <table class="t"><thead><tr><th>Store</th><th class="n">Lots</th><th class="n">To handle</th>
-        <th class="n">Surplus units</th><th class="n">Loss avoided</th><th class="n">MAD at stake</th></tr></thead>
-        <tbody id="dh-table"></tbody></table>
+        <div class="operations-layout">
+          <section class="store-panel">
+            <div class="section-heading"><div><p class="eyebrow">Where to start</p><h2>Stores with the most surplus</h2></div><svg class="icon"><use href="#i-store"/></svg></div>
+            <div class="store-labels"><span>Store / discount queue</span><span>Surplus stock · MAD</span></div>
+            <div id="dh-stores"></div>
+          </section>
+          <section class="spotlight-panel" id="dh-spotlight"></section>
+        </div>
+        <details class="history-panel" id="dh-history">
+          <summary><span>How the opportunity changes over time</span><span class="history-summary">Surplus stock value <span aria-hidden="true">+</span></span></summary>
+          <div id="dh-trend"></div>
+        </details>
       </div>
     </div>
 
@@ -153,7 +166,7 @@
     <!-- model -->
     <div id="v-model" class="pane" hidden>
       <h2>Model</h2>
-      <p class="sub">C1 is a rule, so it is exact. C2 and C3 are learned, so they are estimates.</p>
+      <p class="sub">Expiry rules guide triage. Demand forecasts support discount recommendations.</p>
       <div class="card">
         <h4 style="margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
           C1 · Triage — official scorer <span class="mono">retail-bench-v1</span></h4>

@@ -1,13 +1,13 @@
 // DLC Guard — operator worklist. No framework, no build step.
 const $ = s => document.querySelector(s);
-const fmt = n => new Intl.NumberFormat('fr-FR').format(Math.round(n));
+const fmt = n => new Intl.NumberFormat('en-GB').format(Math.round(n));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const CLS = {
-  withdraw: { label: 'WITHDRAW',  icon: '✖', color: 'var(--cat-1)', n: 'Withdraw' },
-  priority: { label: 'DISCOUNT',  icon: '▼', color: 'var(--cat-2)', n: 'Discount' },
-  review:   { label: 'CHECK',     icon: '⚠', color: 'var(--cat-3)', n: 'Check' },
-  monitor:  { label: 'IGNORE',    icon: '✓', color: 'var(--cat-4)', n: 'Ignore' },
+  withdraw: { label: 'WITHDRAW',  icon: 'stop', color: 'var(--cat-1)', n: 'Withdraw' },
+  priority: { label: 'DISCOUNT',  icon: 'tag', color: 'var(--cat-2)', n: 'Discount' },
+  review:   { label: 'CHECK',     icon: 'date', color: 'var(--cat-3)', n: 'Check' },
+  monitor:  { label: 'IGNORE',    icon: 'check', color: 'var(--cat-4)', n: 'Ignore' },
 };
 const ORDER = ['withdraw', 'priority', 'review'];
 const KEY = 'dlcguard.done.v1';
@@ -17,7 +17,13 @@ import { readFile, run as runPipeline } from '/import.mjs';
 const REF = await fetch('/data/results.json').then(r => r.json());
 let res = REF;
 let M = res.metrics, ALL = res.actions;
-const useDataset = d => { res = d; M = d.metrics; ALL = d.actions; done = new Set(); save(); };
+const useDataset = d => {
+  res = d; M = d.metrics; ALL = d.actions; done = new Set(); openLot = null; tab = 'all'; save();
+  $('#q').value = '';
+  $('#f-store').innerHTML = '<option value="">All stores</option>' + [...new Set(ALL.map(a => a.store_id))].sort()
+    .map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('#store-label').textContent = res.imported ? 'Imported dataset' : 'Reference dataset';
+};
 let done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 let tab = 'all', openLot = null;
 
@@ -25,7 +31,7 @@ const save = () => localStorage.setItem(KEY, JSON.stringify([...done]));
 const stores = [...new Set(ALL.map(a => a.store_id))].sort();
 $('#f-store').innerHTML = `<option value="">All stores</option>` +
   stores.map(s => `<option value="${s}">${s}</option>`).join('');
-$('#store-label').textContent = res.imported ? 'Imported data' : 'One Retail · fresh';
+$('#store-label').textContent = res.imported ? 'Imported dataset' : 'Reference dataset';
 
 // ---------- filtering ----------
 function pool() {
@@ -106,7 +112,7 @@ function row(a) {
   const c = CLS[a.cls], isDone = done.has(a.lot_id), isOpen = openLot === a.lot_id;
   return `<div class="row ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}" data-lot="${esc(a.lot_id)}">
     <button class="chk" aria-label="${isDone ? 'Reopen' : 'Mark done:'} ${esc(a.name)} lot ${esc(a.lot_id)}" aria-pressed="${isDone}">${isDone ? '✓' : ''}</button>
-    <span class="badge b-${a.cls}"><i>${c.icon}</i>${c.label}</span>
+    <span class="badge b-${a.cls}"><svg class="icon"><use href="#i-${c.icon}"/></svg>${c.label}</span>
     <span class="title"><b>${esc(a.name)}</b><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
@@ -134,7 +140,7 @@ function render() {
   const showDone = location.hash === '#/done';
   $('#tabs').hidden = showDone;
   $('#donebar').hidden = !showDone;
-  $('#queue-title').textContent = showDone ? 'Completed lots' : 'Morning queue';
+  $('#queue-title').textContent = showDone ? 'Completed lots' : 'Action queue';
   $('#queue-subtitle').textContent = showDone ? 'Review completed actions or reopen a lot.' : 'Review the recommendation, then mark each lot done.';
   let rows = p.filter(a => showDone ? done.has(a.lot_id) : !done.has(a.lot_id));
   if (!showDone && tab !== 'all') rows = rows.filter(a => a.cls === tab);
@@ -147,7 +153,8 @@ function render() {
   const total = ALL.length, d = ALL.filter(a => done.has(a.lot_id)).length;
   $('#done-n').textContent = fmt(d);
   $('#queue-count').textContent = `${fmt(rows.length)} ${showDone ? 'completed' : 'to handle'}`;
-  $('#prog-text').textContent = `${d} / ${total} done`;
+  $('#prog-text').innerHTML = `${d} / ${total}<span class="completion-word"> completed</span>`;
+  $('#prog-text').setAttribute('aria-label', `${d} of ${total} actions completed`);
   $('#prog-bar').style.width = (total ? (d / total) * 100 : 0) + '%';
   $('#n-work').textContent = total - d;
   $('#n-done').textContent = d;
@@ -161,8 +168,11 @@ function route() {
   $('#v-dash').hidden = view !== 'dash';
   $('#v-model').hidden = view !== 'model';
   $('#v-import').hidden = view !== 'import';
-  for (const a of document.querySelectorAll('nav.side a'))
+  for (const a of document.querySelectorAll('nav.side a')) {
     a.classList.toggle('on', a.dataset.v === view);
+    if (a.dataset.v === view) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
   if (view === 'model') renderModel();
   if (view === 'data') renderData();
   if (view === 'model') renderTraining();
@@ -218,86 +228,73 @@ function renderData() {
 
 
 function renderDash() {
-  const A = res.analytics;
-  if (!A) {
-    $('#dh-kpi').innerHTML = `<div class="tile"><small>Unavailable</small><strong>—</strong>
-      <em>Aggregates are not computed for imported data.</em></div>`;
-    for (const i of ['#dh-split','#dh-split-legend','#dh-store','#dh-sku','#dh-day','#dh-day-legend','#dh-table'])
-      $(i).innerHTML = '';
-    $('#dh-split-lede').textContent = '';
-    return;
-  }
   const total = res.scope.lots;
-  const byCls0 = Object.fromEntries(A.byClass.map(c => [c.cls, c]));
-  const atStake = ['priority', 'withdraw', 'review'].reduce((s, k) => s + byCls0[k].mad, 0);
-  const months = { '11': 'November', '10': 'October', '12': 'December' };
-  const d = x => `${+x.slice(8)} ${months[x.slice(5, 7)] || x.slice(5, 7)}`;
-  $('#dh-scope').textContent =
-    `${res.scope.stores} stores · ${res.scope.skus} fresh products · ${fmt(total)} lots · ${d(res.scope.from)} to ${d(res.scope.to)}`;
-
-  $('#dh-kpi').innerHTML = [
-    `<div class="tile kpi-hero"><small>Checks eliminated</small><strong>${M.controlsRemovedPct} %</strong>
-      <em>${fmt(M.actionable)} lots need action, ${fmt(total - M.actionable)} do not</em></div>`,
-    tile('Value at stake', fmt(atStake) + ' MAD', 'across the lots needing action'),
-    tile('Recoverable', fmt(M.avoidedWasteMad) + ' MAD', `${fmt(M.savedUnits)} units, if marked down today`),
-    tile('Already lost', fmt(M.sunkMad) + ' MAD', 'expired before triage — sunk'),
-  ].join('');
-
-  // one split, three parts — they sum to the value at stake
-  const parts = ['priority', 'withdraw', 'review'].map(k => ({ k, ...byCls0[k] }));
-  const sum = parts.reduce((s, p) => s + p.mad, 0) || 1;
-  const WORD = { priority: 'recoverable by discounting', withdraw: 'already expired',
-                 review: 'waiting on a manual check' };
-  $('#dh-split-lede').innerHTML =
-    `Of the <strong>${fmt(sum)} MAD</strong> at stake, ` +
-    parts.map(p => `<strong>${fmt(p.mad)}</strong> is ${WORD[p.k]}`).join(', ') + '.';
-  $('#dh-split').innerHTML = parts.map(p => {
-    const pct = (p.mad / sum) * 100;
-    return `<div style="flex:${p.mad};background:${CLS[p.k].color}"
-      title="${CLS[p.k].label} — ${fmt(p.mad)} MAD across ${fmt(p.lots)} lots">
-      ${pct > 9 ? `<span class="lbl">${pct.toFixed(0)} %</span>` : ''}</div>`;
-  }).join('');
-  $('#dh-split-legend').innerHTML = parts.map(p =>
-    `<span><i style="background:${CLS[p.k].color}"></i>${CLS[p.k].label} — ${fmt(p.mad)} MAD · ${fmt(p.lots)} lots</span>`).join('');
-
-  const hbars = (rows, labelOf, subOf, valueOf, color) => {
-    const mx = Math.max(...rows.map(valueOf)) || 1;
-    return `<div class="hbars">` + rows.map(r => `
-      <div class="hbar"><span class="lab">${esc(labelOf(r))}${subOf ? `<small>${esc(subOf(r))}</small>` : ''}</span>
-        <span class="tr"><i style="width:${(valueOf(r) / mx) * 100}%;background:${color}"
-          title="${esc(labelOf(r))} — ${fmt(valueOf(r))} MAD"></i></span>
-        <span class="vv">${fmt(valueOf(r))}</span></div>`).join('') + `</div>`;
+  const priority = ALL.filter(a => a.cls === 'priority');
+  const priced = ALL.some(a => a.unit_price > 0 || a.unit_cost > 0);
+  const date = value => {
+    if (!value) return null;
+    const d = new Date(value);
+    return Number.isFinite(d.getTime()) ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : null;
   };
-  $('#dh-store').innerHTML = hbars(A.byStore, r => r.store, r => `${r.actionable} lots`, r => r.mad, 'var(--cat-1)');
-  $('#dh-sku').innerHTML   = hbars(A.bySku.slice(0, 10), r => r.name, r => r.sku, r => r.mad, 'var(--cat-3)');
+  const from = date(res.scope.from), to = date(res.scope.to);
+  $('#dh-scope').textContent = [from && to ? `${from} – ${to}` : 'Selected dataset',
+    `${res.scope.stores} stores`, `${fmt(total)} lots reviewed`].join(' · ');
+  $('#dh-revenue').innerHTML = !priority.length ? 'No surplus flagged'
+    : priced ? `${fmt(M.recoveredMad)} <span>MAD</span>` : 'Add your prices';
+  $('#dh-revenue-caption').textContent = !priority.length ? 'No lots need a discount review in this dataset.'
+    : priced ? 'Potential sales from surplus, after recommended discounts.'
+    : 'Import unit prices to estimate the value of the opportunity.';
+  $('#dh-units').innerHTML = `<strong>${fmt(M.savedUnits)}</strong> surplus units to prioritise`;
+  $('#dh-estimate').textContent = 'Scenario estimates for the selected dataset. Revenue and waste reduction are not confirmed sales.';
+  const actionable = M.actionable;
+  $('#dh-focus').innerHTML = `
+    <div class="focus-comparison"><div><span>Without triage</span><b>${fmt(total)} <small>lots</small></b></div><div class="focus-track"><i style="width:100%"></i></div></div>
+    <div class="focus-comparison focused"><div><span>With DLC Guard</span><b>${fmt(actionable)} <small>to act on</small></b></div><div class="focus-track"><i style="width:${total ? actionable / total * 100 : 0}%"></i></div></div>
+    <div class="focus-result"><strong>${M.controlsRemovedPct}%</strong><span>fewer lots in the action queue</span></div>`;
+  const sumFor = cls => ALL.filter(a => a.cls === cls).reduce((sum, a) => sum + (a.value_at_stake_mad || 0), 0);
+  const paths = [
+    { cls: 'priority', icon: 'tag', title: 'Sell before expiry', value: M.avoidedWasteMad, label: 'surplus stock value', text: 'Target the surplus with a recommended discount.', link: 'Review discounts' },
+    { cls: 'withdraw', icon: 'stop', title: 'Withdraw expired lots', value: M.sunkMad, label: 'stock already expired', text: 'Remove from sale. This value cannot be recovered.', link: 'Review withdrawals' },
+    { cls: 'review', icon: 'date', title: 'Check uncertain lots', value: sumFor('review'), label: 'stock awaiting a check', text: 'Verify dates and data before making a decision.', link: 'Check these lots' },
+  ];
+  $('#dh-action-count').textContent = `${fmt(actionable)} lots need attention`;
+  $('#dh-decisions').innerHTML = paths.map((p, i) => `<article class="decision-path ${p.cls === 'priority' ? 'decision-opportunity' : ''}">
+    <div class="decision-top"><svg class="icon"><use href="#i-${p.icon}"/></svg><span>${String(i + 1).padStart(2, '0')}</span></div>
+    <h3>${p.title}</h3><p class="decision-count">${fmt(res.counts[p.cls] || 0)} lots</p>
+    <p class="decision-value">${priced ? fmt(p.value) : '—'} <span>MAD</span></p><span class="decision-value-label">${p.label}</span>
+    <p class="decision-description">${p.text}</p><button class="text-link" data-queue="${p.cls}">${p.link}<svg class="icon"><use href="#i-arrow"/></svg></button>
+  </article>`).join('');
 
-  // stacked columns with a real value axis
-  const keys = ['withdraw', 'priority', 'review'];
-  const raw = Math.max(...A.byDay.map(x => x.mad)) || 1;
-  const step = Math.pow(10, Math.floor(Math.log10(raw / 4)));
-  const top = Math.ceil(raw / step) * step;
-  const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => top * f);
-  $('#dh-day').innerHTML = `
-    <div class="cols-wrap">
-      <div class="cols-axis">${ticks.map(t => `<span>${fmt(t)}</span>`).join('')}</div>
-      <div class="cols-plot">
-        ${ticks.map((t, i) => `<div class="gl" style="top:${(i / (ticks.length - 1)) * 100}%"></div>`).join('')}
-        <div class="cols-chart">${A.byDay.map(x => {
-          const h = (x.mad / top) * 100, tot = keys.reduce((s, k) => s + x[k], 0) || 1;
-          return `<div class="col" title="${d(x.day)} — ${fmt(x.mad)} MAD across ${x.actionable} lots">` +
-            keys.map(k => `<i style="height:${h * (x[k] / tot)}%;background:${CLS[k].color}"></i>`).join('') + `</div>`;
-        }).join('')}</div>
-      </div>
-    </div>
-    <div class="cols-x">${A.byDay.map(x => `<span>${+x.day.slice(8)}</span>`).join('')}</div>`;
-  $('#dh-day-legend').innerHTML = keys.map(k =>
-    `<span><i style="background:${CLS[k].color}"></i>${CLS[k].label}</span>`).join('') +
-    `<span style="color:var(--ink-3)">MAD at stake · day of ${months[res.scope.to.slice(5, 7)] || ''}</span>`;
+  // Rank the stores by the actionable surplus, rather than money already lost.
+  const stores = new Map();
+  for (const a of priority) {
+    const r = stores.get(a.store_id) || { store: a.store_id, count: 0, value: 0 };
+    r.count++; r.value += a.value_at_stake_mad || 0; stores.set(a.store_id, r);
+  }
+  const ranked = [...stores.values()].sort((a, b) => b.value - a.value || b.count - a.count);
+  const max = ranked[0]?.value || 1;
+  $('#dh-stores').innerHTML = ranked.map((r, i) => `<button class="store-ranking" data-queue="priority" data-store="${esc(r.store)}">
+    <span class="store-number">${String(i + 1).padStart(2, '0')}</span><span class="store-description"><strong>Store ${esc(r.store)}</strong><small>${r.count} lots to review</small></span>
+    <span class="store-measure"><b>${priced ? fmt(r.value) : '—'}</b><span class="store-track"><i style="width:${Math.max(0, r.value / max * 100)}%"></i></span></span>
+    <svg class="icon"><use href="#i-arrow"/></svg></button>`).join('') || '<p class="empty">No discount lots in this dataset.</p>';
 
-  $('#dh-table').innerHTML = A.byStore.map(r => `<tr><td>${esc(r.store)}</td>
-    <td class="n">${fmt(r.lots)}</td><td class="n">${fmt(r.actionable)}</td>
-    <td class="n">${fmt(r.excess)}</td><td class="n">${fmt(r.avoided)}</td>
-    <td class="n">${fmt(r.mad)}</td></tr>`).join('');
+  const sample = priority.find(a => a.markdown_pct > 0 && a.unit_price > 0) || priority[0];
+  $('#dh-spotlight').innerHTML = sample ? `
+    <div class="section-heading"><div><p class="eyebrow">From insight to shelf</p><h2>A recommendation in practice</h2></div><svg class="icon"><use href="#i-tag"/></svg></div>
+    <div class="spotlight-product"><div><h3>${esc(sample.name)}</h3><p>${esc(sample.sku)} · Store ${esc(sample.store_id)} · Lot ${esc(sample.lot_id)}</p></div>${dlcPill(sample)}</div>
+    <div class="spotlight-price"><div><small>Recommended unit price</small><strong>${sample.unit_price > 0 ? money(sample.price_after) : 'Price not supplied'}</strong></div>
+      ${sample.markdown_pct > 0 && sample.unit_price > 0 ? `<span class="spotlight-discount">−${sample.markdown_pct}%<s>${sample.unit_price.toFixed(2)} MAD</s></span>` : ''}</div>
+    <div class="spotlight-facts"><div><strong>${fmt(sample.quantity)}</strong><span>in stock</span></div>
+      ${Number.isFinite(sample.forecast_selloff) ? `<div><strong>${sample.forecast_selloff}</strong><span>forecast sales*</span></div>` : ''}
+      <div><strong>${sample.excess_units}</strong><span>surplus units</span></div></div>
+    <p class="spotlight-note">${Number.isFinite(sample.forecast_selloff) ? '*Before expiry, without the discount.' : 'Based on the current sales rate.'} Recommendation awaits staff action.</p>
+    <button class="text-link" data-queue="priority" data-focus-lot="${esc(sample.lot_id)}">Open this lot<svg class="icon"><use href="#i-arrow"/></svg></button>`
+    : `<h2>No discounts to review.</h2><p class="sub">Open the action queue for withdrawals and checks.</p><button class="text-link" data-queue="all">Open action queue<svg class="icon"><use href="#i-arrow"/></svg></button>`;
+
+  const days = res.analytics?.byDay || [];
+  $('#dh-history').hidden = !days.length;
+  const peak = Math.max(1, ...days.map(d => d.avoided));
+  $('#dh-trend').innerHTML = `<div class="trend-bars">` + days.map(d => `<div class="trend-day"><span>${fmt(d.avoided)}</span><div class="trend-column"><i style="height:${d.avoided / peak * 100}%"></i></div><small>${esc(date(d.day))}</small></div>`).join('') + '</div><p class="scope">Estimated surplus stock value in MAD. Each date is an independent snapshot.</p>';
 }
 
 function renderTraining() {
@@ -372,6 +369,18 @@ function renderTraining() {
     reference discount and interpolate linearly.`;
 }
 
+// Dashboard links open the relevant work, with the same filters as the queue.
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-queue]');
+  if (!link) return;
+  tab = link.dataset.queue;
+  $('#f-store').value = link.dataset.store || '';
+  $('#q').value = link.dataset.focusLot || '';
+  openLot = link.dataset.focusLot || null;
+  if (location.hash === '#/worklist') route();
+  else location.hash = '#/worklist';
+});
+
 // ---------- events ----------
 $('#rows').addEventListener('click', e => {
   const doBtn = e.target.closest('[data-do]');
@@ -399,7 +408,7 @@ $('#tabs').addEventListener('click', e => {
 for (const id of ['#f-store', '#f-sort', '#q']) $(id).addEventListener('input', () => { openLot = null; render(); });
 $('#done-reset').onclick = () => { done = new Set(); save(); render(); };
 $('#reset').onclick = () => {
-  if (confirm('Reset the day? Every lot goes back to the queue.')) {
+  if (confirm('Clear completed actions? All marked lots return to the queue.')) {
     done = new Set(); save(); render();
   }
 };

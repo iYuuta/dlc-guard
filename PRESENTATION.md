@@ -88,15 +88,18 @@ it if the jury asks about technical depth.
 
 ## 5. Demo path through the site — four clicks
 
-1. **Dashboard** (the landing page) — "81.8 % of the morning check is wasted
-   effort." Then the one line that frames everything: *of the 122 326 MAD at
-   stake, 48 880 is recoverable by marking down, 50 309 is already expired, and
-   23 136 is waiting on a manual check.* Point at the split bar — those three
-   sum exactly to the total. Then where it concentrates: store S5, product
-   Œufs/SKU030, and the per-day workload.
-2. **Morning queue** — "This is what the manager actually opens. 600 lots,
-   sorted by dirhams at stake." Click a row → the detail shows the C1 rule trace,
-   the C2 naive-vs-forecast comparison, the value. Tick one off; progress moves.
+1. **Overview** (the landing page) — "The scenario identifies 1,084 surplus
+   units and 39,770 MAD of potential discounted sales. These are estimates,
+   not achieved savings." The workload comparison shows 600 action items from
+   3,288 lots: 81.8% fewer lots in the action queue, not a measured time saving.
+   Use the three decision paths to distinguish surplus stock (48,880 MAD),
+   already expired stock (50,309 MAD), and stock awaiting checks (23,136 MAD).
+   Click a store to open its discount queue. Rankings use surplus stock value,
+   rather than combining it with expired stock. Open the featured lot to show
+   how a forecast becomes a recommended price.
+2. **Action queue** — "This is the work the manager can act on." Click a row
+   to see its recommended action, expiry and stock value. Forecast details
+   appear when available for discount lots. Mark a lot done; progress moves.
 3. **Model** — "The score, and the training behind it." Per-class F1 all at 1,
    then the learning curve, the 11 learned coefficients, the residual histogram.
    Point at the temporal split: *we train on the past and measure on the future;
