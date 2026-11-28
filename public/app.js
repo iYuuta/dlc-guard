@@ -45,40 +45,51 @@ function sorted(rows) {
 
 // ---------- rendering ----------
 function dlcPill(a) {
-  if (a.days_left === null || a.days_left === undefined) return `<span class="pill">—</span>`;
-  if (a.days_left < 0) return `<span class="pill hot">J${a.days_left}</span>`;
-  if (a.days_left <= 2) return `<span class="pill warn">J+${a.days_left}</span>`;
-  return `<span class="pill">J+${a.days_left}</span>`;
+  if (a.dlc_imputed || a.days_left === null || a.days_left === undefined)
+    return `<span class="pill warn">Check date</span>`;
+  if (a.days_left < 0) return `<span class="pill hot">${-a.days_left}d overdue</span>`;
+  if (a.days_left === 0) return `<span class="pill warn">Today</span>`;
+  return `<span class="pill ${a.days_left <= 2 ? 'warn' : ''}">${a.days_left}d left</span>`;
 }
 
+const money = v => typeof v === 'number' && Number.isFinite(v)
+  ? `${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <small>MAD</small>` : '—';
+
 function detail(a) {
-  const c = CLS[a.cls];
-  const forecast = a.forecast_selloff !== null && a.forecast_selloff !== undefined;
+  const forecast = a.cls === 'priority' && Number.isFinite(a.forecast_selloff);
+  const discounted = a.cls === 'priority' && a.markdown_pct > 0;
+  const action = {
+    withdraw: ['Withdraw from sale', 'This lot is past its expiry date.'],
+    priority: [discounted ? `Apply a ${a.markdown_pct}% discount` : 'Keep the current price',
+      discounted ? 'Recommended price per unit' : 'Forecast demand covers the stock. No discount recommended.'],
+    review: ['Check this lot', 'Confirm the expiry and stock details before taking action.'],
+    monitor: ['Keep on sale', 'No action required.'],
+  }[a.cls];
+  const valueLabel = a.cls === 'priority' ? 'Estimated surplus value' : 'Stock value at cost';
   return `<div class="detail" data-stop="1">
-    <div class="cols">
-      <div>
-        <h4>Decision — layer C1</h4>
-        <div class="trace">${esc(a.reason)}${a.dlc_imputed ? ' · <em>expiry imputed — human check required</em>' : ''}</div>
-      </div>
-      <div>
-        <h4>Forecast sell-off — C2</h4>
-        ${forecast ? `
-          <div class="kv"><span>Naive run-rate</span><b>${a.naive_selloff} u</b></div>
-          <div class="kv"><span>Model forecast</span><b>${a.forecast_selloff} u</b></div>
-          <div class="kv"><span>Surplus</span><b>${a.excess_units} u</b></div>`
-        : `<div class="trace">Not applicable — this lot is not a markdown case.</div>`}
-      </div>
-      <div>
-        <h4>Value</h4>
-        <div class="kv"><span>Stock</span><b>${fmt(a.quantity)} u</b></div>
-        <div class="kv"><span>Unit price</span><b>${a.unit_price ? a.unit_price.toFixed(2) : '—'}</b></div>
-        ${a.markdown_pct ? `<div class="kv"><span>Discount</span><b>−${a.markdown_pct} %</b></div>
-        <div class="kv"><span>Price after discount</span><b>${a.price_after.toFixed(2)} MAD</b></div>` : ''}
-        <div class="kv"><span>Unit cost</span><b>${a.unit_cost ? a.unit_cost.toFixed(2) : '—'}</b></div>
-        <div class="kv"><span>MAD at stake</span><b>${fmt(a.value_at_stake_mad)}</b></div>
-      </div>
+    <div class="detail-grid">
+      <section class="recommendation recommendation-${a.cls}">
+        <h4>Recommended action</h4>
+        <h3>${action[0]}</h3>
+        ${discounted ? `<div class="recommended-price">${money(a.price_after)}<s>${money(a.unit_price)}</s></div>` : ''}
+        <p>${action[1]}</p>
+        <details class="decision-reason"><summary>Why this action?</summary><p>${esc(a.reason)}</p></details>
+      </section>
+      <section class="lot-facts">
+        <h4>Lot details</h4>
+        <div class="kv"><span>Stock on hand</span><b>${fmt(a.quantity)} units</b></div>
+        <div class="kv"><span>Expiry</span><b>${dlcPill(a)}</b></div>
+        <div class="kv"><span>Unit cost</span><b>${money(a.unit_cost)}</b></div>
+        <div class="kv"><span>${valueLabel}</span><b>${money(a.value_at_stake_mad)}</b></div>
+      </section>
+      ${forecast ? `<section class="forecast-facts">
+        <h4>Demand before expiry</h4>
+        ${Number.isFinite(a.naive_selloff) ? `<div class="kv"><span>At the current sales rate</span><b>${a.naive_selloff} units</b></div>` : ''}
+        <div class="kv"><span>Forecast sales</span><b>${a.forecast_selloff} units</b></div>
+        <div class="kv"><span>Estimated surplus</span><b>${a.excess_units} units</b></div>
+      </section>` : ''}
     </div>
-    <div class="act">
+    <div class="act detail-actions">
       <button class="btn primary" data-do="${esc(a.lot_id)}">${done.has(a.lot_id) ? '↺ Reopen' : '✓ Mark done'}</button>
       <button class="btn" data-close="1">Close</button>
     </div>
@@ -86,24 +97,23 @@ function detail(a) {
 }
 
 function priceCell(a) {
-  if (!a.unit_price) return '<span class="flat">—</span>';
-  if (!a.markdown_pct) return `<span class="flat">${a.unit_price.toFixed(2)}</span>`;
-  return `<s>${a.unit_price.toFixed(2)}</s><span class="arw">→</span>` +
-         `<b>${a.price_after.toFixed(2)}</b><span class="cut">−${a.markdown_pct}%</span>`;
+  if (a.cls !== 'priority' || !Number.isFinite(a.unit_price)) return '<span class="flat">—</span>';
+  if (!a.markdown_pct) return `<b>${money(a.unit_price)}</b><span class="price-note">No discount</span>`;
+  return `<b>${money(a.price_after)}</b><span class="price-note"><s>${a.unit_price.toFixed(2)}</s><span class="cut">−${a.markdown_pct}%</span></span>`;
 }
 
 function row(a) {
   const c = CLS[a.cls], isDone = done.has(a.lot_id), isOpen = openLot === a.lot_id;
   return `<div class="row ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}" data-lot="${esc(a.lot_id)}">
-    <span class="chk">${isDone ? '✓' : ''}</span>
+    <button class="chk" aria-label="${isDone ? 'Reopen' : 'Mark done:'} ${esc(a.name)} lot ${esc(a.lot_id)}" aria-pressed="${isDone}">${isDone ? '✓' : ''}</button>
     <span class="badge b-${a.cls}"><i>${c.icon}</i>${c.label}</span>
-    <span class="title"><b>${esc(a.name)}</b><span>${esc(a.sku)} · ${esc(a.store_id)} · lot ${esc(a.lot_id)}</span></span>
+    <span class="title"><b>${esc(a.name)}</b><span>${esc(a.sku)} <i>·</i> ${esc(a.store_id)} <i>·</i> Lot ${esc(a.lot_id)}</span></span>
     <span class="hide">${dlcPill(a)}</span>
     <span class="hide right">${fmt(a.quantity)}</span>
-    <span class="hide right">${a.excess_units ? a.excess_units.toFixed(0) : '—'}</span>
+    <span class="hide right">${a.cls === 'priority' && Number.isFinite(a.excess_units) ? a.excess_units.toFixed(0) : '—'}</span>
     <span class="hide price">${priceCell(a)}</span>
     <span class="mad">${fmt(a.value_at_stake_mad)}</span>
-    <span class="chev">${isOpen ? '▾' : '›'}</span>
+    <button class="chev" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'View'} details for lot ${esc(a.lot_id)}">${isOpen ? '−' : '+'}</button>
     ${isOpen ? detail(a) : ''}
   </div>`;
 }
@@ -124,7 +134,8 @@ function render() {
   const showDone = location.hash === '#/done';
   $('#tabs').hidden = showDone;
   $('#donebar').hidden = !showDone;
-  for (const el of ['#f-store', '#f-sort', '#q', '#dl']) $(el).closest('.toolbar').hidden = showDone;
+  $('#queue-title').textContent = showDone ? 'Completed lots' : 'Morning queue';
+  $('#queue-subtitle').textContent = showDone ? 'Review completed actions or reopen a lot.' : 'Review the recommendation, then mark each lot done.';
   let rows = p.filter(a => showDone ? done.has(a.lot_id) : !done.has(a.lot_id));
   if (!showDone && tab !== 'all') rows = rows.filter(a => a.cls === tab);
   rows = sorted(rows);
@@ -135,6 +146,7 @@ function render() {
 
   const total = ALL.length, d = ALL.filter(a => done.has(a.lot_id)).length;
   $('#done-n').textContent = fmt(d);
+  $('#queue-count').textContent = `${fmt(rows.length)} ${showDone ? 'completed' : 'to handle'}`;
   $('#prog-text').textContent = `${d} / ${total} done`;
   $('#prog-bar').style.width = (total ? (d / total) * 100 : 0) + '%';
   $('#n-work').textContent = total - d;

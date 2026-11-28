@@ -37,17 +37,22 @@
   <main class="work">
     <!-- worklist -->
     <div id="v-worklist">
+      <div class="queue-heading">
+        <div><h2 id="queue-title">Morning queue</h2><p id="queue-subtitle">Review the recommendation, then mark each lot done.</p></div>
+        <span id="queue-count" class="queue-count"></span>
+      </div>
       <div class="toolbar">
         <div class="tabs" id="tabs"></div>
-        <div class="spacer"></div>
+        <div class="queue-filters">
+        <input class="search" id="q" type="search" aria-label="Search products, SKUs or lots" placeholder="Search product, SKU or lot…">
         <select class="ctl" id="f-store" aria-label="Store"></select>
         <select class="ctl" id="f-sort" aria-label="Sort by">
           <option value="mad">MAD at stake</option>
           <option value="urgency">Expiry urgency</option>
           <option value="qty">Quantity</option>
         </select>
-        <input class="search" id="q" type="search" placeholder="SKU, lot, product…  (/)">
-        <button class="ctl" id="dl">⭳ CSV</button>
+        <button class="ctl" id="dl">↓ Export CSV</button>
+        </div>
       </div>
       <div class="donebar" id="donebar" hidden>
         <span><b id="done-n">0</b> lots handled this morning</span>
@@ -56,9 +61,9 @@
       </div>
       <div class="list">
         <div class="head">
-          <span></span><span>Action</span><span>Lot</span><span class="hide">Expiry</span>
+          <span></span><span>Action</span><span>Product / lot</span><span class="hide">Expiry</span>
           <span class="hide right">Stock</span><span class="hide right">Surplus</span>
-          <span class="hide right">Price / after</span><span class="right">MAD</span><span></span>
+          <span class="hide right">Sell price</span><span class="right">Value · MAD</span><span></span>
         </div>
         <div id="rows"></div>
       </div>
@@ -198,6 +203,7 @@
         <div class="note" style="margin-top:12px" id="tr-note"></div>
       </div>
 
+    </div>
   </main>
 </div>
 
